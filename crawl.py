@@ -8,6 +8,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -37,11 +38,18 @@ def fetch_all(key):
     rows, offset = [], 0
     while True:
         url = f"{API}?select=*&order=updated_at.desc,id.desc&offset={offset}&limit={PAGE}"
-        req = urllib.request.Request(
-            url, headers={"apikey": key, "Authorization": f"Bearer {key}"}
-        )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            batch = json.load(resp)
+        # 예전 키(JWT, 점 두 개)는 Authorization도 같이 보내고, 새 키(sb_publishable_…)는 JWT가 아니라 apikey만 보냄
+        headers = {"apikey": key}
+        if key.count(".") == 2:
+            headers["Authorization"] = f"Bearer {key}"
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                batch = json.load(resp)
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "replace")[:200]
+            sys.exit(f"원본 서버가 키를 거절했습니다(HTTP {e.code}): {body}\n"
+                     "→ 원본 사이트가 예전(legacy) API 키를 끈 경우입니다. 새 키(sb_publishable_…)를 저장소 Secrets의 SUPABASE_ANON_KEY에 넣으세요.")
         rows += batch
         if len(batch) < PAGE:
             return rows
