@@ -217,6 +217,11 @@ def load_discord_events(glossary, cache, now):
     events, snaps = discord_source.build_events(
         msgs, now, lambda name: translate_en(name, glossary, cache))
     print(f"디스코드: 글 {len(msgs)}개 → 대회 {len(events)}개, 시점 기록 {len(snaps)}개")
+    skipped = [m for m in msgs if not discord_source.parse_message(m)]
+    if skipped:
+        print(f"디스코드: 순위 컷으로 읽지 못한 글 {len(skipped)}개 (봇 글이 아니거나 모양이 다름):")
+        for m in skipped[:25]:
+            print("  -", discord_source.describe(m, 90))
     if not events:
         for m in msgs[:3]:
             print("디스코드 글 모양 예시:", discord_source.describe(m), file=sys.stderr)
