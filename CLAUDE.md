@@ -20,7 +20,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 
 ## 데이터 출처 (2026-12-02 변경)
 - 원본 사이트(Supabase)는 11/29에 예전 API 키(anon)를 꺼서 **지금은 받을 수 없음**(새 키 `sb_publishable_…`를 Secrets의 `SUPABASE_ANON_KEY`에 넣으면 다시 됨). 그동안은 **디스코드 `#event-count`(AL reference 서버)** 가 실제 출처: `discord_source.py`가 봇 토큰(Secrets `DISCORD_BOT_TOKEN`, `DISCORD_CHANNEL_ID`)으로 채널 글을 읽음. 글 = embed(제목 + `TOP **10%** → Rank **N**` 줄들 + `Players: N` + `Ends <t:epoch:R>`), 굵은 글씨 표시(`**`)를 지우고 해석. 대회 id = `종료시각×1000+제목해시3자리`, `src:"discord"`, 영어 제목은 `name_zh` 자리에 보이고 `name_ko`는 용어집 → API 번역 → 영어 그대로. 한쪽 출처가 실패해도 다른 쪽으로 계속 갱신, 둘 다 실패하면 data.json 안 덮어씀. 글 모양이 바뀌면 로그에 "디스코드 글 모양 예시"가 찍힘.
-- 봇 이름 `galaxy-reader`(AL reference 서버에 초대됨, Message Content Intent 켬). 토큰은 저장소·대화에 쓰지 않음(Secrets만). 옛 중국 서버 대회 232개는 그대로 보존됨(디스코드는 글로벌 서버라 대회 구성이 다름).
+- 봇 이름 `galaxy-reader`(AL reference 서버에 초대됨, Message Content Intent 켬). 토큰은 저장소·대화에 쓰지 않음(Secrets만). 옛 원본 사이트 대회 232개는 그대로 보존됨. **원본 사이트와 디스코드는 같은 자료(받는 곳만 다름)**: 같은 이벤트는 `same_events.json`(중국어 이름 ↔ 영어 제목, 이름이 되풀이되면 가장 최근 것끼리)으로 묶어서 카드 하나로 보이고(원본 쪽에 `dup_of`), 시간대별 기록은 두 출처를 시간 순서로 합쳐 디스코드 쪽 id 아래에 둠(`history.merge_histories`, 매번 새로 계산해도 같은 결과). 묶인 카드의 부제(`name_zh`)는 중국어 이름. `finished_events.json`은 멈춘 원본에서 '진행 중'으로 남은 대회를 지난 대회로 돌리는 목록. 글로벌 글에는 상위 100% 줄이 없어 참가자 수를 100% 순위로 채움.
 
 ## 확인할 것
 - 배포된 사이트의 폰 화면·그래프 시간 눈금 간격.

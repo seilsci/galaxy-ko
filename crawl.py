@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, save_history
+from history import add_snapshot, load_history, merge_histories, save_history
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -225,24 +225,30 @@ def load_discord_events(glossary, cache, now):
 
 
 def link_same_events(events, pairs):
-    """같은 이벤트의 두 서버(글로벌=디스코드, 중국) 값을 한 카드로 보이게 표시한다.
+    """같은 이벤트인데 출처만 다른 두 기록(원본 사이트=중국어 이름, 디스코드=영어 이름)을 하나로 본다.
 
-    중국 서버 쪽 이벤트에 dup_of=<글로벌 이벤트 id>를 달고, 화면이 그 카드 안에서 서버를 바꿔 보여 준다.
+    - 원본 사이트 쪽 이벤트에 dup_of=<디스코드 이벤트 id>를 달아 목록에서는 한 카드만 보이게 한다.
+    - 디스코드 이벤트의 name_zh 자리에 중국어 이름을 넣고(부제로 보임), 시작 시각은 더 이른 쪽을 쓴다.
+    - 시간대별 기록은 main()에서 두 출처를 시간 순서로 합친다.
     매번 새로 계산하므로(이전 표시는 지움) 표(same_events.json)를 고치면 바로 반영된다.
+    반환: [(원본 쪽 id, 디스코드 쪽 id)]
     """
     for e in events:
         e.pop("dup_of", None)
     # 같은 이름이 달마다 되풀이되므로(예: OC精选) 이름마다 가장 최근 대회를 고른다
     recent = sorted(events, key=lambda e: e.get("updated_at") or "")
-    by_glob = {e["name_zh"]: e for e in recent if e.get("src") == "discord"}
+    by_glob = {(e.get("name_en") or e["name_zh"]): e for e in recent if e.get("src") == "discord"}
     by_zh = {e["name_zh"]: e for e in recent if e.get("src") != "discord"}
-    linked = 0
+    linked = []
     for pair in pairs:
         g, z = by_glob.get(pair.get("global")), by_zh.get(pair.get("zh"))
         if g and z:
             z["dup_of"] = g["id"]
-            linked += 1
-    print(f"같은 이벤트 묶음: {linked}쌍")
+            g["name_zh"] = z["name_zh"]
+            g["created_at"] = min(filter(None, [g.get("created_at"), z.get("created_at")]), default=None)
+            linked.append((z["id"], g["id"]))
+    print(f"같은 이벤트 묶음: {len(linked)}쌍")
+    return linked
 
 
 def ensure_100(events):
@@ -287,7 +293,7 @@ def main():
 
     new_events = (sb_events or []) + (dc_events or [])
     events = merge_events(old.get("events", []), new_events)
-    link_same_events(events, load_json(SAME_PATH, []))
+    linked = link_same_events(events, load_json(SAME_PATH, []))
     force_finished(events, load_json(FINISHED_PATH, []))
     ensure_100(events)
     result = {
@@ -299,6 +305,8 @@ def main():
     history = load_history()
     added = sum(1 for e in (sb_events or []) if add_snapshot(history, e, fallback_ts=now))
     added += sum(1 for sn in (dc_snaps or []) if add_snapshot(history, sn, fallback_ts=now))
+    merged_h = sum(1 for z_id, g_id in linked if merge_histories(history, z_id, g_id))
+    print(f"기록 합침: {merged_h}쌍")
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
 

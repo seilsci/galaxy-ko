@@ -164,6 +164,7 @@ def build_events(messages, now_ts, translate):
             "id": eid,
             "name_ko": translate(title),
             "name_zh": title,
+            "name_en": title,
             "status": "active" if (end and end > now_ts) else "finished",
             "total": total,
             "created_at": _epoch_to_iso(items[0]["ts"]),

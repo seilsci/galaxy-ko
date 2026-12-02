@@ -57,9 +57,6 @@
   .event-head { padding: .7rem .85rem .55rem; border-bottom: 1px solid var(--line); }
   .title-row { display: flex; align-items: flex-start; gap: .5rem; }
   .title-row h2 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .srv { display: flex; gap: .25rem; margin: .3rem 0 0; }
-  .srv button { font: inherit; font-size: .72rem; padding: .08rem .55rem; border-radius: 999px; border: 1px solid var(--line); background: var(--done-bg); color: var(--muted); cursor: pointer; }
-  .srv button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
   .badge { flex: none; font-size: .72rem; font-weight: 500; padding: .05rem .5rem; border-radius: 999px; }
   .badge.active { background: var(--go-bg); color: var(--go); }
   .badge.finished { background: var(--done-bg); color: var(--muted); }
@@ -213,72 +210,49 @@ function getTotal(ev) {
   return { value: Math.round(top.rank * 100 / top.pct), estimated: true };
 }
 
-function renderEvent(main, alts) {
-  alts = alts || [];
+function renderEvent(ev) {
   const card = el("article", "event");
   const head = el("div", "event-head");
+
+  const row = el("div", "title-row");
+  const h2 = el("h2", "", ev.name_ko);
+  h2.title = ev.name_ko;
+  row.append(h2, el("span", "badge " + (ev.status === "active" ? "active" : "finished"),
+                    ev.status === "active" ? "진행 중" : "종료"));
+  head.append(row);
+
+  const hasZh = ev.name_zh && ev.name_zh !== ev.name_ko;
+  const zh = el("p", "zh", hasZh ? ev.name_zh : "\u00a0");
+  if (hasZh) zh.title = ev.name_zh;
+  head.append(zh);
+
+  const meta = el("p", "meta");
+  const tot = getTotal(ev);
+  const people = el("span", "", tot && tot.estimated ? "참가자 약 " : "참가자 ");
+  people.append(el("strong", "num", tot ? nf.format(tot.value) : "-"), tot ? "명" : "");
+  meta.append(people, el("span", "", kstShort(ev.updated_at)));
+  head.append(meta);
+  card.append(head);
+
   const ladder = el("ol", "ladder");
+  for (const t of ev.tiers) {
+    const li = el("li");
+    const bar = el("span", "bar");
+    const fill = document.createElement("i");
+    fill.style.width = Math.min(t.pct, 100) + "%";
+    bar.append(fill);
+    const rank = el("span", "rank num", nf.format(t.rank));
+    rank.append(el("small", "", "위"));
+    li.append(el("span", "pct", "상위 " + t.pct + "%"), bar, rank);
+    ladder.append(li);
+  }
+  card.append(ladder);
   const trendRow = el("div", "trend-row");
   const trendBtn = el("button", "trend", "📈 시간대별 그래프");
   trendBtn.type = "button";
+  trendBtn.addEventListener("click", () => openTrend(ev, trendBtn));
   trendRow.append(trendBtn);
-
-  const variants = [{ label: main.src === "discord" ? "글로벌" : "중국", ev: main }]
-    .concat(alts.map(a => ({ label: a.src === "discord" ? "글로벌" : "중국", ev: a })));
-  let cur = variants[0].ev;
-  trendBtn.addEventListener("click", () => openTrend(cur, trendBtn));
-
-  const row = el("div", "title-row");
-  const h2 = el("h2", "", main.name_ko);
-  h2.title = main.name_ko;
-  const badge = el("span", "badge");
-  row.append(h2, badge);
-  head.append(row);
-  const zh = el("p", "zh");
-  head.append(zh);
-  let srv = null;
-  if (variants.length > 1) {
-    srv = el("div", "srv");
-    srv.setAttribute("role", "group");
-    srv.setAttribute("aria-label", "서버 선택");
-    variants.forEach(v => {
-      const b = el("button", "", v.label);
-      b.type = "button";
-      b.addEventListener("click", () => { cur = v.ev; paint(); });
-      srv.append(b);
-    });
-    head.append(srv);
-  }
-  const meta = el("p", "meta");
-  head.append(meta);
-  card.append(head, ladder, trendRow);
-
-  function paint() {
-    const ev = cur;
-    badge.className = "badge " + (ev.status === "active" ? "active" : "finished");
-    badge.textContent = ev.status === "active" ? "진행 중" : "종료";
-    const hasZh = ev.name_zh && ev.name_zh !== main.name_ko;
-    zh.textContent = hasZh ? ev.name_zh : "\u00a0";
-    zh.title = hasZh ? ev.name_zh : "";
-    if (srv) [...srv.children].forEach((b, k) => b.setAttribute("aria-pressed", String(variants[k].ev === ev)));
-    const tot = getTotal(ev);
-    const people = el("span", "", tot && tot.estimated ? "참가자 약 " : "참가자 ");
-    people.append(el("strong", "num", tot ? nf.format(tot.value) : "-"), tot ? "명" : "");
-    meta.replaceChildren(people, el("span", "", kstShort(ev.updated_at)));
-    ladder.replaceChildren();
-    for (const t of ev.tiers) {
-      const li = el("li");
-      const bar = el("span", "bar");
-      const fill = document.createElement("i");
-      fill.style.width = Math.min(t.pct, 100) + "%";
-      bar.append(fill);
-      const rank = el("span", "rank num", nf.format(t.rank));
-      rank.append(el("small", "", "위"));
-      li.append(el("span", "pct", "상위 " + t.pct + "%"), bar, rank);
-      ladder.append(li);
-    }
-  }
-  paint();
+  card.append(trendRow);
   return card;
 }
 
@@ -313,7 +287,7 @@ function render() {
 
   const limit = state.tab === "active" || q ? all.length : state.shown;
   const grid = el("div", "grid");
-  all.slice(0, limit).forEach(e => grid.append(renderEvent(e, altsOf[e.id])));
+  all.slice(0, limit).forEach(e => grid.append(renderEvent(e)));
   list.append(grid);
 
   if (limit < all.length) {

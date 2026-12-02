@@ -5,7 +5,7 @@
 - 상위 % 배열이 이전 기록과 같으면 생략(null)해서 용량을 줄인다.
 """
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 HISTORY_PATH = Path(__file__).resolve().parent / "docs" / "history.json"
@@ -67,6 +67,35 @@ def add_snapshot(history, event, fallback_ts=None):
     if prev_pcts != pcts:
         point.append(pcts)
     pts.append(point)
+    return True
+
+
+def expand(points):
+    """압축된 기록 → [(시각, 참가자 수, 순위 배열, 상위 % 배열)] (% 배열이 생략된 점은 직전 값을 채움)."""
+    rows, pcts = [], None
+    for p in points:
+        if len(p) > 3 and p[3]:
+            pcts = p[3]
+        if pcts is None or len(pcts) != len(p[2]):
+            continue
+        rows.append((p[0], p[1], list(p[2]), list(pcts)))
+    return rows
+
+
+def merge_histories(history, from_id, to_id):
+    """같은 이벤트의 두 출처 기록을 시간 순서로 하나로 합쳐 to_id 아래에 둔다(매번 새로 계산해도 결과가 같음)."""
+    src = history["events"].get(str(from_id)) or []
+    dst = history["events"].get(str(to_id)) or []
+    if not src:
+        return False
+    rows = {r[0]: r for r in expand(src)}
+    rows.update({r[0]: r for r in expand(dst)})        # 같은 시각이면 대상(to_id) 값을 씀
+    history["events"][str(to_id)] = []
+    for ts in sorted(rows):
+        _, total, ranks, pcts = rows[ts]
+        iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+        add_snapshot(history, {"id": to_id, "total": total, "updated_at": iso,
+                               "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
     return True
 
 
