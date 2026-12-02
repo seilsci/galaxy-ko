@@ -1,6 +1,32 @@
 {
- "latest_update": "2026-12-02T08:54:20+00:00",
+ "latest_update": "2026-12-02T10:48:23+00:00",
  "events": [
+  {
+   "id": 1797411600711,
+   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
+   "status": "active",
+   "ends_at": 1797411600,
+   "total": 3029,
+   "created_at": "2026-12-02T10:48:23+00:00",
+   "updated_at": "2026-12-02T10:48:23+00:00",
+   "tiers": [
+    {
+     "pct": 50,
+     "rank": 1515
+    },
+    {
+     "pct": 75,
+     "rank": 2272
+    },
+    {
+     "pct": 100,
+     "rank": 3029
+    }
+   ],
+   "src": "discord"
+  },
   {
    "id": 1796461200794,
    "name_ko": "Cyber Monday",
