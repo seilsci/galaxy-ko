@@ -264,6 +264,17 @@ def ensure_100(events):
         print(f"상위 100% 채움: {n}개")
 
 
+def expire_events(events, now):
+    """끝나는 시각(ends_at)이 지난 대회는 지난 대회로 돌린다. 디스코드 글 범위에서 빠진 옛 대회도 저장된 시각으로 처리한다."""
+    n = 0
+    for e in events:
+        if e.get("status") == "active" and e.get("ends_at") and e["ends_at"] <= now:
+            e["status"] = "finished"
+            n += 1
+    if n:
+        print(f"끝나는 시각이 지나 지난 대회로 돌림: {n}개")
+
+
 def force_finished(events, names):
     """원본 사이트가 멈춰 '진행 중'으로 남은 중국 서버 대회를 지난 대회로 돌린다(finished_events.json의 중국어 이름)."""
     names = set(names)
@@ -295,6 +306,7 @@ def main():
     events = merge_events(old.get("events", []), new_events)
     linked = link_same_events(events, load_json(SAME_PATH, []))
     force_finished(events, load_json(FINISHED_PATH, []))
+    expire_events(events, now)
     ensure_100(events)
     result = {
         "latest_update": max(e["updated_at"] for e in events if e["updated_at"]),
