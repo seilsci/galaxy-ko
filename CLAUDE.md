@@ -18,6 +18,10 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - `docs/index.html`: 화면. 카드마다 "📈 시간대별 그래프" 버튼 → 꺾은선 그래프 창(닫기 ✕·바깥 클릭·Esc, 기간 전체/7일/3일/24시간, 선형(기본)/로그 눈금, 상위 % 칩으로 선 켜고 끄기, 마우스 올리면 표 형태 말풍선(시각·각 컷 순위·참가자), 터치하면 말풍선 유지, 화면 밖으로 안 삐져나감).
 - `.github/workflows/update.yml`: 매시 23분(cron) + workflow_dispatch로 `crawl.py` 실행, 바뀌면 `docs/data.json`·`docs/history.json`·`translation_cache.json`을 "데이터 갱신"으로 커밋. `glossary.json`을 push해도 바로 실행.
 
+## 데이터 출처 (2026-12-02 변경)
+- 원본 사이트(Supabase)는 11/29에 예전 API 키(anon)를 꺼서 **지금은 받을 수 없음**(새 키 `sb_publishable_…`를 Secrets의 `SUPABASE_ANON_KEY`에 넣으면 다시 됨). 그동안은 **디스코드 `#event-count`(AL reference 서버)** 가 실제 출처: `discord_source.py`가 봇 토큰(Secrets `DISCORD_BOT_TOKEN`, `DISCORD_CHANNEL_ID`)으로 채널 글을 읽음. 글 = embed(제목 + `TOP **10%** → Rank **N**` 줄들 + `Players: N` + `Ends <t:epoch:R>`), 굵은 글씨 표시(`**`)를 지우고 해석. 대회 id = `종료시각×1000+제목해시3자리`, `src:"discord"`, 영어 제목은 `name_zh` 자리에 보이고 `name_ko`는 용어집 → API 번역 → 영어 그대로. 한쪽 출처가 실패해도 다른 쪽으로 계속 갱신, 둘 다 실패하면 data.json 안 덮어씀. 글 모양이 바뀌면 로그에 "디스코드 글 모양 예시"가 찍힘.
+- 봇 이름 `galaxy-reader`(AL reference 서버에 초대됨, Message Content Intent 켬). 토큰은 저장소·대화에 쓰지 않음(Secrets만). 옛 중국 서버 대회 232개는 그대로 보존됨(디스코드는 글로벌 서버라 대회 구성이 다름).
+
 ## 확인할 것
 - 배포된 사이트의 폰 화면·그래프 시간 눈금 간격.
 - 자동 실행에서 history.json이 갱신 커밋되는지(Actions 탭). 참고: 11/27 아침 기준 5분마다 workflow_dispatch 실행(외부에서 호출)이 성공 중이고, 값이 안 바뀌면 커밋이 없음.
