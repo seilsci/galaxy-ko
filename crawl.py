@@ -216,6 +216,8 @@ def load_discord_events(glossary, cache, now):
         msgs, now, lambda name: translate_en(name, glossary, cache))
     print(f"디스코드: 글 {len(msgs)}개 → 대회 {len(events)}개, 시점 기록 {len(snaps)}개")
     if not events:
+        for m in msgs[:3]:
+            print("디스코드 글 모양 예시:", discord_source.describe(m), file=sys.stderr)
         return None, "글에서 순위 컷을 찾지 못함(글 모양이 바뀌었는지 확인)", None
     return events, "", snaps
 

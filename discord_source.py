@@ -58,6 +58,26 @@ def fetch_messages(token, channel_id, max_messages=300):
     return out[:max_messages]
 
 
+def _component_texts(components):
+    """새 방식(Components V2) 글: 컨테이너·섹션 안에 중첩된 텍스트(content)를 순서대로 모은다."""
+    out = []
+    for c in components or []:
+        if not isinstance(c, dict):
+            continue
+        if isinstance(c.get("content"), str) and c["content"].strip():
+            out.append(c["content"])
+        for key in ("components", "accessory"):
+            v = c.get(key)
+            if isinstance(v, dict):
+                v = [v]
+            out += _component_texts(v)
+    return out
+
+
+def _clean_title(line):
+    return re.sub(r"^[#>\s*_`~-]+|[*_`~\s]+$", "", line or "").strip()
+
+
 def message_text(msg):
     """글 본문과 embed(제목·설명·필드·바닥글)를 한 덩어리 글로 합친다."""
     parts = [msg.get("content") or ""]
@@ -67,6 +87,7 @@ def message_text(msg):
         for f in em.get("fields") or []:
             parts.append(f"{f.get('name', '')} {f.get('value', '')}")
         parts.append((em.get("footer") or {}).get("text") or "")
+    parts += _component_texts(msg.get("components"))
     return "\n".join(p for p in parts if p)
 
 
@@ -74,6 +95,11 @@ def message_title(msg):
     for em in msg.get("embeds") or []:
         if em.get("title"):
             return em["title"].strip()
+    for t in _component_texts(msg.get("components")) + [msg.get("content") or ""]:
+        for line in t.splitlines():
+            line = _clean_title(line)
+            if line and not TIER.search(line) and not PLAYERS.search(line) and not line.lower().startswith("ends"):
+                return line
     return ""
 
 
@@ -93,6 +119,13 @@ def parse_message(msg):
     stamps = [int(s) for s in STAMP.findall(text)]
     ts = _iso_to_epoch(msg.get("edited_timestamp")) or _iso_to_epoch(msg.get("timestamp"))
     return {"title": title, "tiers": tiers, "total": total, "end": stamps[0] if stamps else None, "ts": ts}
+
+
+def describe(msg, limit=260):
+    """글 모양을 로그에 남기기 위한 요약(글 내용은 공개 채널의 공개 글)."""
+    keys = sorted(k for k in msg if k in ("content", "embeds", "components", "attachments", "type", "flags", "webhook_id", "message_snapshots"))
+    return json.dumps({"keys": keys, "text": message_text(msg)[:limit], "embeds": len(msg.get("embeds") or []),
+                       "components": len(msg.get("components") or [])}, ensure_ascii=False)
 
 
 def event_id(title, end):
