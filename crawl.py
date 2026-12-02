@@ -22,6 +22,7 @@ HAN = re.compile(r"[\u4e00-\u9fff]")
 HANGUL = re.compile(r"[\uac00-\ud7a3]")
 TIER_KEY = re.compile(r"^(\d+(?:\.\d+)?)%$")
 
+SAME_PATH = ROOT / "same_events.json"
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
 OUT_PATH = ROOT / "docs" / "data.json"
@@ -222,6 +223,25 @@ def load_discord_events(glossary, cache, now):
     return events, "", snaps
 
 
+def link_same_events(events, pairs):
+    """같은 이벤트의 두 서버(글로벌=디스코드, 중국) 값을 한 카드로 보이게 표시한다.
+
+    중국 서버 쪽 이벤트에 dup_of=<글로벌 이벤트 id>를 달고, 화면이 그 카드 안에서 서버를 바꿔 보여 준다.
+    매번 새로 계산하므로(이전 표시는 지움) 표(same_events.json)를 고치면 바로 반영된다.
+    """
+    for e in events:
+        e.pop("dup_of", None)
+    by_glob = {e["name_zh"]: e for e in events if e.get("src") == "discord"}
+    by_zh = {e["name_zh"]: e for e in events if e.get("src") != "discord"}
+    linked = 0
+    for pair in pairs:
+        g, z = by_glob.get(pair.get("global")), by_zh.get(pair.get("zh"))
+        if g and z:
+            z["dup_of"] = g["id"]
+            linked += 1
+    print(f"같은 이벤트 묶음: {linked}쌍")
+
+
 def main():
     glossary = load_json(GLOSSARY_PATH, {})
     cache = load_json(CACHE_PATH, {})
@@ -239,6 +259,7 @@ def main():
 
     new_events = (sb_events or []) + (dc_events or [])
     events = merge_events(old.get("events", []), new_events)
+    link_same_events(events, load_json(SAME_PATH, []))
     result = {
         "latest_update": max(e["updated_at"] for e in events if e["updated_at"]),
         "events": events,
