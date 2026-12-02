@@ -232,8 +232,10 @@ def link_same_events(events, pairs):
     """
     for e in events:
         e.pop("dup_of", None)
-    by_glob = {e["name_zh"]: e for e in events if e.get("src") == "discord"}
-    by_zh = {e["name_zh"]: e for e in events if e.get("src") != "discord"}
+    # 같은 이름이 달마다 되풀이되므로(예: OC精选) 이름마다 가장 최근 대회를 고른다
+    recent = sorted(events, key=lambda e: e.get("updated_at") or "")
+    by_glob = {e["name_zh"]: e for e in recent if e.get("src") == "discord"}
+    by_zh = {e["name_zh"]: e for e in recent if e.get("src") != "discord"}
     linked = 0
     for pair in pairs:
         g, z = by_glob.get(pair.get("global")), by_zh.get(pair.get("zh"))
