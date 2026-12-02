@@ -23,6 +23,7 @@ HANGUL = re.compile(r"[\uac00-\ud7a3]")
 TIER_KEY = re.compile(r"^(\d+(?:\.\d+)?)%$")
 
 SAME_PATH = ROOT / "same_events.json"
+FINISHED_PATH = ROOT / "finished_events.json"
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
 OUT_PATH = ROOT / "docs" / "data.json"
@@ -242,6 +243,18 @@ def link_same_events(events, pairs):
     print(f"같은 이벤트 묶음: {linked}쌍")
 
 
+def force_finished(events, names):
+    """원본 사이트가 멈춰 '진행 중'으로 남은 중국 서버 대회를 지난 대회로 돌린다(finished_events.json의 중국어 이름)."""
+    names = set(names)
+    n = 0
+    for e in events:
+        if e.get("src") != "discord" and e.get("name_zh") in names and e.get("status") != "finished":
+            e["status"] = "finished"
+            n += 1
+    if n:
+        print(f"지난 대회로 돌림: {n}개")
+
+
 def main():
     glossary = load_json(GLOSSARY_PATH, {})
     cache = load_json(CACHE_PATH, {})
@@ -260,6 +273,7 @@ def main():
     new_events = (sb_events or []) + (dc_events or [])
     events = merge_events(old.get("events", []), new_events)
     link_same_events(events, load_json(SAME_PATH, []))
+    force_finished(events, load_json(FINISHED_PATH, []))
     result = {
         "latest_update": max(e["updated_at"] for e in events if e["updated_at"]),
         "events": events,
