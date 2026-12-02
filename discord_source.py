@@ -106,7 +106,7 @@ def message_title(msg):
 def parse_message(msg):
     """글 한 개 → {'title','tiers','total','end','ts'} (순위 컷이 없으면 None)."""
     title = message_title(msg)
-    text = message_text(msg)
+    text = re.sub(r"[*_`]", "", message_text(msg))      # 굵은 글씨 표시(**) 등 제거
     tiers = []
     for pct, rank in TIER.findall(text):
         p = float(pct)
