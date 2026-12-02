@@ -5,6 +5,7 @@
    "id": 1796342400330,
    "name_ko": "Elite Class C",
    "name_zh": "Elite Class C",
+   "name_en": "Elite Class C",
    "status": "active",
    "total": 70417,
    "created_at": "2026-12-02T01:18:30+00:00",
@@ -52,10 +53,11 @@
   {
    "id": 1796893200816,
    "name_ko": "BoS Black Friday (I)",
-   "name_zh": "BoS Black Friday (I)",
+   "name_zh": "速度爆发 I",
+   "name_en": "BoS Black Friday (I)",
    "status": "active",
    "total": 141309,
-   "created_at": "2026-12-02T01:17:10+00:00",
+   "created_at": "2026-11-26T16:34:17.642+00:00",
    "updated_at": "2026-12-02T01:17:10+00:00",
    "tiers": [
     {
@@ -85,6 +87,7 @@
    "id": 1796461200794,
    "name_ko": "Cyber Monday",
    "name_zh": "Cyber Monday",
+   "name_en": "Cyber Monday",
    "status": "active",
    "total": 110648,
    "created_at": "2026-12-02T01:15:24+00:00",
@@ -137,6 +140,7 @@
    "id": 1796601600733,
    "name_ko": "Weekly Competition",
    "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
    "status": "active",
    "total": 57884,
    "created_at": "2026-12-01T17:59:24+00:00",
@@ -188,10 +192,11 @@
   {
    "id": 1796896800451,
    "name_ko": "Ferrari F80 Spotlight",
-   "name_zh": "Ferrari F80 Spotlight",
+   "name_zh": "F80聚光灯",
+   "name_en": "Ferrari F80 Spotlight",
    "status": "active",
    "total": 18455,
-   "created_at": "2026-12-01T17:09:34+00:00",
+   "created_at": "2026-11-22T03:22:21.23+00:00",
    "updated_at": "2026-12-01T17:09:34+00:00",
    "tiers": [
     {
@@ -224,10 +229,11 @@
   {
    "id": 1796893200362,
    "name_ko": "BoS Black Friday (III)",
-   "name_zh": "BoS Black Friday (III)",
+   "name_zh": "速度爆发 III",
+   "name_en": "BoS Black Friday (III)",
    "status": "active",
    "total": 96867,
-   "created_at": "2026-12-01T11:27:03+00:00",
+   "created_at": "2026-11-26T16:40:38.825+00:00",
    "updated_at": "2026-12-01T11:27:03+00:00",
    "tiers": [
     {
@@ -256,10 +262,11 @@
   {
    "id": 1796893200437,
    "name_ko": "BoS Black Friday (II)",
-   "name_zh": "BoS Black Friday (II)",
+   "name_zh": "速度爆发 II",
+   "name_en": "BoS Black Friday (II)",
    "status": "active",
    "total": 105982,
-   "created_at": "2026-12-01T11:25:09+00:00",
+   "created_at": "2026-11-26T16:36:09.49+00:00",
    "updated_at": "2026-12-01T11:25:09+00:00",
    "tiers": [
     {
@@ -288,10 +295,11 @@
   {
    "id": 1796806800790,
    "name_ko": "Overclock Showcase",
-   "name_zh": "Overclock Showcase",
+   "name_zh": "OC精选",
+   "name_en": "Overclock Showcase",
    "status": "active",
    "total": 338843,
-   "created_at": "2026-12-01T11:23:18+00:00",
+   "created_at": "2026-11-11T13:36:47.462+00:00",
    "updated_at": "2026-12-01T11:23:18+00:00",
    "tiers": [
     {
@@ -328,10 +336,11 @@
   {
    "id": 1796029200567,
    "name_ko": "Movember Awareness Month",
-   "name_zh": "Movember Awareness Month",
+   "name_zh": "Movember",
+   "name_en": "Movember Awareness Month",
    "status": "finished",
    "total": 372129,
-   "created_at": "2026-11-29T23:49:37+00:00",
+   "created_at": "2026-11-02T14:08:09.679+00:00",
    "updated_at": "2026-11-29T23:49:37+00:00",
    "tiers": [
     {
@@ -865,6 +874,7 @@
    "id": 1795737600030,
    "name_ko": "Elite Class S",
    "name_zh": "Elite Class S",
+   "name_en": "Elite Class S",
    "status": "finished",
    "total": 13134,
    "created_at": "2026-11-21T11:20:44+00:00",
