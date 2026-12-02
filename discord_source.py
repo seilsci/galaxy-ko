@@ -124,7 +124,7 @@ def parse_message(msg):
 def describe(msg, limit=260):
     """글 모양을 로그에 남기기 위한 요약(글 내용은 공개 채널의 공개 글)."""
     keys = sorted(k for k in msg if k in ("content", "embeds", "components", "attachments", "type", "flags", "webhook_id", "message_snapshots"))
-    return json.dumps({"keys": keys, "text": message_text(msg)[:limit], "embeds": len(msg.get("embeds") or []),
+    return json.dumps({"ts": (msg.get("timestamp") or "")[:16], "keys": keys, "text": message_text(msg)[:limit], "embeds": len(msg.get("embeds") or []),
                        "components": len(msg.get("components") or [])}, ensure_ascii=False)
 
 
