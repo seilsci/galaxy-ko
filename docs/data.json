@@ -1,6 +1,44 @@
 {
- "latest_update": "2026-12-02T17:00:00+00:00",
+ "latest_update": "2026-12-02T17:02:46+00:00",
  "events": [
+  {
+   "id": 1796896800451,
+   "name_ko": "Ferrari F80 Spotlight",
+   "name_zh": "F80聚光灯",
+   "name_en": "Ferrari F80 Spotlight",
+   "status": "active",
+   "ends_at": 1796896800,
+   "total": 20176,
+   "created_at": "2026-11-22T03:22:21.23+00:00",
+   "updated_at": "2026-12-02T17:02:46+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 202
+    },
+    {
+     "pct": 10,
+     "rank": 2018
+    },
+    {
+     "pct": 25,
+     "rank": 5044
+    },
+    {
+     "pct": 50,
+     "rank": 10088
+    },
+    {
+     "pct": 75,
+     "rank": 15132
+    },
+    {
+     "pct": 100,
+     "rank": 20176
+    }
+   ],
+   "src": "discord"
+  },
   {
    "id": 1796601600733,
    "name_ko": "Weekly Competition",
@@ -215,44 +253,6 @@
     {
      "pct": 100,
      "rank": 118834
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1796896800451,
-   "name_ko": "Ferrari F80 Spotlight",
-   "name_zh": "F80聚光灯",
-   "name_en": "Ferrari F80 Spotlight",
-   "status": "active",
-   "ends_at": 1796896800,
-   "total": 18455,
-   "created_at": "2026-11-22T03:22:21.23+00:00",
-   "updated_at": "2026-12-01T17:09:34+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 185
-    },
-    {
-     "pct": 10,
-     "rank": 1846
-    },
-    {
-     "pct": 25,
-     "rank": 4614
-    },
-    {
-     "pct": 50,
-     "rank": 9228
-    },
-    {
-     "pct": 75,
-     "rank": 13841
-    },
-    {
-     "pct": 100,
-     "rank": 18455
     }
    ],
    "src": "discord"
