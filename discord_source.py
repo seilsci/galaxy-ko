@@ -1,0 +1,141 @@
+"""디스코드 #event-count 채널에 봇이 올리는 글에서 대회 순위 컷을 읽는다.
+
+글 한 개 = 대회 한 개의 한 시점 값(embed). 모양 예:
+    제목:  Cyber Monday
+    내용:  TOP 10% → Rank 11,065 / TOP 20% → Rank 22,130 ... / Players: 110,648 / Ends <t:1796461200:R> (<t:1796461200:F>)
+봇 토큰으로 채널 글을 읽는다(DISCORD_BOT_TOKEN, DISCORD_CHANNEL_ID). 토큰은 로그·저장소에 남기지 않는다.
+"""
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+import zlib
+from datetime import datetime, timezone
+
+API = "https://discord.com/api/v10"
+UA = "DiscordBot (https://github.com/seilsci/galaxy-ko, 1.0)"
+TIER = re.compile(r"TOP\s*(\d+(?:\.\d+)?)\s*%\D{0,8}?Rank\s*([\d,]+)", re.I)
+PLAYERS = re.compile(r"Players\s*:?\s*([\d,]+)", re.I)
+STAMP = re.compile(r"<t:(\d{9,11})(?::[a-zA-Z])?>")
+
+
+def _iso_to_epoch(iso):
+    if not iso:
+        return None
+    try:
+        return int(datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp())
+    except ValueError:
+        return None
+
+
+def _epoch_to_iso(ts):
+    return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+
+
+def fetch_messages(token, channel_id, max_messages=300):
+    """채널의 최근 글을 새것부터 최대 max_messages개 가져온다."""
+    out, before = [], None
+    while len(out) < max_messages:
+        url = f"{API}/channels/{channel_id}/messages?limit=100" + (f"&before={before}" if before else "")
+        req = urllib.request.Request(url, headers={"Authorization": f"Bot {token}", "User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                batch = json.load(resp)
+        except urllib.error.HTTPError as e:
+            hint = {
+                401: "봇 토큰이 틀렸거나 다시 만들어졌습니다(Developer Portal → Bot → Reset Token 후 Secrets 갱신).",
+                403: "봇이 이 채널을 볼 권한이 없습니다(채널 권한에 View Channel·Read Message History 허용, 봇이 서버에 들어와 있는지 확인).",
+                404: "채널 ID가 틀렸습니다(채널을 우클릭 → 채널 ID 복사).",
+            }.get(e.code, "")
+            raise RuntimeError(f"디스코드가 요청을 거절했습니다(HTTP {e.code}). {hint}") from None
+        if not batch:
+            break
+        out += batch
+        before = batch[-1]["id"]
+        if len(batch) < 100:
+            break
+    return out[:max_messages]
+
+
+def message_text(msg):
+    """글 본문과 embed(제목·설명·필드·바닥글)를 한 덩어리 글로 합친다."""
+    parts = [msg.get("content") or ""]
+    for em in msg.get("embeds") or []:
+        parts.append(em.get("title") or "")
+        parts.append(em.get("description") or "")
+        for f in em.get("fields") or []:
+            parts.append(f"{f.get('name', '')} {f.get('value', '')}")
+        parts.append((em.get("footer") or {}).get("text") or "")
+    return "\n".join(p for p in parts if p)
+
+
+def message_title(msg):
+    for em in msg.get("embeds") or []:
+        if em.get("title"):
+            return em["title"].strip()
+    return ""
+
+
+def parse_message(msg):
+    """글 한 개 → {'title','tiers','total','end','ts'} (순위 컷이 없으면 None)."""
+    title = message_title(msg)
+    text = message_text(msg)
+    tiers = []
+    for pct, rank in TIER.findall(text):
+        p = float(pct)
+        tiers.append({"pct": int(p) if p.is_integer() else p, "rank": int(rank.replace(",", ""))})
+    if not title or not tiers:
+        return None
+    tiers = sorted({t["pct"]: t for t in tiers}.values(), key=lambda t: t["pct"])
+    m = PLAYERS.search(text)
+    total = int(m.group(1).replace(",", "")) if m else None
+    stamps = [int(s) for s in STAMP.findall(text)]
+    ts = _iso_to_epoch(msg.get("edited_timestamp")) or _iso_to_epoch(msg.get("timestamp"))
+    return {"title": title, "tiers": tiers, "total": total, "end": stamps[0] if stamps else None, "ts": ts}
+
+
+def event_id(title, end):
+    """숫자 id(화면의 정렬이 숫자를 기대함): 종료 시각×1000 + 제목 해시 3자리. 기존 id(작은 수)와 겹치지 않는다."""
+    return int((end or 0) * 1000 + zlib.crc32(title.encode("utf-8")) % 1000)
+
+
+def build_events(messages, now_ts, translate):
+    """글 목록 → (이벤트 목록, 시점별 기록 목록). 같은 (제목, 종료 시각)은 한 대회로 묶는다.
+
+    translate(영어 이름) → 한국어 이름. 기록 목록은 시간 순서의 (이벤트 id, 이벤트 모양 dict) 들이다.
+    """
+    parsed = []
+    for msg in messages:
+        p = parse_message(msg)
+        if p and p["ts"]:
+            parsed.append(p)
+    parsed.sort(key=lambda p: p["ts"])
+    groups = {}
+    for p in parsed:
+        key = (p["title"], p["end"])
+        groups.setdefault(key, []).append(p)
+    events, snaps = [], []
+    for (title, end), items in groups.items():
+        eid = event_id(title, end)
+        last = items[-1]
+        total = next((p["total"] for p in reversed(items) if p["total"]), None)
+        events.append({
+            "id": eid,
+            "name_ko": translate(title),
+            "name_zh": title,
+            "status": "active" if (end and end > now_ts) else "finished",
+            "total": total,
+            "created_at": _epoch_to_iso(items[0]["ts"]),
+            "updated_at": _epoch_to_iso(last["ts"]),
+            "tiers": last["tiers"],
+            "src": "discord",
+        })
+        for p in items:
+            snaps.append({"id": eid, "total": p["total"], "tiers": p["tiers"], "updated_at": _epoch_to_iso(p["ts"])})
+    snaps.sort(key=lambda s: s["updated_at"])
+    return events, snaps
+
+
+if __name__ == "__main__":
+    print("직접 실행하지 않고 crawl.py가 불러 씁니다.", file=sys.stderr)

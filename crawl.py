@@ -13,16 +13,22 @@ import urllib.request
 from pathlib import Path
 
 from history import add_snapshot, load_history, save_history
+import discord_source
 
 ROOT = Path(__file__).resolve().parent
 API = "https://jflpzvmpjeeqfkvqppuq.supabase.co/rest/v1/leaderboards"
 PAGE = 100
 HAN = re.compile(r"[\u4e00-\u9fff]")
+HANGUL = re.compile(r"[\uac00-\ud7a3]")
 TIER_KEY = re.compile(r"^(\d+(?:\.\d+)?)%$")
 
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
 OUT_PATH = ROOT / "docs" / "data.json"
+
+
+class SourceError(Exception):
+    """데이터 출처 한 곳이 실패했을 때(다른 출처가 있으면 계속 진행한다)."""
 
 
 def load_json(path, default):
@@ -48,7 +54,7 @@ def fetch_all(key):
                 batch = json.load(resp)
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")[:200]
-            sys.exit(f"원본 서버가 키를 거절했습니다(HTTP {e.code}): {body}\n"
+            raise SourceError(f"원본 서버가 키를 거절했습니다(HTTP {e.code}): {body}\n"
                      "→ 원본 사이트가 예전(legacy) API 키를 끈 경우입니다. 새 키(sb_publishable_…)를 저장소 Secrets의 SUPABASE_ANON_KEY에 넣으세요.")
         rows += batch
         if len(batch) < PAGE:
@@ -68,7 +74,7 @@ def translate_api(text):
     if not key:
         return None
     prompt = (
-        "모바일 레이싱 게임 Asphalt Legends(狂野飙车传奇)의 중국어 대회 이름을 "
+        "모바일 레이싱 게임 Asphalt Legends(狂野飙车传奇)의 중국어 또는 영어 대회 이름을 "
         "자연스러운 한국어로 번역하세요. 차량명·영문·숫자는 그대로 두고, "
         "번역 결과만 한 줄로 출력하세요.\n\n" + text
     )
@@ -109,6 +115,20 @@ def translate_name(zh, glossary, cache):
         return translated
     print(f"번역 필요: {zh}  (glossary.json에 추가하세요)", file=sys.stderr)
     return ko
+
+
+def translate_en(name, glossary, cache):
+    """영어 대회 이름(디스코드 출처)을 한국어로. 용어집 → 저장된 번역 → API 순. 키가 없으면 영어 그대로 둔다."""
+    ko = apply_glossary(name, glossary)
+    if HANGUL.search(ko) or ko != name:
+        return ko
+    if name in cache:
+        return cache[name]
+    translated = translate_api(name)
+    if translated:
+        cache[name] = translated
+        return translated
+    return name
 
 
 def parse_tiers(raw):
@@ -166,20 +186,56 @@ def merge_events(old_events, new_events):
     )
 
 
-def main():
+def load_supabase_events(glossary, cache):
+    """원본(Supabase) 출처. 키가 없거나 거절되면 (None, 이유)."""
     key = os.environ.get("SUPABASE_ANON_KEY")
     if not key:
-        sys.exit("SUPABASE_ANON_KEY 환경변수가 필요합니다.")
-
-    rows = fetch_all(key)
+        return None, "SUPABASE_ANON_KEY 없음"
+    try:
+        rows = fetch_all(key)
+    except SourceError as e:
+        return None, str(e)
     if not rows:
-        sys.exit("받아온 데이터가 없어 data.json을 덮어쓰지 않습니다.")
+        return None, "받아온 데이터 없음"
+    return [build_event(r, glossary, cache) for r in rows], ""
 
+
+def load_discord_events(glossary, cache, now):
+    """디스코드 출처(#event-count). 토큰·채널 ID가 없으면 (None, 이유, None)."""
+    token = os.environ.get("DISCORD_BOT_TOKEN")
+    channel = os.environ.get("DISCORD_CHANNEL_ID")
+    if not token or not channel:
+        return None, "DISCORD_BOT_TOKEN / DISCORD_CHANNEL_ID 없음", None
+    try:
+        msgs = discord_source.fetch_messages(token.strip(), channel.strip())
+    except RuntimeError as e:
+        return None, str(e), None
+    except Exception as e:  # 네트워크 오류 등
+        return None, f"디스코드 연결 실패: {type(e).__name__}", None
+    events, snaps = discord_source.build_events(
+        msgs, now, lambda name: translate_en(name, glossary, cache))
+    print(f"디스코드: 글 {len(msgs)}개 → 대회 {len(events)}개, 시점 기록 {len(snaps)}개")
+    if not events:
+        return None, "글에서 순위 컷을 찾지 못함(글 모양이 바뀌었는지 확인)", None
+    return events, "", snaps
+
+
+def main():
     glossary = load_json(GLOSSARY_PATH, {})
     cache = load_json(CACHE_PATH, {})
     old = load_json(OUT_PATH, {})
+    now = int(time.time())
 
-    new_events = [build_event(r, glossary, cache) for r in rows]
+    sb_events, sb_err = load_supabase_events(glossary, cache)
+    dc_events, dc_err, dc_snaps = load_discord_events(glossary, cache, now)
+    if sb_events is None:
+        print(f"[원본 사이트] 건너뜀: {sb_err}", file=sys.stderr)
+    if dc_events is None:
+        print(f"[디스코드] 건너뜀: {dc_err}", file=sys.stderr)
+    if sb_events is None and dc_events is None:
+        sys.exit("두 출처 모두 받지 못해 data.json을 덮어쓰지 않습니다.")
+
+    new_events = (sb_events or []) + (dc_events or [])
     events = merge_events(old.get("events", []), new_events)
     result = {
         "latest_update": max(e["updated_at"] for e in events if e["updated_at"]),
@@ -188,8 +244,8 @@ def main():
 
     # 시간대별 기록(docs/history.json): 값이 바뀐 대회만 새 점을 더한다
     history = load_history()
-    now = int(time.time())
-    added = sum(1 for e in new_events if add_snapshot(history, e, fallback_ts=now))
+    added = sum(1 for e in (sb_events or []) if add_snapshot(history, e, fallback_ts=now))
+    added += sum(1 for sn in (dc_snaps or []) if add_snapshot(history, sn, fallback_ts=now))
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
 

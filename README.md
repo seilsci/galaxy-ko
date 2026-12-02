@@ -15,6 +15,13 @@
 3. **Settings → Pages**에서 Source를 `Deploy from a branch`, Branch를 `main` / `/docs`로 지정합니다.
 4. **Actions → update-data → Run workflow**로 첫 데이터를 만듭니다.
 
+## 디스코드에서 받기 (선택, 2026-12 추가)
+`#event-count` 채널에 봇이 올리는 글(대회 이름, `TOP 10% → Rank 37,213` 줄들, `Players`, 종료 시각)을 읽어 같은 화면에 합칩니다.
+- 저장소 Secrets에 `DISCORD_BOT_TOKEN`(Developer Portal → Bot → Reset Token), `DISCORD_CHANNEL_ID`(채널 우클릭 → 채널 ID 복사)를 등록합니다.
+- 봇에 **Message Content Intent**를 켜고, 서버에 초대하고, 그 채널을 볼 수 있어야 합니다(View Channel, Read Message History).
+- 코드: `discord_source.py`(읽기·해석), `crawl.py`(원본 사이트와 합침). 한쪽 출처가 실패해도 다른 쪽으로 계속 갱신하고, 둘 다 실패하면 data.json을 덮어쓰지 않습니다.
+- 디스코드 대회는 id를 `종료 시각×1000+제목 해시 3자리`로 만들고 `src: "discord"`로 표시합니다. 영어 이름은 용어집(`glossary.json`) → API 번역(키가 있을 때) 순으로 한국어로 바꾸고, 원래 영어 이름은 `name_zh` 자리에 보입니다.
+
 ## 로컬 테스트
 ```
 SUPABASE_ANON_KEY=여기에키 python crawl.py
