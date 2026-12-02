@@ -1,6 +1,60 @@
 {
- "latest_update": "2026-12-02T01:18:30+00:00",
+ "latest_update": "2026-12-02T08:54:20+00:00",
  "events": [
+  {
+   "id": 1796461200794,
+   "name_ko": "Cyber Monday",
+   "name_zh": "Cyber Monday",
+   "name_en": "Cyber Monday",
+   "status": "active",
+   "ends_at": 1796461200,
+   "total": 118834,
+   "created_at": "2026-12-02T08:54:20+00:00",
+   "updated_at": "2026-12-02T08:54:20+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 11883
+    },
+    {
+     "pct": 20,
+     "rank": 23767
+    },
+    {
+     "pct": 30,
+     "rank": 35650
+    },
+    {
+     "pct": 40,
+     "rank": 47534
+    },
+    {
+     "pct": 50,
+     "rank": 59417
+    },
+    {
+     "pct": 60,
+     "rank": 71300
+    },
+    {
+     "pct": 70,
+     "rank": 83184
+    },
+    {
+     "pct": 80,
+     "rank": 95067
+    },
+    {
+     "pct": 90,
+     "rank": 106951
+    },
+    {
+     "pct": 100,
+     "rank": 118834
+    }
+   ],
+   "src": "discord"
+  },
   {
    "id": 1796342400330,
    "name_ko": "Elite Class C",
@@ -81,60 +135,6 @@
     {
      "pct": 100,
      "rank": 141309
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1796461200794,
-   "name_ko": "Cyber Monday",
-   "name_zh": "Cyber Monday",
-   "name_en": "Cyber Monday",
-   "status": "active",
-   "ends_at": 1796461200,
-   "total": 110648,
-   "created_at": "2026-12-02T01:15:24+00:00",
-   "updated_at": "2026-12-02T01:15:24+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 11065
-    },
-    {
-     "pct": 20,
-     "rank": 22130
-    },
-    {
-     "pct": 30,
-     "rank": 33194
-    },
-    {
-     "pct": 40,
-     "rank": 44259
-    },
-    {
-     "pct": 50,
-     "rank": 55324
-    },
-    {
-     "pct": 60,
-     "rank": 66389
-    },
-    {
-     "pct": 70,
-     "rank": 77454
-    },
-    {
-     "pct": 80,
-     "rank": 88518
-    },
-    {
-     "pct": 90,
-     "rank": 99583
-    },
-    {
-     "pct": 100,
-     "rank": 110648
     }
    ],
    "src": "discord"
