@@ -243,6 +243,19 @@ def link_same_events(events, pairs):
     print(f"같은 이벤트 묶음: {linked}쌍")
 
 
+def ensure_100(events):
+    """상위 100% 줄이 없는 대회는 참가자 수를 꼴찌 순위로 보고 100% 구간을 채운다(글로벌 글에는 100% 줄이 없음)."""
+    n = 0
+    for e in events:
+        tiers = e.get("tiers") or []
+        total = e.get("total")
+        if tiers and total and not any(t["pct"] == 100 for t in tiers):
+            tiers.append({"pct": 100, "rank": int(total)})
+            n += 1
+    if n:
+        print(f"상위 100% 채움: {n}개")
+
+
 def force_finished(events, names):
     """원본 사이트가 멈춰 '진행 중'으로 남은 중국 서버 대회를 지난 대회로 돌린다(finished_events.json의 중국어 이름)."""
     names = set(names)
@@ -274,6 +287,7 @@ def main():
     events = merge_events(old.get("events", []), new_events)
     link_same_events(events, load_json(SAME_PATH, []))
     force_finished(events, load_json(FINISHED_PATH, []))
+    ensure_100(events)
     result = {
         "latest_update": max(e["updated_at"] for e in events if e["updated_at"]),
         "events": events,

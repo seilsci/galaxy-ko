@@ -118,7 +118,7 @@ def parse_message(msg):
     total = int(m.group(1).replace(",", "")) if m else None
     stamps = [int(s) for s in STAMP.findall(text)]
     ts = _iso_to_epoch(msg.get("edited_timestamp")) or _iso_to_epoch(msg.get("timestamp"))
-    return {"title": title, "tiers": tiers, "total": total, "end": stamps[0] if stamps else None, "ts": ts}
+    return {"title": title, "tiers": with_100(tiers, total), "total": total, "end": stamps[0] if stamps else None, "ts": ts}
 
 
 def describe(msg, limit=260):
@@ -131,6 +131,13 @@ def describe(msg, limit=260):
 def event_id(title, end):
     """숫자 id(화면의 정렬이 숫자를 기대함): 종료 시각×1000 + 제목 해시 3자리. 기존 id(작은 수)와 겹치지 않는다."""
     return int((end or 0) * 1000 + zlib.crc32(title.encode("utf-8")) % 1000)
+
+
+def with_100(tiers, total):
+    """글로벌 글에는 상위 100% 줄이 없다. 꼴찌 순위 = 참가자 수이므로 100% 구간을 채워 넣는다."""
+    if total and not any(t["pct"] == 100 for t in tiers):
+        return tiers + [{"pct": 100, "rank": int(total)}]
+    return tiers
 
 
 def build_events(messages, now_ts, translate):
