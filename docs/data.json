@@ -1,6 +1,152 @@
 {
- "latest_update": "2026-12-03T23:19:01+00:00",
+ "latest_update": "2026-12-03T23:24:10+00:00",
  "events": [
+  {
+   "id": 1796461200794,
+   "name_ko": "Cyber Monday",
+   "name_zh": "Cyber Monday",
+   "name_en": "Cyber Monday",
+   "status": "active",
+   "ends_at": 1796461200,
+   "total": 152206,
+   "created_at": "2026-12-03T23:24:10+00:00",
+   "updated_at": "2026-12-03T23:24:10+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 15221
+    },
+    {
+     "pct": 20,
+     "rank": 30441
+    },
+    {
+     "pct": 30,
+     "rank": 45662
+    },
+    {
+     "pct": 40,
+     "rank": 60882
+    },
+    {
+     "pct": 50,
+     "rank": 76103
+    },
+    {
+     "pct": 60,
+     "rank": 91324
+    },
+    {
+     "pct": 70,
+     "rank": 106544
+    },
+    {
+     "pct": 80,
+     "rank": 121765
+    },
+    {
+     "pct": 90,
+     "rank": 136985
+    },
+    {
+     "pct": 100,
+     "rank": 152206
+    }
+   ],
+   "src": "discord"
+  },
+  {
+   "id": 1796342400330,
+   "name_ko": "Elite Class C",
+   "name_zh": "Elite Class C",
+   "name_en": "Elite Class C",
+   "status": "active",
+   "ends_at": 1796342400,
+   "total": 80201,
+   "created_at": "2026-12-03T23:22:09+00:00",
+   "updated_at": "2026-12-03T23:22:09+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 802
+    },
+    {
+     "pct": 5,
+     "rank": 4010
+    },
+    {
+     "pct": 10,
+     "rank": 8020
+    },
+    {
+     "pct": 15,
+     "rank": 12030
+    },
+    {
+     "pct": 20,
+     "rank": 16040
+    },
+    {
+     "pct": 25,
+     "rank": 20050
+    },
+    {
+     "pct": 50,
+     "rank": 40101
+    },
+    {
+     "pct": 75,
+     "rank": 60151
+    },
+    {
+     "pct": 100,
+     "rank": 80201
+    }
+   ],
+   "src": "discord"
+  },
+  {
+   "id": 1796806800790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "OC精选",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1796806800,
+   "total": 370999,
+   "created_at": "2026-11-11T13:36:47.462+00:00",
+   "updated_at": "2026-12-03T23:20:44+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 3710
+    },
+    {
+     "pct": 10,
+     "rank": 37100
+    },
+    {
+     "pct": 20,
+     "rank": 74200
+    },
+    {
+     "pct": 40,
+     "rank": 148400
+    },
+    {
+     "pct": 60,
+     "rank": 222599
+    },
+    {
+     "pct": 80,
+     "rank": 296799
+    },
+    {
+     "pct": 100,
+     "rank": 370999
+    }
+   ],
+   "src": "discord"
+  },
   {
    "id": 1796601600733,
    "name_ko": "Weekly Competition",
@@ -166,56 +312,6 @@
    "src": "discord"
   },
   {
-   "id": 1796342400330,
-   "name_ko": "Elite Class C",
-   "name_zh": "Elite Class C",
-   "name_en": "Elite Class C",
-   "status": "active",
-   "ends_at": 1796342400,
-   "total": 77083,
-   "created_at": "2026-12-03T10:07:44+00:00",
-   "updated_at": "2026-12-03T10:07:44+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 771
-    },
-    {
-     "pct": 5,
-     "rank": 3854
-    },
-    {
-     "pct": 10,
-     "rank": 7708
-    },
-    {
-     "pct": 15,
-     "rank": 11562
-    },
-    {
-     "pct": 20,
-     "rank": 15417
-    },
-    {
-     "pct": 25,
-     "rank": 19271
-    },
-    {
-     "pct": 50,
-     "rank": 38542
-    },
-    {
-     "pct": 75,
-     "rank": 57812
-    },
-    {
-     "pct": 100,
-     "rank": 77083
-    }
-   ],
-   "src": "discord"
-  },
-  {
    "id": 1796893200816,
    "name_ko": "BoS Black Friday (I)",
    "name_zh": "速度爆发 I",
@@ -245,60 +341,6 @@
     {
      "pct": 100,
      "rank": 150392
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1796461200794,
-   "name_ko": "Cyber Monday",
-   "name_zh": "Cyber Monday",
-   "name_en": "Cyber Monday",
-   "status": "active",
-   "ends_at": 1796461200,
-   "total": 139629,
-   "created_at": "2026-12-03T07:41:57+00:00",
-   "updated_at": "2026-12-03T07:41:57+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 13963
-    },
-    {
-     "pct": 20,
-     "rank": 27926
-    },
-    {
-     "pct": 30,
-     "rank": 41889
-    },
-    {
-     "pct": 40,
-     "rank": 55852
-    },
-    {
-     "pct": 50,
-     "rank": 69815
-    },
-    {
-     "pct": 60,
-     "rank": 83777
-    },
-    {
-     "pct": 70,
-     "rank": 97740
-    },
-    {
-     "pct": 80,
-     "rank": 111703
-    },
-    {
-     "pct": 90,
-     "rank": 125666
-    },
-    {
-     "pct": 100,
-     "rank": 139629
     }
    ],
    "src": "discord"
@@ -367,48 +409,6 @@
     {
      "pct": 100,
      "rank": 117814
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1796806800790,
-   "name_ko": "Overclock Showcase",
-   "name_zh": "OC精选",
-   "name_en": "Overclock Showcase",
-   "status": "active",
-   "ends_at": 1796806800,
-   "total": 359876,
-   "created_at": "2026-11-11T13:36:47.462+00:00",
-   "updated_at": "2026-12-03T00:52:45+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 3599
-    },
-    {
-     "pct": 10,
-     "rank": 35988
-    },
-    {
-     "pct": 20,
-     "rank": 71975
-    },
-    {
-     "pct": 40,
-     "rank": 143950
-    },
-    {
-     "pct": 60,
-     "rank": 215926
-    },
-    {
-     "pct": 80,
-     "rank": 287901
-    },
-    {
-     "pct": 100,
-     "rank": 359876
     }
    ],
    "src": "discord"
