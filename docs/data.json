@@ -1,6 +1,44 @@
 {
- "latest_update": "2026-12-03T10:07:44+00:00",
+ "latest_update": "2026-12-03T12:57:04+00:00",
  "events": [
+  {
+   "id": 1796720400846,
+   "name_ko": "Mazda Furai Car Hunt Riot",
+   "name_zh": "Mazda Furai Car Hunt Riot",
+   "name_en": "Mazda Furai Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1796720400,
+   "total": 7956,
+   "created_at": "2026-12-03T12:57:04+00:00",
+   "updated_at": "2026-12-03T12:57:04+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 80
+    },
+    {
+     "pct": 5,
+     "rank": 398
+    },
+    {
+     "pct": 25,
+     "rank": 1989
+    },
+    {
+     "pct": 50,
+     "rank": 3978
+    },
+    {
+     "pct": 75,
+     "rank": 5967
+    },
+    {
+     "pct": 100,
+     "rank": 7956
+    }
+   ],
+   "src": "discord"
+  },
   {
    "id": 1796342400330,
    "name_ko": "Elite Class C",
