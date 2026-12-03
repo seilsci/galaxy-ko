@@ -1,5 +1,5 @@
 {
- "latest_update": "2026-12-03T00:48:10+00:00",
+ "latest_update": "2026-12-03T00:54:08+00:00",
  "events": [
   {
    "id": 1796342400330,
@@ -8,9 +8,9 @@
    "name_en": "Elite Class C",
    "status": "active",
    "ends_at": 1796342400,
-   "total": 75285,
-   "created_at": "2026-12-03T00:48:10+00:00",
-   "updated_at": "2026-12-03T00:48:10+00:00",
+   "total": 75306,
+   "created_at": "2026-12-03T00:54:08+00:00",
+   "updated_at": "2026-12-03T00:54:08+00:00",
    "tiers": [
     {
      "pct": 1,
@@ -18,35 +18,131 @@
     },
     {
      "pct": 5,
-     "rank": 3764
+     "rank": 3765
     },
     {
      "pct": 10,
-     "rank": 7529
+     "rank": 7531
     },
     {
      "pct": 15,
-     "rank": 11293
+     "rank": 11296
     },
     {
      "pct": 20,
-     "rank": 15057
+     "rank": 15061
     },
     {
      "pct": 25,
-     "rank": 18821
+     "rank": 18827
     },
     {
      "pct": 50,
-     "rank": 37643
+     "rank": 37653
     },
     {
      "pct": 75,
-     "rank": 56464
+     "rank": 56480
     },
     {
      "pct": 100,
-     "rank": 75285
+     "rank": 75306
+    }
+   ],
+   "src": "discord"
+  },
+  {
+   "id": 1796806800790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "OC精选",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1796806800,
+   "total": 359876,
+   "created_at": "2026-11-11T13:36:47.462+00:00",
+   "updated_at": "2026-12-03T00:52:45+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 3599
+    },
+    {
+     "pct": 10,
+     "rank": 35988
+    },
+    {
+     "pct": 20,
+     "rank": 71975
+    },
+    {
+     "pct": 40,
+     "rank": 143950
+    },
+    {
+     "pct": 60,
+     "rank": 215926
+    },
+    {
+     "pct": 80,
+     "rank": 287901
+    },
+    {
+     "pct": 100,
+     "rank": 359876
+    }
+   ],
+   "src": "discord"
+  },
+  {
+   "id": 1796601600733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1796601600,
+   "total": 74997,
+   "created_at": "2026-12-03T00:50:50+00:00",
+   "updated_at": "2026-12-03T00:50:50+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 7500
+    },
+    {
+     "pct": 20,
+     "rank": 14999
+    },
+    {
+     "pct": 30,
+     "rank": 22499
+    },
+    {
+     "pct": 40,
+     "rank": 29999
+    },
+    {
+     "pct": 50,
+     "rank": 37499
+    },
+    {
+     "pct": 60,
+     "rank": 44998
+    },
+    {
+     "pct": 70,
+     "rank": 52498
+    },
+    {
+     "pct": 80,
+     "rank": 59998
+    },
+    {
+     "pct": 90,
+     "rank": 67497
+    },
+    {
+     "pct": 100,
+     "rank": 74997
     }
    ],
    "src": "discord"
@@ -140,48 +236,6 @@
    "src": "discord"
   },
   {
-   "id": 1796806800790,
-   "name_ko": "Overclock Showcase",
-   "name_zh": "OC精选",
-   "name_en": "Overclock Showcase",
-   "status": "active",
-   "ends_at": 1796806800,
-   "total": 17492,
-   "created_at": "2026-11-11T13:36:47.462+00:00",
-   "updated_at": "2026-12-02T18:17:56+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 175
-    },
-    {
-     "pct": 10,
-     "rank": 1749
-    },
-    {
-     "pct": 20,
-     "rank": 3498
-    },
-    {
-     "pct": 40,
-     "rank": 6997
-    },
-    {
-     "pct": 60,
-     "rank": 10495
-    },
-    {
-     "pct": 80,
-     "rank": 13994
-    },
-    {
-     "pct": 100,
-     "rank": 17492
-    }
-   ],
-   "src": "discord"
-  },
-  {
    "id": 1796896800451,
    "name_ko": "Ferrari F80 Spotlight",
    "name_zh": "F80聚光灯",
@@ -215,60 +269,6 @@
     {
      "pct": 100,
      "rank": 20176
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1796601600733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1796601600,
-   "total": 71287,
-   "created_at": "2026-12-02T17:00:00+00:00",
-   "updated_at": "2026-12-02T17:00:00+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 7129
-    },
-    {
-     "pct": 20,
-     "rank": 14257
-    },
-    {
-     "pct": 30,
-     "rank": 21386
-    },
-    {
-     "pct": 40,
-     "rank": 28515
-    },
-    {
-     "pct": 50,
-     "rank": 35644
-    },
-    {
-     "pct": 60,
-     "rank": 42772
-    },
-    {
-     "pct": 70,
-     "rank": 49901
-    },
-    {
-     "pct": 80,
-     "rank": 57030
-    },
-    {
-     "pct": 90,
-     "rank": 64158
-    },
-    {
-     "pct": 100,
-     "rank": 71287
     }
    ],
    "src": "discord"
