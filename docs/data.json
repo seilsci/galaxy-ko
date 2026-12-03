@@ -1,6 +1,94 @@
 {
- "latest_update": "2026-12-03T01:06:09+00:00",
+ "latest_update": "2026-12-03T07:43:45+00:00",
  "events": [
+  {
+   "id": 1797411600711,
+   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
+   "status": "active",
+   "ends_at": 1797411600,
+   "total": 26983,
+   "created_at": "2026-12-03T07:43:45+00:00",
+   "updated_at": "2026-12-03T07:43:45+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 2698
+    },
+    {
+     "pct": 30,
+     "rank": 8095
+    },
+    {
+     "pct": 50,
+     "rank": 13492
+    },
+    {
+     "pct": 75,
+     "rank": 20237
+    },
+    {
+     "pct": 100,
+     "rank": 26983
+    }
+   ],
+   "src": "discord"
+  },
+  {
+   "id": 1796461200794,
+   "name_ko": "Cyber Monday",
+   "name_zh": "Cyber Monday",
+   "name_en": "Cyber Monday",
+   "status": "active",
+   "ends_at": 1796461200,
+   "total": 139629,
+   "created_at": "2026-12-03T07:41:57+00:00",
+   "updated_at": "2026-12-03T07:41:57+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 13963
+    },
+    {
+     "pct": 20,
+     "rank": 27926
+    },
+    {
+     "pct": 30,
+     "rank": 41889
+    },
+    {
+     "pct": 40,
+     "rank": 55852
+    },
+    {
+     "pct": 50,
+     "rank": 69815
+    },
+    {
+     "pct": 60,
+     "rank": 83777
+    },
+    {
+     "pct": 70,
+     "rank": 97740
+    },
+    {
+     "pct": 80,
+     "rank": 111703
+    },
+    {
+     "pct": 90,
+     "rank": 125666
+    },
+    {
+     "pct": 100,
+     "rank": 139629
+    }
+   ],
+   "src": "discord"
+  },
   {
    "id": 1796896800451,
    "name_ko": "Ferrari F80 Spotlight",
@@ -137,94 +225,6 @@
     {
      "pct": 100,
      "rank": 148437
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1797411600711,
-   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
-   "status": "active",
-   "ends_at": 1797411600,
-   "total": 21784,
-   "created_at": "2026-12-03T00:58:52+00:00",
-   "updated_at": "2026-12-03T00:58:52+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 2178
-    },
-    {
-     "pct": 30,
-     "rank": 6535
-    },
-    {
-     "pct": 50,
-     "rank": 10892
-    },
-    {
-     "pct": 75,
-     "rank": 16338
-    },
-    {
-     "pct": 100,
-     "rank": 21784
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1796461200794,
-   "name_ko": "Cyber Monday",
-   "name_zh": "Cyber Monday",
-   "name_en": "Cyber Monday",
-   "status": "active",
-   "ends_at": 1796461200,
-   "total": 135024,
-   "created_at": "2026-12-03T00:56:07+00:00",
-   "updated_at": "2026-12-03T00:56:07+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 13502
-    },
-    {
-     "pct": 20,
-     "rank": 27005
-    },
-    {
-     "pct": 30,
-     "rank": 40507
-    },
-    {
-     "pct": 40,
-     "rank": 54010
-    },
-    {
-     "pct": 50,
-     "rank": 67512
-    },
-    {
-     "pct": 60,
-     "rank": 81014
-    },
-    {
-     "pct": 70,
-     "rank": 94517
-    },
-    {
-     "pct": 80,
-     "rank": 108019
-    },
-    {
-     "pct": 90,
-     "rank": 121522
-    },
-    {
-     "pct": 100,
-     "rank": 135024
     }
    ],
    "src": "discord"
