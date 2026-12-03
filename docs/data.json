@@ -1,6 +1,108 @@
 {
- "latest_update": "2026-12-03T00:58:52+00:00",
+ "latest_update": "2026-12-03T01:04:04+00:00",
  "events": [
+  {
+   "id": 1796893200362,
+   "name_ko": "BoS Black Friday (III)",
+   "name_zh": "速度爆发 III",
+   "name_en": "BoS Black Friday (III)",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 108872,
+   "created_at": "2026-11-26T16:40:38.825+00:00",
+   "updated_at": "2026-12-03T01:04:04+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 10887
+    },
+    {
+     "pct": 25,
+     "rank": 27218
+    },
+    {
+     "pct": 50,
+     "rank": 54436
+    },
+    {
+     "pct": 75,
+     "rank": 81654
+    },
+    {
+     "pct": 100,
+     "rank": 108872
+    }
+   ],
+   "src": "discord"
+  },
+  {
+   "id": 1796893200437,
+   "name_ko": "BoS Black Friday (II)",
+   "name_zh": "速度爆发 II",
+   "name_en": "BoS Black Friday (II)",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 117814,
+   "created_at": "2026-11-26T16:36:09.49+00:00",
+   "updated_at": "2026-12-03T01:02:39+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 11781
+    },
+    {
+     "pct": 25,
+     "rank": 29454
+    },
+    {
+     "pct": 50,
+     "rank": 58907
+    },
+    {
+     "pct": 75,
+     "rank": 88361
+    },
+    {
+     "pct": 100,
+     "rank": 117814
+    }
+   ],
+   "src": "discord"
+  },
+  {
+   "id": 1796893200816,
+   "name_ko": "BoS Black Friday (I)",
+   "name_zh": "速度爆发 I",
+   "name_en": "BoS Black Friday (I)",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 148437,
+   "created_at": "2026-11-26T16:34:17.642+00:00",
+   "updated_at": "2026-12-03T01:00:44+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 14844
+    },
+    {
+     "pct": 25,
+     "rank": 37109
+    },
+    {
+     "pct": 50,
+     "rank": 74219
+    },
+    {
+     "pct": 75,
+     "rank": 111328
+    },
+    {
+     "pct": 100,
+     "rank": 148437
+    }
+   ],
+   "src": "discord"
+  },
   {
    "id": 1797411600711,
    "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
@@ -236,40 +338,6 @@
    "src": "discord"
   },
   {
-   "id": 1796893200816,
-   "name_ko": "BoS Black Friday (I)",
-   "name_zh": "速度爆发 I",
-   "name_en": "BoS Black Friday (I)",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 148394,
-   "created_at": "2026-11-26T16:34:17.642+00:00",
-   "updated_at": "2026-12-03T00:44:03+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 14839
-    },
-    {
-     "pct": 25,
-     "rank": 37099
-    },
-    {
-     "pct": 50,
-     "rank": 74197
-    },
-    {
-     "pct": 75,
-     "rank": 111296
-    },
-    {
-     "pct": 100,
-     "rank": 148394
-    }
-   ],
-   "src": "discord"
-  },
-  {
    "id": 1796896800451,
    "name_ko": "Ferrari F80 Spotlight",
    "name_zh": "F80聚光灯",
@@ -303,74 +371,6 @@
     {
      "pct": 100,
      "rank": 20176
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1796893200362,
-   "name_ko": "BoS Black Friday (III)",
-   "name_zh": "速度爆发 III",
-   "name_en": "BoS Black Friday (III)",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 96867,
-   "created_at": "2026-11-26T16:40:38.825+00:00",
-   "updated_at": "2026-12-01T11:27:03+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 9687
-    },
-    {
-     "pct": 25,
-     "rank": 24217
-    },
-    {
-     "pct": 50,
-     "rank": 48434
-    },
-    {
-     "pct": 75,
-     "rank": 72650
-    },
-    {
-     "pct": 100,
-     "rank": 96867
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1796893200437,
-   "name_ko": "BoS Black Friday (II)",
-   "name_zh": "速度爆发 II",
-   "name_en": "BoS Black Friday (II)",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 105982,
-   "created_at": "2026-11-26T16:36:09.49+00:00",
-   "updated_at": "2026-12-01T11:25:09+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 10598
-    },
-    {
-     "pct": 25,
-     "rank": 26496
-    },
-    {
-     "pct": 50,
-     "rank": 52991
-    },
-    {
-     "pct": 75,
-     "rank": 79487
-    },
-    {
-     "pct": 100,
-     "rank": 105982
     }
    ],
    "src": "discord"
