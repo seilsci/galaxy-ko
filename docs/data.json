@@ -1,6 +1,32 @@
 {
- "latest_update": "2026-12-04T11:51:52+00:00",
+ "latest_update": "2026-12-04T14:57:26+00:00",
  "events": [
+  {
+   "id": 1797411600711,
+   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
+   "status": "active",
+   "ends_at": 1797411600,
+   "total": 45545,
+   "created_at": "2026-12-04T14:57:26+00:00",
+   "updated_at": "2026-12-04T14:57:26+00:00",
+   "tiers": [
+    {
+     "pct": 50,
+     "rank": 22772
+    },
+    {
+     "pct": 75,
+     "rank": 34158
+    },
+    {
+     "pct": 100,
+     "rank": 45545
+    }
+   ],
+   "src": "discord"
+  },
   {
    "id": 1796601600733,
    "name_ko": "Weekly Competition",
@@ -189,40 +215,6 @@
     {
      "pct": 100,
      "rank": 159294
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1797411600711,
-   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
-   "status": "active",
-   "ends_at": 1797411600,
-   "total": 42635,
-   "created_at": "2026-12-04T08:35:43+00:00",
-   "updated_at": "2026-12-04T08:35:43+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 4263
-    },
-    {
-     "pct": 30,
-     "rank": 12790
-    },
-    {
-     "pct": 50,
-     "rank": 21317
-    },
-    {
-     "pct": 75,
-     "rank": 31976
-    },
-    {
-     "pct": 100,
-     "rank": 42635
     }
    ],
    "src": "discord"
