@@ -252,12 +252,14 @@ function renderEvent(ev) {
     ladder.append(li);
   }
   card.append(ladder);
-  const trendRow = el("div", "trend-row");
-  const trendBtn = el("button", "trend", "📈 시간대별 그래프");
-  trendBtn.type = "button";
-  trendBtn.addEventListener("click", () => openTrend(ev, trendBtn));
-  trendRow.append(trendBtn);
-  card.append(trendRow);
+  if (buildRows(ev).rows.length >= 2) {            // 그릴 기록이 2개 이상일 때만 그래프 버튼을 보임
+    const trendRow = el("div", "trend-row");
+    const trendBtn = el("button", "trend", "📈 시간대별 그래프");
+    trendBtn.type = "button";
+    trendBtn.addEventListener("click", () => openTrend(ev, trendBtn));
+    trendRow.append(trendBtn);
+    card.append(trendRow);
+  }
   return card;
 }
 
@@ -498,7 +500,7 @@ fetch("data.json", { cache: "no-store" })
     state.events = data.events;
     state.latest = data.latest_update;
     document.getElementById("updated").textContent = "데이터 기준 " + kstFull(data.latest_update);
-    render();
+    return loadHist().then(render);               // 기록을 먼저 받아야 그래프 버튼을 보일지 정할 수 있음
   })
   .catch(() => {
     document.getElementById("list").replaceChildren(
