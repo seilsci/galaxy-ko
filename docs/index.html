@@ -330,10 +330,6 @@ function buildRows(ev) {
     const r = {}; pcts.forEach((x, i) => { r[x] = p[2][i]; });
     rows.push({ t: p[0] * 1000, total: p[1], r });
   });
-  if (rows.length && live(ev) && state.latest) {         // 진행 중 대회는 마지막 값이 지금까지 이어진 것으로 그림
-    const last = rows[rows.length - 1], now = new Date(state.latest).getTime();
-    if (now > last.t) rows.push({ t: now, total: last.total, r: last.r, ext: true });
-  }
   const set = new Set(); rows.forEach(r => Object.keys(r.r).forEach(k => set.add(+k)));
   return { rows, pcts: [...set].sort((a, b) => a - b) };
 }
