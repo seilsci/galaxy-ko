@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, merge_histories, save_history, drop_points
+from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, expand
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -331,6 +331,19 @@ def main():
     dropped = sum(1 for eid, tss in bad.items() if drop_points(history, eid, tss))
     if dropped:
         print(f"튀는 값 지움: {dropped}개 대회")
+    # 시간이 지나는데 참가자 수가 줄어드는 값은 가짜 → 기록에서 지우고, 카드에도 마지막 정상 값을 보여 줌
+    fixed = set(clean_monotone(history))
+    if fixed:
+        from datetime import datetime, timezone
+        for e in events:
+            rows = expand(history["events"].get(str(e["id"])) or []) if str(e["id"]) in fixed else []
+            if rows:
+                ts, total, ranks, pcts = rows[-1]
+                e["total"] = total
+                e["tiers"] = [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]
+                e["updated_at"] = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+        result["latest_update"] = max(e["updated_at"] for e in events if e["updated_at"])
+        print(f"가짜 값(역행) 지움: {len(fixed)}개 대회")
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
 

@@ -117,3 +117,50 @@ def drop_points(history, event_id, bad_ts):
         add_snapshot(history, {"id": event_id, "total": total, "updated_at": iso,
                                "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
     return True
+
+
+def clean_monotone(history):
+    """시간이 지나는데 참가자 수가 줄어드는 점은 가짜(튀는 값)로 보고 지운다. 매번 해도 결과가 같다.
+
+    대회마다 참가자 수가 줄지 않는 가장 긴 점 묶음을 기준으로 삼고, 거기서 1% 넘게 벗어난 점을 지운다.
+    반환: 점을 지운 대회 id 목록
+    """
+    from bisect import bisect_right
+    fixed = []
+    for eid, pts in list(history["events"].items()):
+        rows = expand(pts)
+        idx = [i for i, r in enumerate(rows) if (r[1] or 0) > 0]
+        tails, tail_i, prev = [], [], {}
+        for i in idx:
+            v = rows[i][1]
+            pos = bisect_right(tails, v)
+            if pos == len(tails):
+                tails.append(v); tail_i.append(i)
+            else:
+                tails[pos] = v; tail_i[pos] = i
+            prev[i] = tail_i[pos - 1] if pos else None
+        keep = set()
+        i = tail_i[-1] if tail_i else None
+        while i is not None:
+            keep.add(i); i = prev[i]
+        # 지울 후보 중 이웃한 정상 값에서 1% 넘게 벗어난 것만 가짜로 본다(몇 명 차이의 흔들림은 그대로 둠)
+        drop = set()
+        for i in idx:
+            if i in keep:
+                continue
+            v = rows[i][1]
+            before = max((rows[j][1] for j in keep if j < i), default=None)
+            after = min((rows[j][1] for j in keep if j > i), default=None)
+            if (before is not None and v < before * 0.99) or (after is not None and v > after * 1.01):
+                drop.add(i)
+        if not drop:
+            continue
+        history["events"][eid] = []
+        for i, (ts, total, ranks, pcts) in enumerate(rows):
+            if i in drop:
+                continue
+            iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+            add_snapshot(history, {"id": eid, "total": total, "updated_at": iso,
+                                   "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
+        fixed.append(eid)
+    return fixed
