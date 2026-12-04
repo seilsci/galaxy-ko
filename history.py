@@ -102,3 +102,23 @@ def merge_histories(history, from_id, to_id):
 def save_history(history, path=HISTORY_PATH):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def split_history(history, from_id, to_id, end_ts, start_ts):
+    """한 대회 기록을 두 회차로 나눈다(같은 이름이 반복되는 대회). 매번 해도 결과가 같다.
+
+    - 시각 <= end_ts 인 점 → to_id(앞 회차), 시각 >= start_ts 인 점 → from_id(뒤 회차). 그 사이(튀는 값)는 버린다.
+    반환: 앞 회차의 마지막 점 (시각, 참가자 수, 순위 배열, % 배열) 또는 None
+    """
+    rows = expand(history["events"].get(str(from_id)) or [])
+    kept = {r[0]: r for r in expand(history["events"].get(str(to_id)) or [])}    # 이미 나눠 둔 앞 회차 기록도 유지
+    kept.update({r[0]: r for r in rows if r[0] <= end_ts})
+    first = [kept[t] for t in sorted(kept)]
+    second = [r for r in rows if r[0] >= start_ts]
+    for eid, part in ((to_id, first), (from_id, second)):
+        history["events"][str(eid)] = []
+        for ts, total, ranks, pcts in part:
+            iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+            add_snapshot(history, {"id": eid, "total": total, "updated_at": iso,
+                                   "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
+    return first[-1] if first else None
