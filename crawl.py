@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, merge_histories, save_history
+from history import add_snapshot, load_history, merge_histories, save_history, drop_points
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -24,6 +24,7 @@ TIER_KEY = re.compile(r"^(\d+(?:\.\d+)?)%$")
 
 SAME_PATH = ROOT / "same_events.json"
 FINISHED_PATH = ROOT / "finished_events.json"
+BAD_PATH = ROOT / "bad_points.json"
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
 OUT_PATH = ROOT / "docs" / "data.json"
@@ -324,6 +325,12 @@ def main():
     added += sum(1 for sn in (dc_snaps or []) if add_snapshot(history, sn, fallback_ts=now))
     merged_h = sum(1 for z_id, g_id in linked if merge_histories(history, z_id, g_id))
     print(f"기록 합침: {merged_h}쌍")
+    bad = {}
+    for b in load_json(BAD_PATH, []):
+        bad.setdefault(b["id"], set()).add(b["ts"])
+    dropped = sum(1 for eid, tss in bad.items() if drop_points(history, eid, tss))
+    if dropped:
+        print(f"튀는 값 지움: {dropped}개 대회")
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
 
