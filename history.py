@@ -213,3 +213,39 @@ def clean_monotone(history):
     if not history.get("pending"):
         history.pop("pending", None)
     return fixed
+
+
+def floor_rank(total, pct, rank):
+    """인게임 기준: 상위 pct%의 순위는 참가자 수 × pct/100 을 내림한 값. 반올림·올림으로 1 미만 차이 나는 값만 내림으로 맞춘다."""
+    if not total or pct >= 100:
+        return rank
+    exact = total * pct / 100
+    fl = int(exact + 1e-9)
+    return fl if (fl != rank and abs(rank - exact) < 1) else rank
+
+
+def floor_tiers(total, tiers):
+    """tiers([{pct, rank}...])의 순위를 내림 기준으로 맞춘다(제자리 수정). 바뀐 개수를 돌려줌."""
+    n = 0
+    for t in tiers or []:
+        r = floor_rank(total, t["pct"], t["rank"])
+        if r != t["rank"]:
+            t["rank"] = r; n += 1
+    return n
+
+
+def normalize_ranks(history):
+    """기록 전체의 순위를 내림 기준으로 맞춘다. 매번 해도 결과가 같다. 바뀐 대회 id 목록을 돌려줌."""
+    changed = []
+    for eid, pts in list(history["events"].items()):
+        rows = expand(pts)
+        new = [(ts, total, [floor_rank(total, p, r) for p, r in zip(pcts, ranks)], pcts) for ts, total, ranks, pcts in rows]
+        if new == rows:
+            continue
+        history["events"][eid] = []
+        for ts, total, ranks, pcts in new:
+            iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+            add_snapshot(history, {"id": eid, "total": total, "updated_at": iso,
+                                   "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
+        changed.append(eid)
+    return changed

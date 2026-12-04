@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, expand
+from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, expand, floor_tiers, normalize_ranks
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -309,11 +309,15 @@ def main():
         sys.exit("두 출처 모두 받지 못해 data.json을 덮어쓰지 않습니다.")
 
     new_events = (sb_events or []) + (dc_events or [])
+    for e in new_events + list(dc_snaps or []):          # 인게임 기준: 컷 순위는 참가자 수 × % 를 내림
+        floor_tiers(e.get("total"), e.get("tiers"))
     events = merge_events(old.get("events", []), new_events)
     linked = link_same_events(events, load_json(SAME_PATH, []))
     force_finished(events, load_json(FINISHED_PATH, []))
     expire_events(events, now)
     ensure_100(events)
+    for e in events:                                     # 예전에 저장된 카드도 같은 기준으로
+        floor_tiers(e.get("total"), e.get("tiers"))
     result = {
         "latest_update": max(e["updated_at"] for e in events if e["updated_at"]),
         "events": events,
@@ -325,6 +329,7 @@ def main():
     added += sum(1 for sn in (dc_snaps or []) if add_snapshot(history, sn, fallback_ts=now))
     merged_h = sum(1 for z_id, g_id in linked if merge_histories(history, z_id, g_id))
     print(f"기록 합침: {merged_h}쌍")
+    normalize_ranks(history)                             # 기록도 내림 기준으로 (매번 해도 같음)
     bad = {}
     for b in load_json(BAD_PATH, []):
         bad.setdefault(b["id"], set()).add(b["ts"])
