@@ -132,6 +132,10 @@ def clean_monotone(history):
     fixed = []
     for eid, pts in list(history["events"].items()):
         rows = expand(pts)
+        pend = history.get("pending", {}).pop(eid, None)      # 지난번에 "다음 기록을 보고 판단"하려고 보류한 점
+        inserted = False
+        if pend and all(r[0] != pend[0] for r in rows):
+            rows.append((pend[0], pend[1], list(pend[2]), list(pend[3]))); rows.sort(key=lambda r: r[0]); inserted = True
         idx = [i for i, r in enumerate(rows) if (r[1] or 0) > 0]
         tails, tail_i, prev = [], [], {}
         for i in idx:
@@ -160,19 +164,27 @@ def clean_monotone(history):
         # (전체 참가자 수나 어느 순위든 해당. 다음 기록도 비슷하게 높으면 진짜 변화로 인정. 가장 최근 점은 다음 기록이 올 때까지 보류)
         def vec(r):
             d = {"total": r[1] or 0}; d.update({p: x for p, x in zip(r[3], r[2])}); return d
+        trusted = history.get("trusted", {}).get(eid, 0)      # 이 시각까지의 점은 이미 진짜로 확인됨
         alive = [i for i in range(len(rows)) if i not in drop]
         prev = None
         for n, i in enumerate(alive):
             cur = vec(rows[i])
-            if prev is not None and n >= 3:
+            if prev is not None and n >= 3 and rows[i][0] > trusted:
                 nxt = vec(rows[alive[n + 1]]) if n + 1 < len(alive) else None
                 for k, v in cur.items():
                     pv = prev.get(k, 0)
-                    if pv > 0 and v >= UP_SPIKE * pv and not (nxt is not None and nxt.get(k, 0) >= v / 2):
-                        drop.add(i); break
+                    if not (pv > 0 and v >= UP_SPIKE * pv):
+                        continue
+                    if nxt is not None and nxt.get(k, 0) >= v / 2:      # 다음 기록이 이어짐 → 진짜 변화로 인정하고 기억해 둠
+                        history.setdefault("trusted", {})[eid] = trusted = max(trusted, rows[i][0])
+                        continue
+                    drop.add(i)
+                    if nxt is None:                                      # 가장 최근 점: 다음 기록이 이어지면 진짜일 수 있어 보류해 둠
+                        history.setdefault("pending", {})[eid] = [rows[i][0], rows[i][1], rows[i][2], rows[i][3]]
+                    break
             if i not in drop:
                 prev = cur
-        if not drop:
+        if not drop and not inserted:
             continue
         history["events"][eid] = []
         for i, (ts, total, ranks, pcts) in enumerate(rows):
@@ -181,5 +193,8 @@ def clean_monotone(history):
             iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
             add_snapshot(history, {"id": eid, "total": total, "updated_at": iso,
                                    "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
-        fixed.append(eid)
+        if drop:
+            fixed.append(eid)
+    if not history.get("pending"):
+        history.pop("pending", None)
     return fixed
