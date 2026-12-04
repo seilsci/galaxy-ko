@@ -119,6 +119,9 @@ def drop_points(history, event_id, bad_ts):
     return True
 
 
+UP_SPIKE = 3   # 직전 정상 값의 몇 배 이상이면 위로 튀는 값 후보로 볼지
+
+
 def clean_monotone(history):
     """시간이 지나는데 참가자 수가 줄어드는 점은 가짜(튀는 값)로 보고 지운다. 매번 해도 결과가 같다.
 
@@ -153,6 +156,22 @@ def clean_monotone(history):
             after = min((rows[j][1] for j in keep if j > i), default=None)
             if (before is not None and v < before * 0.99) or (after is not None and v > after * 1.01):
                 drop.add(i)
+        # 위로 튀는 값: 초기 점(앞 3개)이 아닌데 직전 정상 값의 3배 이상이고, 다음 기록이 이어지지 않으면 가짜
+        # (전체 참가자 수나 어느 순위든 해당. 다음 기록도 비슷하게 높으면 진짜 변화로 인정. 가장 최근 점은 다음 기록이 올 때까지 보류)
+        def vec(r):
+            d = {"total": r[1] or 0}; d.update({p: x for p, x in zip(r[3], r[2])}); return d
+        alive = [i for i in range(len(rows)) if i not in drop]
+        prev = None
+        for n, i in enumerate(alive):
+            cur = vec(rows[i])
+            if prev is not None and n >= 3:
+                nxt = vec(rows[alive[n + 1]]) if n + 1 < len(alive) else None
+                for k, v in cur.items():
+                    pv = prev.get(k, 0)
+                    if pv > 0 and v >= UP_SPIKE * pv and not (nxt is not None and nxt.get(k, 0) >= v / 2):
+                        drop.add(i); break
+            if i not in drop:
+                prev = cur
         if not drop:
             continue
         history["events"][eid] = []
