@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, merge_histories, save_history, split_history
+from history import add_snapshot, load_history, merge_histories, save_history
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -24,7 +24,6 @@ TIER_KEY = re.compile(r"^(\d+(?:\.\d+)?)%$")
 
 SAME_PATH = ROOT / "same_events.json"
 FINISHED_PATH = ROOT / "finished_events.json"
-SPLIT_PATH = ROOT / "split_events.json"
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
 OUT_PATH = ROOT / "docs" / "data.json"
@@ -293,28 +292,6 @@ def force_finished(events, names):
         print(f"지난 대회로 돌림: {n}개")
 
 
-def split_runs(events, history, rules):
-    """같은 이름이 반복되는 대회를 두 회차로 나눈다(split_events.json). 앞 회차는 지난 대회 카드로 따로 만든다.
-
-    매번 새로 계산해도 결과가 같다: 기록은 split_history가 다시 나누고, 앞 회차 카드는 id로 덮어쓴다.
-    """
-    from datetime import datetime, timezone
-    for rule in rules:
-        cur = next((e for e in events if e["id"] == rule["id"]), None)
-        last = split_history(history, rule["id"], rule["old_id"], rule["end_ts"], rule["start_ts"])
-        if not cur or not last:
-            continue
-        ts, total, ranks, pcts = last
-        iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
-        prev = dict(cur)
-        prev.update({"id": rule["old_id"], "status": "finished", "ends_at": ts, "total": total,
-                     "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)], "updated_at": iso})
-        prev.pop("dup_of", None)
-        events[:] = [e for e in events if e["id"] != rule["old_id"]] + [prev]
-        cur["created_at"] = datetime.fromtimestamp(rule["start_ts"], tz=timezone.utc).isoformat()
-        print(f"회차 나눔: {cur['name_ko']} → 앞 회차 {rule['old_id']} / 뒤 회차 {rule['id']}")
-
-
 def main():
     glossary = load_json(GLOSSARY_PATH, {})
     cache = load_json(CACHE_PATH, {})
@@ -347,8 +324,6 @@ def main():
     added += sum(1 for sn in (dc_snaps or []) if add_snapshot(history, sn, fallback_ts=now))
     merged_h = sum(1 for z_id, g_id in linked if merge_histories(history, z_id, g_id))
     print(f"기록 합침: {merged_h}쌍")
-    split_runs(events, history, load_json(SPLIT_PATH, []))
-    events.sort(key=lambda e: (e.get("updated_at") or "", str(e["id"])), reverse=True)
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
 
