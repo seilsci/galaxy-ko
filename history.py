@@ -102,3 +102,18 @@ def merge_histories(history, from_id, to_id):
 def save_history(history, path=HISTORY_PATH):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def drop_points(history, event_id, bad_ts):
+    """잘못 들어온 튀는 값(시각이 bad_ts 중 하나인 점)을 기록에서 지운다. 매번 해도 결과가 같다. 지웠으면 True."""
+    pts = history["events"].get(str(event_id)) or []
+    rows = expand(pts)
+    keep = [r for r in rows if r[0] not in bad_ts]
+    if len(keep) == len(rows):
+        return False
+    history["events"][str(event_id)] = []
+    for ts, total, ranks, pcts in keep:
+        iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+        add_snapshot(history, {"id": event_id, "total": total, "updated_at": iso,
+                               "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
+    return True
