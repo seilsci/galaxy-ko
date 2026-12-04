@@ -1,6 +1,44 @@
 {
- "latest_update": "2026-12-04T07:25:07+00:00",
+ "latest_update": "2026-12-04T08:33:55+00:00",
  "events": [
+  {
+   "id": 1796720400846,
+   "name_ko": "Mazda Furai Car Hunt Riot",
+   "name_zh": "Mazda Furai Car Hunt Riot",
+   "name_en": "Mazda Furai Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1796720400,
+   "total": 27230,
+   "created_at": "2026-12-04T08:33:55+00:00",
+   "updated_at": "2026-12-04T08:33:55+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 272
+    },
+    {
+     "pct": 5,
+     "rank": 1361
+    },
+    {
+     "pct": 25,
+     "rank": 6807
+    },
+    {
+     "pct": 50,
+     "rank": 13615
+    },
+    {
+     "pct": 75,
+     "rank": 20422
+    },
+    {
+     "pct": 100,
+     "rank": 27230
+    }
+   ],
+   "src": "discord"
+  },
   {
    "id": 1796893200362,
    "name_ko": "BoS Black Friday (III)",
@@ -333,44 +371,6 @@
     {
      "pct": 100,
      "rank": 36219
-    }
-   ],
-   "src": "discord"
-  },
-  {
-   "id": 1796720400846,
-   "name_ko": "Mazda Furai Car Hunt Riot",
-   "name_zh": "Mazda Furai Car Hunt Riot",
-   "name_en": "Mazda Furai Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1796720400,
-   "total": 17375,
-   "created_at": "2026-12-03T19:43:00+00:00",
-   "updated_at": "2026-12-03T19:43:00+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 173
-    },
-    {
-     "pct": 5,
-     "rank": 868
-    },
-    {
-     "pct": 25,
-     "rank": 4343
-    },
-    {
-     "pct": 50,
-     "rank": 8687
-    },
-    {
-     "pct": 75,
-     "rank": 13031
-    },
-    {
-     "pct": 100,
-     "rank": 17375
     }
    ],
    "src": "discord"
