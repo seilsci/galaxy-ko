@@ -331,6 +331,8 @@ function buildRows(ev) {
     rows.push({ t: p[0] * 1000, total: p[1], r });
   });
   const set = new Set(); rows.forEach(r => Object.keys(r.r).forEach(k => set.add(+k)));
+  // 일부 시점에 없는 퍼센트는 참가자 수 × 퍼센트로 채움 (순위가 참가자 수에 비례하므로)
+  rows.forEach(r => { if (r.total > 0) set.forEach(p => { if (!(r.r[p] > 0)) r.r[p] = Math.max(1, Math.round(r.total * p / 100)); }); });
   return { rows, pcts: [...set].sort((a, b) => a - b) };
 }
 
