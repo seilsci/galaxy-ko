@@ -119,7 +119,10 @@ def drop_points(history, event_id, bad_ts):
     return True
 
 
-UP_SPIKE = 3   # 직전 정상 값의 몇 배 이상이면 위로 튀는 값 후보로 볼지
+UP_SPIKE = 3          # 직전 정상 값의 몇 배 이상이면 위로 튀는 값 후보로 볼지
+SLOPE_TOL = 15        # 최근 정상 구간의 시간당 증가량(기울기)의 몇 배 넘게 가파르면 후보로 볼지 (실제 기록의 정상 최대는 8배)
+SLOPE_MIN_JUMP = 1.3  # 기울기 검사는 직전 값보다 1.3배 이상 늘었을 때만(평평한 구간의 작은 변화는 무시)
+SLOPE_MIN_N = 6       # 기울기 검사에 필요한 정상 점 수(그보다 초기엔 검사 안 함)
 
 
 def clean_monotone(history):
@@ -167,15 +170,25 @@ def clean_monotone(history):
         trusted = history.get("trusted", {}).get(eid, 0)      # 이 시각까지의 점은 이미 진짜로 확인됨
         alive = [i for i in range(len(rows)) if i not in drop]
         prev = None
+        kept = []                                              # 지금까지 정상으로 본 (시각, 참가자 수)
         for n, i in enumerate(alive):
             cur = vec(rows[i])
             if prev is not None and n >= 3 and rows[i][0] > trusted:
                 nxt = vec(rows[alive[n + 1]]) if n + 1 < len(alive) else None
-                for k, v in cur.items():
-                    pv = prev.get(k, 0)
-                    if not (pv > 0 and v >= UP_SPIKE * pv):
-                        continue
-                    if nxt is not None and nxt.get(k, 0) >= v / 2:      # 다음 기록이 이어짐 → 진짜 변화로 인정하고 기억해 둠
+                # 의심 항목: (키, 값, 직전 값, 다음 기록이 이 값 이상이면 이어진 것으로 보는 기준)
+                sus = [(k, v, prev[k], v / 2) for k, v in cur.items() if prev.get(k, 0) > 0 and v >= UP_SPIKE * prev[k]]
+                # 시간 기울기 검사: 최근 정상 구간들의 기울기(시간당 증가)에 비해 이번 구간이 너무 가파르면 의심
+                if n >= SLOPE_MIN_N and cur["total"] > 0 and prev.get("total", 0) > 0 and len(kept) >= SLOPE_MIN_N - 1:
+                    segs = [(kept[j][1] - kept[j - 1][1]) / max(kept[j][0] - kept[j - 1][0], 1) for j in range(len(kept) - SLOPE_MIN_N + 2, len(kept))]
+                    segs = sorted(x for x in segs if x > 0)
+                    if segs:
+                        ref = segs[len(segs) // 2]
+                        pv, v = prev["total"], cur["total"]
+                        slope = (v - pv) / max(rows[i][0] - kept[-1][0], 1)
+                        if v >= SLOPE_MIN_JUMP * pv and slope > SLOPE_TOL * ref:
+                            sus.append(("total", v, pv, pv + (v - pv) / 2))
+                for k, v, pv, floor in sus:
+                    if nxt is not None and nxt.get(k, 0) >= floor:      # 다음 기록이 이어짐 → 진짜 변화로 인정하고 기억해 둠
                         history.setdefault("trusted", {})[eid] = trusted = max(trusted, rows[i][0])
                         continue
                     drop.add(i)
@@ -184,6 +197,8 @@ def clean_monotone(history):
                     break
             if i not in drop:
                 prev = cur
+                if rows[i][1]:
+                    kept.append((rows[i][0], rows[i][1]))
         if not drop and not inserted:
             continue
         history["events"][eid] = []
