@@ -374,20 +374,12 @@ def main():
     # 마감 인원 예측: 진행 중이고 종료 시각이 있는 대회는 모두(지난 대회에는 예측을 남기지 않음)
     for e in events:
         e.pop("forecast", None)
-    def _ep(iso):
-        from datetime import datetime
-        try:
-            return datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp() if iso else None
-        except ValueError:
-            return None
-    live_end = {str(e["id"]): {"end": e["ends_at"], "start": _ep(e.get("created_at")), "total": e.get("total"), "ts": _ep(e.get("updated_at"))}
-                for e in events if e.get("status") == "active" and e.get("ends_at") and e["ends_at"] > now and not e.get("dup_of")}
-    done_ids = {str(e["id"]) for e in events if e.get("status") == "finished"}
-    fc = forecast_final(history, live_end, done_ids, now_ts=now)
+    fc = forecast_final(history, events, now_ts=now)
+    live_n = sum(1 for e in events if e.get("status") == "active" and e.get("ends_at") and e["ends_at"] > now and not e.get("dup_of"))
     for e in events:
         if str(e["id"]) in fc:
             e["forecast"] = fc[str(e["id"])]
-    print(f"[마감 인원 예측] 진행 중 {len(live_end)}개 중 {len(fc)}개 예측")
+    print(f"[마감 인원 예측] 진행 중 {live_n}개 중 {len(fc)}개 예측")
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
 

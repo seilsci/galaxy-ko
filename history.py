@@ -274,87 +274,166 @@ def spike_margins(history):
     return best
 
 
-def forecast_final(history, live, finished_ids, now_ts=None, min_train_points=25, min_train_days=5,
-                   half_life_days=60, min_errs=5):
-    """진행 중 대회의 마감 때 총 참가자 수를 예측한다(기록을 바꾸지 않음).
+import math as _math
+import re as _re
 
-    - 지난 대회 곡선을 '진행률(첫 기록~종료 시각) → 최종 대비 비율'로 맞춰 쓰되, **같은 진행률에서 현재 인원이 가장 비슷한(로그 거리) 대회**만 참고한다(총인원 규모별로 따로).
-    - 참고하는 대회 수 k는 모수(끝난 대회 수) n에 맞춰 늘린다: k = clamp(round(sqrt(n)), 3, 8).
-    - 오래된 대회일수록 가중치를 줄인다(half_life_days마다 절반) → 가중 중앙값으로 최신 자료에 맞춘다.
-    - 오차(err)는 **시간순 시험**: 각 지난 대회를 '그보다 먼저 끝난 대회만' 써서 같은 진행률에서 예측해 본 오차의 최신 가중 중앙값(%).
-      표시하는 오차는 중앙값이 아니라 **75% 지점**(지난 시험에서 4번 중 3번은 이 안에 들어옴) — 중앙값은 큰 오차를 가려서 낙관적이다.\n      미래 정보를 쓰지 않아서 실제 정확도에 가깝고, 데이터가 쌓여 정확해지면 저절로 줄어든다.
-    live: {id(str): {"end": 종료 시각 epoch초, "start": 카드 생성 시각 epoch초, "total": 카드 인원, "ts": 카드 시각 epoch초}}, finished_ids: 끝난 대회 id 집합(str).
-    진행 중인 대회는 모두 예측한다(기록이 없거나 적으면 카드 값으로, 진행률이 낮을수록 ± 가 커진다).
-    반환: {id: {"total": 예측 인원(유효숫자 2자리), "err": 오차 %, "f": 진행률}}
-    """
-    import math
-    import time
+# 같은 대회인데 이름이 서로 다르게 들어오는 경우의 별칭(정규화된 이름 → 대표 이름)
+NAME_ALIASES = {"weeklycompetition": "주간경쟁", "周赛": "주간경쟁"}
+
+
+def name_keys(e):
+    """대회 이름 표(한글·영어·중국어)를 비교용으로 정규화한 집합. 숫자·공백·소괄호·기호는 지우고 [Switch] 같은 대괄호 표시는 남긴다."""
+    ks = set()
+    for f in ("name_zh", "name_en", "name_ko"):
+        v = e.get(f)
+        if v:
+            k = _re.sub(r"[\d\s()（）\-_]+", "", v).lower()
+            if k:
+                ks.add(NAME_ALIASES.get(k, k))
+    return frozenset(ks)
+
+
+def _wquantile(vals, ws, q=0.5):
+    tot, c = sum(ws), 0.0
+    for v, w in sorted(zip(vals, ws)):
+        c += w
+        if c >= tot * q:
+            return v
+
+
+def _at(rows, t):
     from bisect import bisect_right
+    i = bisect_right([r[0] for r in rows], t) - 1
+    return rows[max(i, 0)][1]
 
+
+def _shape_predict(pool, keys, now, f, ref_ts, half, use_names=True):
+    """곡선 방식 예측: 같은 이름 대회(곡선 있는 것)를 먼저, 모자라면 같은 진행률에서 현재 인원이 비슷한 대회로 채워 k개를 고른다."""
+    if not pool:
+        return None
+    k = max(3, min(8, round(_math.sqrt(len(pool)))))
+    dist = lambda o: abs(_math.log(_at(o["rows"], o["t0"] + f * (o["t1"] - o["t0"])) / now))
+    same = sorted([o for o in pool if use_names and keys and (o["keys"] & keys)], key=dist)[:k]
+    rest = sorted([o for o in pool if o not in same], key=dist)[:max(k - len(same), 0)]
+    near = same + rest
+    ratios = [_at(o["rows"], o["t0"] + f * (o["t1"] - o["t0"])) / o["fin"] for o in near]
+    ws = [0.5 ** (max(ref_ts - o["t1"], 0) / half) * (2.0 if o in same else 1.0) for o in near]
+    return now / _wquantile(ratios, ws)
+
+
+def _prior(finals, keys, ref_ts, half):
+    """같은 이름 지난 대회들의 최종 인원 → (중앙값, 로그 표준편차 추정, 개수). 이름이 같은 게 없으면 None."""
+    peers = [(t, tot) for (t, tot, ks) in finals if keys and (ks & keys) and t < ref_ts and tot > 0]
+    if not peers:
+        return None
+    ws = [0.5 ** (max(ref_ts - t, 0) / half) for t, _ in peers]
+    logs = [_math.log(tot) for _, tot in peers]
+    med = _wquantile(logs, ws)
+    mad = _wquantile([abs(x - med) for x in logs], ws)
+    sigma = max(0.04, 1.4826 * mad) if len(peers) >= 3 else 0.35 if len(peers) == 1 else 0.2
+    return _math.exp(med), sigma, len(peers)
+
+
+def _combine(shape, sig_shape, prior):
+    """곡선 예측과 같은 이름 최종 인원 기준값을 로그 눈금에서 섞는다(더 믿을 만한 쪽에 가중, 역분산). 반환: (예측, 로그 표준편차)"""
+    if not prior:
+        return shape, sig_shape
+    p, sig_p, _ = prior
+    w_s, w_p = 1 / sig_shape ** 2, 1 / sig_p ** 2
+    return _math.exp((w_s * _math.log(shape) + w_p * _math.log(p)) / (w_s + w_p)), (1 / (w_s + w_p)) ** 0.5
+
+
+def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_days=5, half_life_days=60, min_errs=5, use_names=True):
+    """진행 중 대회의 마감 때 총 참가자 수를 예측한다(기록을 바꾸지 않음). events: data.json의 대회 목록.
+
+    1) 곡선 방식: 지난 대회 곡선을 '진행률(첫 기록~종료 시각) → 최종 대비 비율'로 맞춰 쓴다.
+       **이름이 같은 지난 대회(곡선 있는 것)를 먼저** 쓰고, 모자라면 같은 진행률에서 현재 인원이 비슷한 대회로 채운다(규모별).
+       참고 대회 수 k=clamp(√모수,3,8), 오래된 대회일수록 가중치를 줄이는 가중 중앙값(60일마다 절반).
+    2) 같은 이름 지난 대회의 **최종 인원**(곡선이 없어도 됨)을 기준값으로 두고, 곡선 예측과 로그 눈금에서 역분산 가중으로 섞는다
+       → 같은 이름 대회의 최종 인원이 일정할수록 기준값을 더 믿고, 진행률이 높아져 곡선이 정확해지면 곡선을 더 믿는다.
+    3) 오차(err)는 시간순 시험(그 대회보다 먼저 끝난 대회만 사용)의 최신 가중 **75% 지점**. 같은 방식(이름 우선·기준값 섞기)으로 시험한다.
+    반환: {id(str): {"total": 예측(유효숫자 2자리), "err": 오차 %, "f": 진행률}}
+    """
+    import time
+    from datetime import datetime
     now_ts = now_ts or time.time()
     half = half_life_days * 86400
 
-    def at(rows, t):
-        i = bisect_right([r[0] for r in rows], t) - 1
-        return rows[max(i, 0)][1]
-
-    def wmedian(vals, ws, q=0.5):                          # 가중 분위수(q=0.5가 중앙값)
-        tot, c = sum(ws), 0.0
-        for v, w in sorted(zip(vals, ws)):
-            c += w
-            if c >= tot * q:
-                return v
-
-    train = []                                              # (끝난 시각, 기록, 첫 기록 시각, 최종 인원) — 끝난 순서
-    for eid, pts in history["events"].items():
-        if eid not in finished_ids or eid in live:
-            continue
-        rows = [(r[0], r[1]) for r in expand(pts) if (r[1] or 0) > 0]
-        if len(rows) >= min_train_points and rows[-1][0] - rows[0][0] >= min_train_days * 86400:
-            train.append((rows[-1][0], rows, rows[0][0], rows[-1][1]))
-    train.sort(key=lambda x: x[0])
-
-    def predict(pool, now, f, ref_ts):
-        if not pool:
+    def ep(iso):
+        try:
+            return datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp() if iso else None
+        except ValueError:
             return None
-        k = max(3, min(8, round(math.sqrt(len(pool)))))
-        near = sorted(pool, key=lambda o: abs(math.log(at(o[1], o[2] + f * (o[0] - o[2])) / now)))[:k]
-        ratios = [at(o[1], o[2] + f * (o[0] - o[2])) / o[3] for o in near]
-        ws = [0.5 ** (max(ref_ts - o[0], 0) / half) for o in near]
-        return now / wmedian(ratios, ws)
+
+    live, train, finals = {}, [], []
+    for e in events:
+        if e.get("dup_of"):
+            continue
+        eid = str(e["id"]); keys = name_keys(e)
+        if e.get("status") == "active" and e.get("ends_at") and e["ends_at"] > now_ts:
+            live[eid] = {"end": e["ends_at"], "start": ep(e.get("created_at")), "total": e.get("total"), "ts": ep(e.get("updated_at")), "keys": keys}
+        elif e.get("status") == "finished" and (e.get("total") or 0) > 0:
+            rows = [(r[0], r[1]) for r in expand(history["events"].get(eid) or []) if (r[1] or 0) > 0]
+            t_end = rows[-1][0] if rows else (e.get("ends_at") or ep(e.get("updated_at")))
+            if not t_end:
+                continue
+            finals.append((t_end, e["total"], keys))
+            if len(rows) >= min_train_points and rows[-1][0] - rows[0][0] >= min_train_days * 86400:
+                train.append({"id": eid, "rows": rows, "t0": rows[0][0], "t1": rows[-1][0], "fin": rows[-1][1], "keys": keys})
+    train.sort(key=lambda o: o["t1"])
+    finals.sort(key=lambda x: x[0])
+
+    def estimate(pool, fin_pool, keys, now, f, ref_ts, sig_shape):
+        shape = _shape_predict(pool, keys, now, f, ref_ts, half, use_names)
+        if not shape:
+            return None
+        return _combine(shape, sig_shape, _prior(fin_pool, keys, ref_ts, half) if use_names else None)[0]
 
     out = {}
     for eid, info in live.items():
-        end = info.get("end")
         rows = [(r[0], r[1]) for r in expand(history["events"].get(eid) or []) if (r[1] or 0) > 0]
-        # 기록이 없거나 적으면 카드의 현재 값(인원·시각)을 쓴다. 시작 시각은 첫 기록·카드 생성 시각 중 빠른 쪽.
         if rows:
             cur_ts, now = rows[-1]
-        elif info.get("total") and info.get("ts"):
+        elif info["total"] and info["ts"]:
             cur_ts, now = info["ts"], info["total"]
         else:
             continue
-        starts = [x for x in ([rows[0][0]] if rows else []) + [info.get("start")] if x]
-        if not end or not starts:
+        starts = [x for x in ([rows[0][0]] if rows else []) + [info["start"]] if x]
+        if not starts or info["end"] <= min(starts):
             continue
         t0 = min(starts)
-        if end <= t0:
+        f = min(max((cur_ts - t0) / (info["end"] - t0), 0.0), 0.99)
+        # 곡선 방식만의 시간순 오차(섞을 때의 곡선 쪽 불확실성)
+        sh_errs = []
+        for i, o in enumerate(train):
+            if i < 4:
+                continue
+            p = _shape_predict(train[:i], o["keys"], _at(o["rows"], o["t0"] + f * (o["t1"] - o["t0"])), f, o["t1"], half, use_names)
+            if p:
+                sh_errs.append(abs(p - o["fin"]) / o["fin"])
+        if len(sh_errs) < min_errs:
             continue
-        f = min(max((cur_ts - t0) / (end - t0), 0.0), 0.99)
-        pred = predict(train, now, f, now_ts)
+        sig_shape = max(0.03, sorted(sh_errs)[int(len(sh_errs) * 0.75)] / 1.15)
+        pred = estimate(train, finals, info["keys"], now, f, now_ts, sig_shape)
         if not pred:
             continue
+        # 전체 방식(이름 우선 + 기준값 섞기)의 시간순 오차 → 표시할 ±
+        # 같은 이름 지난 대회가 있는 대회끼리 / 없는 대회끼리만 비교한다(이름 정보가 있는 쪽은 원래 더 잘 맞아서 섞으면 ±가 낙관적이 됨)
+        has_prior = bool(use_names and _prior(finals, info["keys"], now_ts, half))
         errs, ws = [], []
-        for i, (t1, r, a, fin) in enumerate(train):
-            if i < 4:                                      # 앞선 대회가 너무 적으면 시험 안 함
+        for i, o in enumerate(train):
+            if i < 4:
                 continue
-            p = predict(train[:i], at(r, a + f * (t1 - a)), f, t1)
+            fin_before = [x for x in finals if x[0] < o["t1"]]
+            if bool(use_names and _prior(fin_before, o["keys"], o["t1"], half)) != has_prior:
+                continue
+            p = estimate(train[:i], fin_before, o["keys"], _at(o["rows"], o["t0"] + f * (o["t1"] - o["t0"])), f, o["t1"], sig_shape)
             if p:
-                errs.append(abs(p - fin) / fin)
-                ws.append(0.5 ** (max(now_ts - t1, 0) / half))
-        if len(errs) < min_errs:
-            continue
+                errs.append(abs(p - o["fin"]) / o["fin"]); ws.append(0.5 ** (max(now_ts - o["t1"], 0) / half))
+        if len(errs) < min_errs:                           # 비교할 대회가 모자라면 곡선 방식만의 오차(더 보수적)를 씀
+            errs = sh_errs
+            ws = [1.0] * len(errs)
         digits = len(str(int(pred))) - 2
         out[eid] = {"total": int(round(pred, -digits)) if digits > 0 else int(pred),
-                    "err": max(1, round(wmedian(errs, ws, 0.75) * 100)), "f": round(f, 2)}
+                    "err": max(1, round(_wquantile(errs, ws, 0.75) * 100)), "f": round(f, 2)}
     return out
