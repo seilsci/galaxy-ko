@@ -17,6 +17,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - `tools/backfill_history.py`: 과거 커밋(606개)의 data.json에서 기록 복원(대회 232개·3,904점).
 - `bad_points.json`: 기록에서 직접 지울 튀는 점 `[{"id","ts"(epoch초),"note"}]`. 매번 적용(멱등). 지금은 Overclock Showcase 12/3 03:17(17,492명) 1건.
 - `end_overrides.json`: 디스코드 글의 종료 시각이 인게임과 다를 때 `ends_at`(epoch초)을 직접 지정 `[{"id","ends_at","note"}]`. `crawl.py`가 매번 이 값으로 덮어씀(id는 글의 원래 종료 시각으로 만든 값이라 그대로 둠). 지금은 Ferrari F80 Spotlight 12/10 18:00 KST(글에는 19:00) 1건.
+- 종료 시각 점검: 대회(TLE) 마감은 보통 한국 시간 **09:00 또는 18:00**. 디스코드 글이 다른 시각을 주면 **그대로 적용**하고(자동 보정 안 함) `crawl.py` 로그에 `[종료 시각 점검] ⚠`로 표시 → 사용자가 인게임에서 다시 확인, 다르면 `end_overrides.json`에 추가.
 - `docs/index.html`: 화면. 카드마다 "📈 시간대별 그래프" 버튼 → 꺾은선 그래프 창(닫기 ✕·바깥 클릭·Esc, 기간 전체/7일/3일/24시간, 선형(기본)/로그 눈금, 상위 % 칩으로 선 켜고 끄기, 마우스 올리면 표 형태 말풍선(시각·각 컷 순위·참가자), 터치하면 말풍선 유지, 화면 밖으로 안 삐져나감).
 - `.github/workflows/update.yml`: 매시 23분(cron) + workflow_dispatch로 `crawl.py` 실행, 바뀌면 `docs/data.json`·`docs/history.json`·`translation_cache.json`을 "데이터 갱신"으로 커밋. `glossary.json`을 push해도 바로 실행.
 
