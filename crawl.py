@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, expand, floor_tiers, normalize_ranks, spike_margins, UP_SPIKE, SLOPE_TOL
+from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, expand, floor_tiers, normalize_ranks, spike_margins, UP_SPIKE, SLOPE_TOL, forecast_final
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -356,6 +356,17 @@ def main():
         pct = round((v - base) / (limit - base) * 100)          # 증가 배수는 1배(변화 없음)가 출발점
         warn = "  ⚠ 기준에 가까움 — history.py 기준값 점검" if pct >= 50 else ""
         print(f"[튀는 값 점검] {label} {v:.2f} / 기준 {limit} ({pct}%) — {names.get(eid, eid)}{warn}")
+    # 마감 인원 예측: 진행 중이고 종료 시각이 있는 대회만(지난 대회·조건 미달 카드에는 예측을 남기지 않음)
+    for e in events:
+        e.pop("forecast", None)
+    live_end = {str(e["id"]): e["ends_at"] for e in events
+                if e.get("status") == "active" and e.get("ends_at") and e["ends_at"] > now and not e.get("dup_of")}
+    done_ids = {str(e["id"]) for e in events if e.get("status") == "finished"}
+    fc = forecast_final(history, live_end, done_ids, now_ts=now)
+    for e in events:
+        if str(e["id"]) in fc:
+            e["forecast"] = fc[str(e["id"])]
+    print(f"[마감 인원 예측] 진행 중 {len(live_end)}개 중 {len(fc)}개 예측")
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
 

@@ -37,7 +37,12 @@
      "rank": 23431
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast": {
+    "total": 29000,
+    "err": 9,
+    "f": 0.69
+   }
   },
   {
    "id": 1796720400846,
@@ -239,7 +244,12 @@
      "rank": 155645
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast": {
+    "total": 190000,
+    "err": 12,
+    "f": 0.57
+   }
   },
   {
    "id": 1796461200794,
@@ -327,7 +337,12 @@
      "rank": 115907
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast": {
+    "total": 150000,
+    "err": 12,
+    "f": 0.56
+   }
   },
   {
    "id": 1796893200437,
@@ -361,7 +376,12 @@
      "rank": 124006
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast": {
+    "total": 160000,
+    "err": 12,
+    "f": 0.56
+   }
   },
   {
    "id": 1796806800790,
@@ -403,7 +423,12 @@
      "rank": 374614
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast": {
+    "total": 420000,
+    "err": 8,
+    "f": 0.82
+   }
   },
   {
    "id": 1796342400330,
