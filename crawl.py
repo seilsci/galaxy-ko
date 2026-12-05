@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, expand, floor_tiers, normalize_ranks
+from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, expand, floor_tiers, normalize_ranks, spike_margins, UP_SPIKE, SLOPE_TOL
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -349,6 +349,13 @@ def main():
                 e["updated_at"] = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
         result["latest_update"] = max(e["updated_at"] for e in events if e["updated_at"])
         print(f"가짜 값(역행) 지움: {len(fixed)}개 대회")
+    # 튀는 값 기준 점검 로그: 정상 기록의 최대 변화가 기준에 가까워지면(50%↑) 경고
+    names = {str(e["id"]): e.get("name_ko") for e in events}
+    m = spike_margins(history)
+    for label, (v, eid), limit, base in (("최대 증가 배수", m["jump"], UP_SPIKE, 1), ("최대 기울기 배수", m["slope"], SLOPE_TOL, 0)):
+        pct = round((v - base) / (limit - base) * 100)          # 증가 배수는 1배(변화 없음)가 출발점
+        warn = "  ⚠ 기준에 가까움 — history.py 기준값 점검" if pct >= 50 else ""
+        print(f"[튀는 값 점검] {label} {v:.2f} / 기준 {limit} ({pct}%) — {names.get(eid, eid)}{warn}")
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
 

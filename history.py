@@ -249,3 +249,26 @@ def normalize_ranks(history):
                                    "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
         changed.append(eid)
     return changed
+
+
+def spike_margins(history):
+    """정상으로 남은 기록에서 '위로 튄 정도'의 최대치를 잰다(기준에 얼마나 가까운지 보는 로그용, 기록은 바꾸지 않음).
+
+    반환: {"jump": (최대 증가 배수, 대회 id) — 초기 점 제외, "slope": (최대 기울기 배수, 대회 id) — 증가가 SLOPE_MIN_JUMP 이상인 구간만}
+    """
+    best = {"jump": (1.0, None), "slope": (0.0, None)}
+    for eid, pts in history["events"].items():
+        rows = [r for r in expand(pts) if (r[1] or 0) > 0]
+        for i in range(3, len(rows)):
+            j = rows[i][1] / rows[i - 1][1]
+            if j > best["jump"][0]:
+                best["jump"] = (j, eid)
+        for i in range(SLOPE_MIN_N, len(rows)):
+            segs = [(rows[k][1] - rows[k - 1][1]) / max(rows[k][0] - rows[k - 1][0], 1) for k in range(i - SLOPE_MIN_N + 2, i)]
+            segs = sorted(x for x in segs if x > 0)
+            if not segs or rows[i][1] < SLOPE_MIN_JUMP * rows[i - 1][1]:
+                continue
+            s = (rows[i][1] - rows[i - 1][1]) / max(rows[i][0] - rows[i - 1][0], 1) / segs[len(segs) // 2]
+            if s > best["slope"][0]:
+                best["slope"] = (s, eid)
+    return best
