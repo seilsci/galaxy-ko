@@ -25,6 +25,7 @@ TIER_KEY = re.compile(r"^(\d+(?:\.\d+)?)%$")
 SAME_PATH = ROOT / "same_events.json"
 FINISHED_PATH = ROOT / "finished_events.json"
 BAD_PATH = ROOT / "bad_points.json"
+END_PATH = ROOT / "end_overrides.json"
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
 OUT_PATH = ROOT / "docs" / "data.json"
@@ -312,6 +313,10 @@ def main():
     for e in new_events + list(dc_snaps or []):          # 인게임 기준: 컷 순위는 참가자 수 × % 를 내림
         floor_tiers(e.get("total"), e.get("tiers"))
     events = merge_events(old.get("events", []), new_events)
+    ends = {o["id"]: o["ends_at"] for o in load_json(END_PATH, [])}      # 인게임 종료 시각으로 직접 고친 값(디스코드 글과 다를 때)
+    for e in events:
+        if e["id"] in ends and e.get("ends_at") != ends[e["id"]]:
+            e["ends_at"] = ends[e["id"]]
     linked = link_same_events(events, load_json(SAME_PATH, []))
     force_finished(events, load_json(FINISHED_PATH, []))
     expire_events(events, now)
