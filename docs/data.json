@@ -1,6 +1,53 @@
 {
- "latest_update": "2026-12-05T10:33:07+00:00",
+ "latest_update": "2026-12-05T11:27:56+00:00",
  "events": [
+  {
+   "id": 1796806800790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "OC精选",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1796806800,
+   "total": 392476,
+   "created_at": "2026-11-11T13:36:47.462+00:00",
+   "updated_at": "2026-12-05T11:27:56+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 3924
+    },
+    {
+     "pct": 10,
+     "rank": 39247
+    },
+    {
+     "pct": 20,
+     "rank": 78495
+    },
+    {
+     "pct": 40,
+     "rank": 156990
+    },
+    {
+     "pct": 60,
+     "rank": 235485
+    },
+    {
+     "pct": 80,
+     "rank": 313980
+    },
+    {
+     "pct": 100,
+     "rank": 392476
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 420000,
+    "err": 6,
+    "f": 0.86
+   }
+  },
   {
    "id": 1796947200556,
    "name_ko": "Elite Class B",
@@ -409,53 +456,6 @@
     "total": 160000,
     "err": 12,
     "f": 0.56
-   }
-  },
-  {
-   "id": 1796806800790,
-   "name_ko": "Overclock Showcase",
-   "name_zh": "OC精选",
-   "name_en": "Overclock Showcase",
-   "status": "active",
-   "ends_at": 1796806800,
-   "total": 374614,
-   "created_at": "2026-11-11T13:36:47.462+00:00",
-   "updated_at": "2026-12-04T07:21:00+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 3746
-    },
-    {
-     "pct": 10,
-     "rank": 37461
-    },
-    {
-     "pct": 20,
-     "rank": 74922
-    },
-    {
-     "pct": 40,
-     "rank": 149845
-    },
-    {
-     "pct": 60,
-     "rank": 224768
-    },
-    {
-     "pct": 80,
-     "rank": 299691
-    },
-    {
-     "pct": 100,
-     "rank": 374614
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 410000,
-    "err": 7,
-    "f": 0.82
    }
   },
   {
