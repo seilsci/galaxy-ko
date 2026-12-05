@@ -289,7 +289,7 @@ function render() {
     .filter(e => (state.tab === "active") === isActive(e))
     .filter(matches)
     .sort(state.tab === "active"
-      ? (a, b) => collator.compare(a.name_ko, b.name_ko)
+      ? (a, b) => (a.ends_at || Infinity) - (b.ends_at || Infinity) || collator.compare(a.name_ko, b.name_ko)   // 종료 시각이 빠른 순, 같으면 이름순(종료 시각 없는 카드는 맨 뒤)
       : (a, b) => new Date(b.updated_at) - new Date(a.updated_at) || b.id - a.id);
   if (!all.length) {
     list.append(el("p", "empty", q ? "검색 결과가 없습니다. 다른 이름으로 찾아보세요." : "표시할 대회가 없습니다."));
