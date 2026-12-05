@@ -284,7 +284,7 @@
    "name_ko": "Cyber Monday",
    "name_zh": "Cyber Monday",
    "name_en": "Cyber Monday",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1796461200,
    "total": 159294,
    "created_at": "2026-12-04T11:15:58+00:00",
@@ -331,12 +331,7 @@
      "rank": 159294
     }
    ],
-   "src": "discord",
-   "forecast": {
-    "total": 180000,
-    "err": 8,
-    "f": 0.73
-   }
+   "src": "discord"
   },
   {
    "id": 1796893200362,
