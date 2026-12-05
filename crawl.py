@@ -361,11 +361,11 @@ def main():
         pct = round((v - base) / (limit - base) * 100)          # 증가 배수는 1배(변화 없음)가 출발점
         warn = "  ⚠ 기준에 가까움 — history.py 기준값 점검" if pct >= 50 else ""
         print(f"[튀는 값 점검] {label} {v:.2f} / 기준 {limit} ({pct}%) — {names.get(eid, eid)}{warn}")
-    # 종료 시각 점검: 보통 한국 시간 09:00 또는 18:00 → 다른 시각이면(자동으로 고치지 않고 그대로 둠) 인게임에서 다시 확인하도록 로그에 표시
+    # 종료 시각 점검(end_overrides.json으로 직접 정한 대회는 제외): 보통 한국 시간 09:00 또는 18:00 → 다른 시각이면(자동으로 고치지 않고 그대로 둠) 인게임에서 다시 확인하도록 로그에 표시
     from datetime import datetime, timedelta, timezone
     kst = timezone(timedelta(hours=9))
     odd = [(e.get("name_ko"), datetime.fromtimestamp(e["ends_at"], kst)) for e in events
-           if e.get("status") == "active" and e.get("ends_at") and not e.get("dup_of")
+           if e.get("status") == "active" and e.get("ends_at") and not e.get("dup_of") and e["id"] not in ends   # 직접 지정한 대회는 제외
            and (datetime.fromtimestamp(e["ends_at"], kst).hour, datetime.fromtimestamp(e["ends_at"], kst).minute) not in ((9, 0), (18, 0))]
     for name, t in odd:
         print(f"[종료 시각 점검] ⚠ {name}: {t:%m/%d %H:%M} KST — 보통 09:00/18:00 → 인게임에서 확인 필요(고치려면 end_overrides.json)")
