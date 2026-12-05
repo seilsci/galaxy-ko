@@ -192,6 +192,7 @@ const collator = new Intl.Collator("ko", { numeric: true, sensitivity: "base" })
 const kstFull = iso => new Date(iso).toLocaleString("ko-KR", {
   timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
 });
+const SHOW_ZH = false;   // 중국어 원문 표시(원본 사이트가 다시 살아나면 true)
 const kstShort = iso => new Date(iso).toLocaleString("ko-KR", {
   timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
 });
@@ -228,10 +229,12 @@ function renderEvent(ev) {
                     live(ev) ? "진행 중" : "종료"));
   head.append(row);
 
-  const hasZh = ev.name_zh && ev.name_zh !== ev.name_ko;
-  const zh = el("p", "zh", hasZh ? ev.name_zh : "\u00a0");
-  if (hasZh) zh.title = ev.name_zh;
-  head.append(zh);
+  if (SHOW_ZH) {                                  // 중국어 원문: 원본 사이트가 살아날 때까지 숨김(SHOW_ZH를 true로 바꾸면 다시 보임)
+    const hasZh = ev.name_zh && ev.name_zh !== ev.name_ko;
+    const zh = el("p", "zh", hasZh ? ev.name_zh : "\u00a0");
+    if (hasZh) zh.title = ev.name_zh;
+    head.append(zh);
+  }
 
   const meta = el("p", "meta");
   const tot = getTotal(ev);
@@ -351,7 +354,7 @@ function openTrend(ev, opener) {
     const b = buildRows(ev);
     Object.assign(TREND, { ev, rows: b.rows, pcts: b.pcts, on: new Set(b.pcts), range: 0, opener, hi: null });
     document.getElementById("tm-title").replaceChildren(ev.name_ko,
-      Object.assign(el("small", "", (ev.name_zh && ev.name_zh !== ev.name_ko ? ev.name_zh + " · " : "") + (live(ev) ? "진행 중" : "종료"))));
+      Object.assign(el("small", "", (SHOW_ZH && ev.name_zh && ev.name_zh !== ev.name_ko ? ev.name_zh + " · " : "") + (live(ev) ? "진행 중" : "종료"))));
     renderOpts();
     document.getElementById("tm").hidden = false;
     document.body.style.overflow = "hidden";
