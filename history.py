@@ -274,59 +274,77 @@ def spike_margins(history):
     return best
 
 
-def forecast_final(history, live, finished_ids, k=3, min_train_points=25, min_train_days=5, min_progress=0.5):
+def forecast_final(history, live, finished_ids, now_ts=None, min_train_points=25, min_train_days=5,
+                   min_progress=0.5, half_life_days=60, min_errs=5):
     """진행 중 대회의 마감 때 총 참가자 수를 예측한다(기록을 바꾸지 않음).
 
-    - 지난 대회 곡선을 '진행률(첫 기록~종료 시각) → 최종 대비 비율'로 맞춰 쓰되, **같은 진행률에서 현재 인원이 가장 비슷한(로그 거리) 대회 k개**만 쓴다(규모별로 따로).
-    - 예측 = 현재 인원 ÷ (이웃 대회들의 그 진행률 비율 중앙값).
-    - 오차: 같은 방식으로 지난 대회를 하나씩 빼고 맞춰 본 중앙 오차(%).
-    live: {id(str): (종료 시각 epoch초)}, finished_ids: 끝난 대회 id 집합(str).
+    - 지난 대회 곡선을 '진행률(첫 기록~종료 시각) → 최종 대비 비율'로 맞춰 쓰되, **같은 진행률에서 현재 인원이 가장 비슷한(로그 거리) 대회**만 참고한다(총인원 규모별로 따로).
+    - 참고하는 대회 수 k는 모수(끝난 대회 수) n에 맞춰 늘린다: k = clamp(round(sqrt(n)), 3, 8).
+    - 오래된 대회일수록 가중치를 줄인다(half_life_days마다 절반) → 가중 중앙값으로 최신 자료에 맞춘다.
+    - 오차(err)는 **시간순 시험**: 각 지난 대회를 '그보다 먼저 끝난 대회만' 써서 같은 진행률에서 예측해 본 오차의 최신 가중 중앙값(%).
+      표시하는 오차는 중앙값이 아니라 **75% 지점**(지난 시험에서 4번 중 3번은 이 안에 들어옴) — 중앙값은 큰 오차를 가려서 낙관적이다.\n      미래 정보를 쓰지 않아서 실제 정확도에 가깝고, 데이터가 쌓여 정확해지면 저절로 줄어든다.
+    live: {id(str): 종료 시각 epoch초}, finished_ids: 끝난 대회 id 집합(str).
     반환: {id: {"total": 예측 인원(유효숫자 2자리), "err": 오차 %, "f": 진행률}}
     """
+    import math
+    import time
     from bisect import bisect_right
+
+    now_ts = now_ts or time.time()
+    half = half_life_days * 86400
 
     def at(rows, t):
         i = bisect_right([r[0] for r in rows], t) - 1
         return rows[max(i, 0)][1]
 
-    train = {}
+    def wmedian(vals, ws, q=0.5):                          # 가중 분위수(q=0.5가 중앙값)
+        tot, c = sum(ws), 0.0
+        for v, w in sorted(zip(vals, ws)):
+            c += w
+            if c >= tot * q:
+                return v
+
+    train = []                                              # (끝난 시각, 기록, 첫 기록 시각, 최종 인원) — 끝난 순서
     for eid, pts in history["events"].items():
         if eid not in finished_ids or eid in live:
             continue
         rows = [(r[0], r[1]) for r in expand(pts) if (r[1] or 0) > 0]
         if len(rows) >= min_train_points and rows[-1][0] - rows[0][0] >= min_train_days * 86400:
-            train[eid] = (rows, rows[0][0], rows[-1][0], rows[-1][1])
+            train.append((rows[-1][0], rows, rows[0][0], rows[-1][1]))
+    train.sort(key=lambda x: x[0])
 
-    def predict(pool, now, f):
-        near = sorted(pool, key=lambda o: abs(__import__("math").log(at(o[0], o[1] + f * (o[2] - o[1])) / now)))[:k]
-        if not near:
+    def predict(pool, now, f, ref_ts):
+        if not pool:
             return None
-        ratios = sorted(at(r, a + f * (b - a)) / fin for r, a, b, fin in near)
-        return now / ratios[len(ratios) // 2]
+        k = max(3, min(8, round(math.sqrt(len(pool)))))
+        near = sorted(pool, key=lambda o: abs(math.log(at(o[1], o[2] + f * (o[0] - o[2])) / now)))[:k]
+        ratios = [at(o[1], o[2] + f * (o[0] - o[2])) / o[3] for o in near]
+        ws = [0.5 ** (max(ref_ts - o[0], 0) / half) for o in near]
+        return now / wmedian(ratios, ws)
 
     out = {}
     for eid, end in live.items():
         rows = [(r[0], r[1]) for r in expand(history["events"].get(eid) or []) if (r[1] or 0) > 0]
         if len(rows) < 10 or not end or end <= rows[0][0]:
             continue
-        t0, now_ts, now = rows[0][0], rows[-1][0], rows[-1][1]
-        f = (now_ts - t0) / (end - t0)
+        t0, cur_ts, now = rows[0][0], rows[-1][0], rows[-1][1]
+        f = (cur_ts - t0) / (end - t0)
         if not (min_progress <= f < 1):
             continue
-        pool = list(train.values())
-        pred = predict(pool, now, f)
+        pred = predict(train, now, f, now_ts)
         if not pred:
             continue
-        errs = []
-        for oid, (r, a, b, fin) in train.items():
-            others = [v for kk, v in train.items() if kk != oid]
-            p = predict(others, at(r, a + f * (b - a)), f)
+        errs, ws = [], []
+        for i, (t1, r, a, fin) in enumerate(train):
+            if i < 4:                                      # 앞선 대회가 너무 적으면 시험 안 함
+                continue
+            p = predict(train[:i], at(r, a + f * (t1 - a)), f, t1)
             if p:
                 errs.append(abs(p - fin) / fin)
-        if len(errs) < 5:
+                ws.append(0.5 ** (max(now_ts - t1, 0) / half))
+        if len(errs) < min_errs:
             continue
-        errs.sort()
         digits = len(str(int(pred))) - 2
         out[eid] = {"total": int(round(pred, -digits)) if digits > 0 else int(pred),
-                    "err": round(errs[len(errs) // 2] * 100), "f": round(f, 2)}
+                    "err": max(1, round(wmedian(errs, ws, 0.75) * 100)), "f": round(f, 2)}
     return out
