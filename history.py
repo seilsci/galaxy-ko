@@ -275,7 +275,7 @@ def spike_margins(history):
 
 
 def forecast_final(history, live, finished_ids, now_ts=None, min_train_points=25, min_train_days=5,
-                   min_progress=0.5, half_life_days=60, min_errs=5):
+                   half_life_days=60, min_errs=5):
     """진행 중 대회의 마감 때 총 참가자 수를 예측한다(기록을 바꾸지 않음).
 
     - 지난 대회 곡선을 '진행률(첫 기록~종료 시각) → 최종 대비 비율'로 맞춰 쓰되, **같은 진행률에서 현재 인원이 가장 비슷한(로그 거리) 대회**만 참고한다(총인원 규모별로 따로).
@@ -283,7 +283,8 @@ def forecast_final(history, live, finished_ids, now_ts=None, min_train_points=25
     - 오래된 대회일수록 가중치를 줄인다(half_life_days마다 절반) → 가중 중앙값으로 최신 자료에 맞춘다.
     - 오차(err)는 **시간순 시험**: 각 지난 대회를 '그보다 먼저 끝난 대회만' 써서 같은 진행률에서 예측해 본 오차의 최신 가중 중앙값(%).
       표시하는 오차는 중앙값이 아니라 **75% 지점**(지난 시험에서 4번 중 3번은 이 안에 들어옴) — 중앙값은 큰 오차를 가려서 낙관적이다.\n      미래 정보를 쓰지 않아서 실제 정확도에 가깝고, 데이터가 쌓여 정확해지면 저절로 줄어든다.
-    live: {id(str): 종료 시각 epoch초}, finished_ids: 끝난 대회 id 집합(str).
+    live: {id(str): {"end": 종료 시각 epoch초, "start": 카드 생성 시각 epoch초, "total": 카드 인원, "ts": 카드 시각 epoch초}}, finished_ids: 끝난 대회 id 집합(str).
+    진행 중인 대회는 모두 예측한다(기록이 없거나 적으면 카드 값으로, 진행률이 낮을수록 ± 가 커진다).
     반환: {id: {"total": 예측 인원(유효숫자 2자리), "err": 오차 %, "f": 진행률}}
     """
     import math
@@ -323,14 +324,23 @@ def forecast_final(history, live, finished_ids, now_ts=None, min_train_points=25
         return now / wmedian(ratios, ws)
 
     out = {}
-    for eid, end in live.items():
+    for eid, info in live.items():
+        end = info.get("end")
         rows = [(r[0], r[1]) for r in expand(history["events"].get(eid) or []) if (r[1] or 0) > 0]
-        if len(rows) < 10 or not end or end <= rows[0][0]:
+        # 기록이 없거나 적으면 카드의 현재 값(인원·시각)을 쓴다. 시작 시각은 첫 기록·카드 생성 시각 중 빠른 쪽.
+        if rows:
+            cur_ts, now = rows[-1]
+        elif info.get("total") and info.get("ts"):
+            cur_ts, now = info["ts"], info["total"]
+        else:
             continue
-        t0, cur_ts, now = rows[0][0], rows[-1][0], rows[-1][1]
-        f = (cur_ts - t0) / (end - t0)
-        if not (min_progress <= f < 1):
+        starts = [x for x in ([rows[0][0]] if rows else []) + [info.get("start")] if x]
+        if not end or not starts:
             continue
+        t0 = min(starts)
+        if end <= t0:
+            continue
+        f = min(max((cur_ts - t0) / (end - t0), 0.0), 0.99)
         pred = predict(train, now, f, now_ts)
         if not pred:
             continue

@@ -356,11 +356,17 @@ def main():
         pct = round((v - base) / (limit - base) * 100)          # 증가 배수는 1배(변화 없음)가 출발점
         warn = "  ⚠ 기준에 가까움 — history.py 기준값 점검" if pct >= 50 else ""
         print(f"[튀는 값 점검] {label} {v:.2f} / 기준 {limit} ({pct}%) — {names.get(eid, eid)}{warn}")
-    # 마감 인원 예측: 진행 중이고 종료 시각이 있는 대회만(지난 대회·조건 미달 카드에는 예측을 남기지 않음)
+    # 마감 인원 예측: 진행 중이고 종료 시각이 있는 대회는 모두(지난 대회에는 예측을 남기지 않음)
     for e in events:
         e.pop("forecast", None)
-    live_end = {str(e["id"]): e["ends_at"] for e in events
-                if e.get("status") == "active" and e.get("ends_at") and e["ends_at"] > now and not e.get("dup_of")}
+    def _ep(iso):
+        from datetime import datetime
+        try:
+            return datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp() if iso else None
+        except ValueError:
+            return None
+    live_end = {str(e["id"]): {"end": e["ends_at"], "start": _ep(e.get("created_at")), "total": e.get("total"), "ts": _ep(e.get("updated_at"))}
+                for e in events if e.get("status") == "active" and e.get("ends_at") and e["ends_at"] > now and not e.get("dup_of")}
     done_ids = {str(e["id"]) for e in events if e.get("status") == "finished"}
     fc = forecast_final(history, live_end, done_ids, now_ts=now)
     for e in events:
