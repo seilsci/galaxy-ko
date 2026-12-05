@@ -272,3 +272,61 @@ def spike_margins(history):
             if s > best["slope"][0]:
                 best["slope"] = (s, eid)
     return best
+
+
+def forecast_final(history, live, finished_ids, k=3, min_train_points=25, min_train_days=5, min_progress=0.5):
+    """진행 중 대회의 마감 때 총 참가자 수를 예측한다(기록을 바꾸지 않음).
+
+    - 지난 대회 곡선을 '진행률(첫 기록~종료 시각) → 최종 대비 비율'로 맞춰 쓰되, **같은 진행률에서 현재 인원이 가장 비슷한(로그 거리) 대회 k개**만 쓴다(규모별로 따로).
+    - 예측 = 현재 인원 ÷ (이웃 대회들의 그 진행률 비율 중앙값).
+    - 오차: 같은 방식으로 지난 대회를 하나씩 빼고 맞춰 본 중앙 오차(%).
+    live: {id(str): (종료 시각 epoch초)}, finished_ids: 끝난 대회 id 집합(str).
+    반환: {id: {"total": 예측 인원(유효숫자 2자리), "err": 오차 %, "f": 진행률}}
+    """
+    from bisect import bisect_right
+
+    def at(rows, t):
+        i = bisect_right([r[0] for r in rows], t) - 1
+        return rows[max(i, 0)][1]
+
+    train = {}
+    for eid, pts in history["events"].items():
+        if eid not in finished_ids or eid in live:
+            continue
+        rows = [(r[0], r[1]) for r in expand(pts) if (r[1] or 0) > 0]
+        if len(rows) >= min_train_points and rows[-1][0] - rows[0][0] >= min_train_days * 86400:
+            train[eid] = (rows, rows[0][0], rows[-1][0], rows[-1][1])
+
+    def predict(pool, now, f):
+        near = sorted(pool, key=lambda o: abs(__import__("math").log(at(o[0], o[1] + f * (o[2] - o[1])) / now)))[:k]
+        if not near:
+            return None
+        ratios = sorted(at(r, a + f * (b - a)) / fin for r, a, b, fin in near)
+        return now / ratios[len(ratios) // 2]
+
+    out = {}
+    for eid, end in live.items():
+        rows = [(r[0], r[1]) for r in expand(history["events"].get(eid) or []) if (r[1] or 0) > 0]
+        if len(rows) < 10 or not end or end <= rows[0][0]:
+            continue
+        t0, now_ts, now = rows[0][0], rows[-1][0], rows[-1][1]
+        f = (now_ts - t0) / (end - t0)
+        if not (min_progress <= f < 1):
+            continue
+        pool = list(train.values())
+        pred = predict(pool, now, f)
+        if not pred:
+            continue
+        errs = []
+        for oid, (r, a, b, fin) in train.items():
+            others = [v for kk, v in train.items() if kk != oid]
+            p = predict(others, at(r, a + f * (b - a)), f)
+            if p:
+                errs.append(abs(p - fin) / fin)
+        if len(errs) < 5:
+            continue
+        errs.sort()
+        digits = len(str(int(pred))) - 2
+        out[eid] = {"total": int(round(pred, -digits)) if digits > 0 else int(pred),
+                    "err": round(errs[len(errs) // 2] * 100), "f": round(f, 2)}
+    return out
