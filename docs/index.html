@@ -457,6 +457,11 @@ function drawTrend() {
     g.strokeStyle = color; g.lineWidth = 2; g.lineJoin = "round"; g.beginPath(); let st = false;
     rows.forEach(r => { const v = r.r[p]; if (!(v > 0)) return; const x = X(r.t), y = Y(v); if (!st) { g.moveTo(x, y); st = true; } else g.lineTo(x, y); });
     g.stroke();
+    // 실제 기록이 있는 시점마다 점 표시(점이 너무 촘촘하면 생략)
+    if (pw / rows.length >= 7) {
+      g.fillStyle = color; g.strokeStyle = "#fff"; g.lineWidth = 1;
+      rows.forEach(r => { const v = r.r[p]; if (!(v > 0) || r.ext) return; g.beginPath(); g.arc(X(r.t), Y(v), 3, 0, 6.2832); g.fill(); g.stroke(); });
+    }
   });
   // 마우스·손가락 위치 표시
   if (TREND.hi != null && rows[TREND.hi]) {
