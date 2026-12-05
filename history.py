@@ -119,16 +119,68 @@ def drop_points(history, event_id, bad_ts):
     return True
 
 
+def edit_states(log):
+    """edits.json의 수정 기록을 번호 순서대로 다시 계산한다(위키식: 되돌림은 그 수정을 취소, 되돌림을 또 되돌리면 다시 적용).
+
+    반환: (점 상태, 대회 항목 상태)
+    - 점 상태 {(대회 id, 시각): {"total","tiers"} 또는 None(= 그 점은 없어야 함)}
+    - 대회 항목 상태 {(대회 id, 항목): 값}   항목은 ends_at(종료 시각, 초)·name_ko(한국어 이름)
+    되돌린 수정은 수정 전 값(prev)으로 복원하는 것으로 계산한다. 같은 점을 여러 번 고쳤으면 마지막 수정이 이김."""
+    flips = {}                                   # 수정 번호 → 지금 유효한 되돌림 횟수(되돌림도 되돌려지면 무효)
+    for e in sorted((x for x in log if x.get("op") == "revert"), key=lambda x: -x.get("n", 0)):
+        if flips.get(e.get("n"), 0) % 2 == 0:
+            flips[e.get("of")] = flips.get(e.get("of"), 0) + 1
+    pts, fields = {}, {}
+    for e in sorted((x for x in log if x.get("op") != "revert"), key=lambda x: x.get("n", 0)):
+        eid, rev = str(e.get("id")), flips.get(e.get("n"), 0) % 2 == 1
+        if e.get("op") == "set":
+            pts[(eid, int(e["ts"]))] = e.get("prev") if rev else e.get("to")
+        elif e.get("op") == "del":
+            pts[(eid, int(e["ts"]))] = e.get("prev") if rev else None
+        elif e.get("op") == "event":
+            for f, v in (e.get("to") or {}).items():
+                fields[(eid, f)] = (e.get("prev") or {}).get(f) if rev else v
+    return pts, fields
+
+
+def apply_point_edits(history, pts):
+    """edit_states의 점 상태를 기록에 반영한다(매번 해도 결과가 같음). 바뀐 대회 id(문자열) 집합을 돌려줌."""
+    by = {}
+    for (eid, ts), v in pts.items():
+        by.setdefault(eid, {})[ts] = v
+    touched = set()
+    for eid, changes in by.items():
+        rows = {r[0]: r for r in expand(history["events"].get(eid) or [])}
+        cur = dict(rows)
+        for ts, v in changes.items():
+            if v is None:
+                cur.pop(ts, None)
+            else:
+                tiers = sorted(v["tiers"], key=lambda t: t["pct"])
+                cur[ts] = (ts, v.get("total") or 0, [t["rank"] for t in tiers], [t["pct"] for t in tiers])
+        if cur == rows:
+            continue
+        history["events"][eid] = []
+        for ts in sorted(cur):
+            _, total, ranks, pcts = cur[ts]
+            iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+            add_snapshot(history, {"id": eid, "total": total, "updated_at": iso,
+                                   "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
+        touched.add(eid)
+    return touched
+
+
 UP_SPIKE = 3          # 직전 정상 값의 몇 배 이상이면 위로 튀는 값 후보로 볼지
 SLOPE_TOL = 15        # 최근 정상 구간의 시간당 증가량(기울기)의 몇 배 넘게 가파르면 후보로 볼지 (실제 기록의 정상 최대는 8배)
 SLOPE_MIN_JUMP = 1.3  # 기울기 검사는 직전 값보다 1.3배 이상 늘었을 때만(평평한 구간의 작은 변화는 무시)
 SLOPE_MIN_N = 6       # 기울기 검사에 필요한 정상 점 수(그보다 초기엔 검사 안 함)
 
 
-def clean_monotone(history):
+def clean_monotone(history, protect=None):
     """시간이 지나는데 참가자 수가 줄어드는 점은 가짜(튀는 값)로 보고 지운다. 매번 해도 결과가 같다.
 
     대회마다 참가자 수가 줄지 않는 가장 긴 점 묶음을 기준으로 삼고, 거기서 1% 넘게 벗어난 점을 지운다.
+    protect: {대회 id: {시각...}} — 사람이 직접 넣거나 고친 점은 지우지 않음
     반환: 점을 지운 대회 id 목록
     """
     from bisect import bisect_right
@@ -199,6 +251,9 @@ def clean_monotone(history):
                 prev = cur
                 if rows[i][1]:
                     kept.append((rows[i][0], rows[i][1]))
+        keepts = (protect or {}).get(eid)
+        if keepts:
+            drop = {i for i in drop if rows[i][0] not in keepts}
         if not drop and not inserted:
             continue
         history["events"][eid] = []

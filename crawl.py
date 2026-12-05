@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, expand, floor_tiers, normalize_ranks, spike_margins, UP_SPIKE, SLOPE_TOL, forecast_final
+from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, edit_states, apply_point_edits, expand, floor_tiers, normalize_ranks, spike_margins, UP_SPIKE, SLOPE_TOL, forecast_final
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -26,6 +26,7 @@ SAME_PATH = ROOT / "same_events.json"
 FINISHED_PATH = ROOT / "finished_events.json"
 BAD_PATH = ROOT / "bad_points.json"
 END_PATH = ROOT / "end_overrides.json"
+EDITS_PATH = ROOT / "edits.json"            # 화면(?w=7)에서 직접 고친 기록·대회 정보의 수정 이력(되돌리기 가능)
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
 OUT_PATH = ROOT / "docs" / "data.json"
@@ -314,9 +315,16 @@ def main():
         floor_tiers(e.get("total"), e.get("tiers"))
     events = merge_events(old.get("events", []), new_events)
     ends = {o["id"]: o["ends_at"] for o in load_json(END_PATH, [])}      # 인게임 종료 시각으로 직접 고친 값(디스코드 글과 다를 때)
+    edit_pts, edit_fields = edit_states((load_json(EDITS_PATH, {}) or {}).get("log", []))   # 화면에서 고친 수정 이력(되돌린 건 원래 값으로 계산됨)
+    for (eid, f), v in edit_fields.items():
+        if f == "ends_at" and v:
+            ends[int(eid)] = int(v)                                      # 화면에서 고친 종료 시각이 파일보다 우선
     for e in events:
         if e["id"] in ends and e.get("ends_at") != ends[e["id"]]:
             e["ends_at"] = ends[e["id"]]
+        nm = edit_fields.get((str(e["id"]), "name_ko"))
+        if nm and e.get("name_ko") != nm:
+            e["name_ko"] = nm
     linked = link_same_events(events, load_json(SAME_PATH, []))
     force_finished(events, load_json(FINISHED_PATH, []))
     expire_events(events, now)
@@ -342,7 +350,16 @@ def main():
     if dropped:
         print(f"튀는 값 지움: {dropped}개 대회")
     # 시간이 지나는데 참가자 수가 줄어드는 값은 가짜 → 기록에서 지우고, 카드에도 마지막 정상 값을 보여 줌
-    fixed = set(clean_monotone(history))
+    protect = {}
+    for (eid, ts), v in edit_pts.items():
+        if v is not None:
+            protect.setdefault(eid, set()).add(ts)               # 직접 넣은 점은 튀는 값 정리에서 지우지 않음
+    fixed = set(clean_monotone(history, protect))
+    n_clean = len(fixed)
+    edited = apply_point_edits(history, edit_pts)                # 화면에서 고친 점 반영(카드도 마지막 값에 맞춤)
+    if edited:
+        print(f"화면에서 고친 기록 반영: {len(edited)}개 대회")
+    fixed |= edited
     if fixed:
         from datetime import datetime, timezone
         for e in events:
@@ -353,7 +370,7 @@ def main():
                 e["tiers"] = [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]
                 e["updated_at"] = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
         result["latest_update"] = max(e["updated_at"] for e in events if e["updated_at"])
-        print(f"가짜 값(역행) 지움: {len(fixed)}개 대회")
+        print(f"가짜 값(역행) 지움: {n_clean}개 대회")
     # 튀는 값 기준 점검 로그: 정상 기록의 최대 변화가 기준에 가까워지면(50%↑) 경고
     names = {str(e["id"]): e.get("name_ko") for e in events}
     m = spike_margins(history)

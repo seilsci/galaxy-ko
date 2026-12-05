@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - glossary.json   # 용어집을 고치면 바로 다시 실행
+      - edits.json      # 화면(?w=7)에서 기록을 고치면 바로 다시 실행
 
 permissions:
   contents: write
@@ -36,5 +37,6 @@ jobs:
           git add docs/data.json docs/history.json translation_cache.json
           if ! git diff --cached --quiet; then
             git commit -m "데이터 갱신"
+            git pull --rebase -q origin main   # 그동안 화면에서 고친 수정(edits.json) 커밋이 올라왔을 수 있음
             git push
           fi
