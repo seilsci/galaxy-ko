@@ -17,6 +17,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - `tools/backfill_history.py`: 과거 커밋(606개)의 data.json에서 기록 복원(대회 232개·3,904점).
 - `bad_points.json`: 기록에서 직접 지울 튀는 점 `[{"id","ts"(epoch초),"note"}]`. 매번 적용(멱등). 지금은 Overclock Showcase 12/3 03:17(17,492명) 1건.
 - `end_overrides.json`: 디스코드 글의 종료 시각이 인게임과 다를 때 `ends_at`(epoch초)을 직접 지정 `[{"id","ends_at","note"}]`. `crawl.py`가 매번 이 값으로 덮어씀 — **사용자가 직접 정한 값이 디스코드 글보다 항상 우선**이고 09:00/18:00이 아니어도 경고하지 않음(id는 글의 원래 종료 시각으로 만든 값이라 그대로 둠). 지금은 Ferrari F80 Spotlight 12/10 18:00 KST(글에는 19:00) 1건.
+- `edits.json`: 화면 편집 모드(`?w=7`)로 고친 수정 이력 `{"v":1,"log":[{n,at,op,id,...}]}`. op = `set`(점 추가/수정: ts,to,prev) · `del`(점 삭제: ts,prev) · `event`(이름 `name_ko`·종료 시각 `ends_at`: to,prev) · `revert`(of=되돌릴 번호, 되돌림을 또 되돌리면 다시 적용). `history.edit_states`가 번호 순서로 다시 계산(되돌린 수정은 prev로 복원)하고 `apply_point_edits`가 기록에 반영, `crawl.py`가 매번 적용(멱등). 직접 넣은 점은 `clean_monotone(protect=…)`이 지우지 않고, 화면에서 고친 종료 시각은 `end_overrides.json`보다 우선. `update.yml`은 `edits.json` push에도 실행(저장 → 약 2~3분 안에 반영)하고 push 전에 `git pull --rebase`.
 - 종료 시각 점검: 대회(TLE) 마감은 보통 한국 시간 **09:00 또는 18:00**. 디스코드 글이 다른 시각을 주면 **그대로 적용**하고(자동 보정 안 함) `crawl.py` 로그에 `[종료 시각 점검] ⚠`로 표시 → 사용자가 인게임에서 다시 확인, 다르면 `end_overrides.json`에 추가.
 - `docs/index.html`: 화면. 카드마다 "📈 시간대별 그래프" 버튼 → 꺾은선 그래프 창(닫기 ✕·바깥 클릭·Esc, 기간 전체/7일/3일/24시간, 선형(기본)/로그 눈금, 상위 % 칩으로 선 켜고 끄기, 마우스 올리면 표 형태 말풍선(시각·각 컷 순위·참가자), 터치하면 말풍선 유지, 화면 밖으로 안 삐져나감).
 - `.github/workflows/update.yml`: 매시 23분(cron) + workflow_dispatch로 `crawl.py` 실행, 바뀌면 `docs/data.json`·`docs/history.json`·`translation_cache.json`을 "데이터 갱신"으로 커밋. `glossary.json`을 push해도 바로 실행.
@@ -53,6 +54,19 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - 진행 중 대회라도 **마지막 실제 기록에서 선을 끝냄**(예전엔 "지금"까지 평평하게 연장 → 제거).
 - 일부 시점에 없는 % 줄은 `참가자 수 × %`로 계산해 채움(순위가 참가자 수에 비례). 실제 기록 수("기록 N개")에는 안 셈.
 - 참가자 수가 직전의 70% 미만으로 급락하면 그 시점부터 새 회차로 그리는 화면용 안전장치가 남아 있음(데이터에서 튀는 값은 위 규칙이 먼저 지우므로 보통 안 걸림).
+
+## 편집 모드 `?w=7` (2026-12-05~06)
+- 주소 뒤에 `?w=7` → 그래프 창 아래에 편집 패널(점선 테두리): 대회 이름·종료 시각(KST) 수정, 기록 점 추가·수정·삭제("순위 자동 계산(내림)" 버튼), "수정 기록 — 이 대회"에서 되돌리기/다시 적용. 일반 화면엔 영향 없음.
+- 저장은 브라우저가 GitHub API로 `edits.json`을 커밋(쓰기 토큰 필요: 저장소 `seilsci/galaxy-ko` 하나, Contents Read and write. 토큰은 그 브라우저 localStorage `gh_token`에만, 저장소·코드엔 안 넣음). 겹치면 최신을 다시 받아 재시도. 저장하면 화면엔 바로 반영(`edApply`), 전체 사이트는 크롤 실행 후.
+- 한계: 종료 시각을 처음 고칠 때 수정 전 값이 없으면(prev 없음) 되돌려도 원래 값으로 안 돌아감(화면으로 고친 경우는 prev가 저장돼 복원). 실제 저장소로는 아직 시험 안 함(가짜 GitHub API로 점 수정·되돌리기·이름 수정과 크롤 모의 실행만 확인).
+- 클라이언트 코드는 `docs/index.html`의 `// ===== 편집 모드` 블록, 서버 쪽은 `history.py`(`edit_states`·`apply_point_edits`)·`crawl.py`.
+
+## 화면 새로고침 (2026-12-06)
+- 삼성 인터넷 등 폰 브라우저가 껐다 켠 탭을 **저장된 예전 index.html 그대로 복원**해(옛 코드는 데이터도 저장본 사용) 11월 화면이 나오던 문제. 서버 쪽 캐시 헤더는 GitHub Pages라 못 바꿈(10분 고정).
+- 대응: `loadAll()`이 데이터·기록을 `no-store`로 새로 받고, `visibilitychange`·`pageshow(persisted)`·`focus` 때 마지막 로드가 5분 넘었으면 다시 받음(그래프 창이 열려 있으면 건너뜀, 실패하면 보던 화면 유지). 예전 화면에 갇힌 폰은 기본 주소(`?` 없이)를 주소창에 직접 쳐서 한 번 제대로 열거나 캐시를 지우면 풀림.
+
+## 그래프 점 표시 (2026-12-05)
+- 기록이 있는 시점마다 선 색 점(흰 테두리). 점 간격이 7px 미만이면 생략. `docs/index.html` `drawTrend`.
 
 ## 작업 규칙 메모
 - `git push`는 Actions 봇 커밋과 겹치기 쉬움 → 먼저 `git fetch origin main` 후 반영. **강제 push(-f) 금지**(작업 브랜치 `claude/…`도 마찬가지, 겹치면 fetch 후 병합).
