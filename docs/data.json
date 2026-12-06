@@ -1,6 +1,108 @@
 {
- "latest_update": "2026-12-06T01:14:04+00:00",
+ "latest_update": "2026-12-06T07:14:50+00:00",
  "events": [
+  {
+   "id": 1796896800451,
+   "name_ko": "Ferrari F80 Spotlight",
+   "name_zh": "F80聚光灯",
+   "name_en": "Ferrari F80 Spotlight",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 26133,
+   "created_at": "2026-11-22T03:22:21.23+00:00",
+   "updated_at": "2026-12-06T07:14:50+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 261
+    },
+    {
+     "pct": 10,
+     "rank": 2613
+    },
+    {
+     "pct": 25,
+     "rank": 6533
+    },
+    {
+     "pct": 50,
+     "rank": 13066
+    },
+    {
+     "pct": 75,
+     "rank": 19599
+    },
+    {
+     "pct": 100,
+     "rank": 26133
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 31000,
+    "err": 8,
+    "f": 0.78
+   }
+  },
+  {
+   "id": 1796601600733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1796601600,
+   "total": 106965,
+   "created_at": "2026-12-06T07:12:57+00:00",
+   "updated_at": "2026-12-06T07:12:57+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 10696
+    },
+    {
+     "pct": 20,
+     "rank": 21393
+    },
+    {
+     "pct": 30,
+     "rank": 32089
+    },
+    {
+     "pct": 40,
+     "rank": 42786
+    },
+    {
+     "pct": 50,
+     "rank": 53482
+    },
+    {
+     "pct": 60,
+     "rank": 64179
+    },
+    {
+     "pct": 70,
+     "rank": 74875
+    },
+    {
+     "pct": 80,
+     "rank": 85572
+    },
+    {
+     "pct": 90,
+     "rank": 96268
+    },
+    {
+     "pct": 100,
+     "rank": 106965
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 6,
+    "f": 0.87
+   }
+  },
   {
    "id": 1796893200362,
    "name_ko": "BoS Black Friday (III)",
@@ -166,65 +268,6 @@
    }
   },
   {
-   "id": 1796601600733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1796601600,
-   "total": 103990,
-   "created_at": "2026-12-06T01:06:21+00:00",
-   "updated_at": "2026-12-06T01:06:21+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 10399
-    },
-    {
-     "pct": 20,
-     "rank": 20798
-    },
-    {
-     "pct": 30,
-     "rank": 31197
-    },
-    {
-     "pct": 40,
-     "rank": 41596
-    },
-    {
-     "pct": 50,
-     "rank": 51995
-    },
-    {
-     "pct": 60,
-     "rank": 62394
-    },
-    {
-     "pct": 70,
-     "rank": 72793
-    },
-    {
-     "pct": 80,
-     "rank": 83192
-    },
-    {
-     "pct": 90,
-     "rank": 93591
-    },
-    {
-     "pct": 100,
-     "rank": 103990
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 7,
-    "f": 0.82
-   }
-  },
-  {
    "id": 1796947200556,
    "name_ko": "Elite Class B",
    "name_zh": "Elite Class B",
@@ -277,49 +320,6 @@
     "total": 59000,
     "err": 37,
     "f": 0.15
-   }
-  },
-  {
-   "id": 1796896800451,
-   "name_ko": "Ferrari F80 Spotlight",
-   "name_zh": "F80聚光灯",
-   "name_en": "Ferrari F80 Spotlight",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 24123,
-   "created_at": "2026-11-22T03:22:21.23+00:00",
-   "updated_at": "2026-12-05T07:43:52+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 241
-    },
-    {
-     "pct": 10,
-     "rank": 2412
-    },
-    {
-     "pct": 25,
-     "rank": 6030
-    },
-    {
-     "pct": 50,
-     "rank": 12061
-    },
-    {
-     "pct": 75,
-     "rank": 18092
-    },
-    {
-     "pct": 100,
-     "rank": 24123
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 30000,
-    "err": 9,
-    "f": 0.72
    }
   },
   {
