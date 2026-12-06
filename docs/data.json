@@ -1,6 +1,88 @@
 {
- "latest_update": "2026-12-06T07:14:50+00:00",
+ "latest_update": "2026-12-06T07:29:45+00:00",
  "events": [
+  {
+   "id": 1797411600711,
+   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
+   "status": "active",
+   "ends_at": 1797411600,
+   "total": 64018,
+   "created_at": "2026-12-06T07:29:45+00:00",
+   "updated_at": "2026-12-06T07:29:45+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 6401
+    },
+    {
+     "pct": 30,
+     "rank": 19205
+    },
+    {
+     "pct": 50,
+     "rank": 32009
+    },
+    {
+     "pct": 75,
+     "rank": 48013
+    },
+    {
+     "pct": 100,
+     "rank": 64018
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 98000,
+    "err": 22,
+    "f": 0.28
+   }
+  },
+  {
+   "id": 1796720400846,
+   "name_ko": "Mazda Furai Car Hunt Riot",
+   "name_zh": "Mazda Furai Car Hunt Riot",
+   "name_en": "Mazda Furai Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1796720400,
+   "total": 49435,
+   "created_at": "2026-12-06T07:27:55+00:00",
+   "updated_at": "2026-12-06T07:27:55+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 494
+    },
+    {
+     "pct": 5,
+     "rank": 2471
+    },
+    {
+     "pct": 25,
+     "rank": 12358
+    },
+    {
+     "pct": 50,
+     "rank": 24717
+    },
+    {
+     "pct": 75,
+     "rank": 37076
+    },
+    {
+     "pct": 100,
+     "rank": 49435
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 64000,
+    "err": 12,
+    "f": 0.57
+   }
+  },
   {
    "id": 1796896800451,
    "name_ko": "Ferrari F80 Spotlight",
@@ -320,88 +402,6 @@
     "total": 59000,
     "err": 37,
     "f": 0.15
-   }
-  },
-  {
-   "id": 1797411600711,
-   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
-   "status": "active",
-   "ends_at": 1797411600,
-   "total": 52652,
-   "created_at": "2026-12-05T07:29:44+00:00",
-   "updated_at": "2026-12-05T07:29:44+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 5265
-    },
-    {
-     "pct": 30,
-     "rank": 15795
-    },
-    {
-     "pct": 50,
-     "rank": 26326
-    },
-    {
-     "pct": 75,
-     "rank": 39489
-    },
-    {
-     "pct": 100,
-     "rank": 52652
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 87000,
-    "err": 32,
-    "f": 0.21
-   }
-  },
-  {
-   "id": 1796720400846,
-   "name_ko": "Mazda Furai Car Hunt Riot",
-   "name_zh": "Mazda Furai Car Hunt Riot",
-   "name_en": "Mazda Furai Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1796720400,
-   "total": 39656,
-   "created_at": "2026-12-05T07:27:05+00:00",
-   "updated_at": "2026-12-05T07:27:05+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 396
-    },
-    {
-     "pct": 5,
-     "rank": 1982
-    },
-    {
-     "pct": 25,
-     "rank": 9914
-    },
-    {
-     "pct": 50,
-     "rank": 19828
-    },
-    {
-     "pct": 75,
-     "rank": 29742
-    },
-    {
-     "pct": 100,
-     "rank": 39656
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 59000,
-    "err": 16,
-    "f": 0.37
    }
   },
   {
