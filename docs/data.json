@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-06T09:24:10+00:00",
+ "latest_update": "2026-12-06T10:23:51+00:00",
  "events": [
+  {
+   "id": 1796893200816,
+   "name_ko": "BoS Black Friday (I)",
+   "name_zh": "速度爆发 I",
+   "name_en": "BoS Black Friday (I)",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 168496,
+   "created_at": "2026-11-26T16:34:17.642+00:00",
+   "updated_at": "2026-12-06T10:23:51+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 16849
+    },
+    {
+     "pct": 25,
+     "rank": 42124
+    },
+    {
+     "pct": 50,
+     "rank": 84248
+    },
+    {
+     "pct": 75,
+     "rank": 126372
+    },
+    {
+     "pct": 100,
+     "rank": 168496
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 190000,
+    "err": 9,
+    "f": 0.71
+   }
+  },
   {
    "id": 1796893200362,
    "name_ko": "BoS Black Friday (III)",
@@ -308,45 +347,6 @@
     "total": 120000,
     "err": 6,
     "f": 0.87
-   }
-  },
-  {
-   "id": 1796893200816,
-   "name_ko": "BoS Black Friday (I)",
-   "name_zh": "速度爆发 I",
-   "name_en": "BoS Black Friday (I)",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 165915,
-   "created_at": "2026-11-26T16:34:17.642+00:00",
-   "updated_at": "2026-12-06T01:10:39+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 16591
-    },
-    {
-     "pct": 25,
-     "rank": 41478
-    },
-    {
-     "pct": 50,
-     "rank": 82957
-    },
-    {
-     "pct": 75,
-     "rank": 124436
-    },
-    {
-     "pct": 100,
-     "rank": 165915
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 190000,
-    "err": 10,
-    "f": 0.68
    }
   },
   {
