@@ -689,18 +689,34 @@ function edForm(f, id, rows) {
 async function edLoadLog() { try { if (ghTok()) await ghLoad(); else ED.log = []; } catch (e) { ED.msg = "⚠ " + e.message; } edApply(); edRender(); }
 function edOpen() { if (!EDIT) return; ED.form = null; ED.more = 30; ED.msg = ""; edRender(); edLoadLog(); }
 
-fetch("data.json", { cache: "no-store" })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data => {
-    state.events = data.events;
-    state.latest = data.latest_update;
-    document.getElementById("updated").textContent = "데이터 기준 " + kstFull(data.latest_update);
-    return loadHist().then(render);               // 기록을 먼저 받아야 그래프 버튼을 보일지 정할 수 있음
-  })
-  .catch(() => {
-    document.getElementById("list").replaceChildren(
-      el("p", "empty", "데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요."));
-  });
+let loadedAt = 0;
+function loadAll() {                               // 데이터·기록을 새로 받아 그림(처음 열 때, 오래 켜 둔 화면을 다시 볼 때)
+  return fetch("data.json", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      state.events = data.events;
+      state.latest = data.latest_update;
+      document.getElementById("updated").textContent = "데이터 기준 " + kstFull(data.latest_update);
+      HIST = null;                                  // 기록도 새로 받음
+      loadedAt = Date.now();
+      return loadHist().then(render);               // 기록을 먼저 받아야 그래프 버튼을 보일지 정할 수 있음
+    })
+    .catch(() => {
+      if (state.events.length) return;              // 새로 고치다 실패하면 보던 화면을 그대로 둠
+      document.getElementById("list").replaceChildren(
+        el("p", "empty", "데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요."));
+    });
+}
+// 브라우저가 껐다 켠 탭을 예전 화면 그대로 복원해도, 5분 넘게 지났으면 다시 받음(그래프 창이 열려 있으면 건너뜀)
+function refreshIfStale() {
+  if (document.visibilityState === "hidden" || Date.now() - loadedAt < 5 * 60 * 1000) return;
+  if (!document.getElementById("tm").hidden) return;
+  loadAll();
+}
+document.addEventListener("visibilitychange", refreshIfStale);
+window.addEventListener("pageshow", e => { if (e.persisted) { loadedAt = 0; refreshIfStale(); } });
+window.addEventListener("focus", refreshIfStale);
+loadAll();
 </script>
 </body>
 </html>
