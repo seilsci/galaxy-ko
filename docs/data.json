@@ -1,5 +1,5 @@
 {
- "latest_update": "2026-12-05T11:27:56+00:00",
+ "latest_update": "2026-12-06T01:08:45+00:00",
  "events": [
   {
    "id": 1796806800790,
@@ -8,44 +8,103 @@
    "name_en": "Overclock Showcase",
    "status": "active",
    "ends_at": 1796806800,
-   "total": 392476,
+   "total": 404952,
    "created_at": "2026-11-11T13:36:47.462+00:00",
-   "updated_at": "2026-12-05T11:27:56+00:00",
+   "updated_at": "2026-12-06T01:08:45+00:00",
    "tiers": [
     {
      "pct": 1,
-     "rank": 3924
+     "rank": 4049
     },
     {
      "pct": 10,
-     "rank": 39247
+     "rank": 40495
     },
     {
      "pct": 20,
-     "rank": 78495
+     "rank": 80990
     },
     {
      "pct": 40,
-     "rank": 156990
+     "rank": 161980
     },
     {
      "pct": 60,
-     "rank": 235485
+     "rank": 242971
     },
     {
      "pct": 80,
-     "rank": 313980
+     "rank": 323961
     },
     {
      "pct": 100,
-     "rank": 392476
+     "rank": 404952
     }
    ],
    "src": "discord",
    "forecast": {
-    "total": 420000,
+    "total": 430000,
     "err": 6,
-    "f": 0.86
+    "f": 0.88
+   }
+  },
+  {
+   "id": 1796601600733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1796601600,
+   "total": 103990,
+   "created_at": "2026-12-06T01:06:21+00:00",
+   "updated_at": "2026-12-06T01:06:21+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 10399
+    },
+    {
+     "pct": 20,
+     "rank": 20798
+    },
+    {
+     "pct": 30,
+     "rank": 31197
+    },
+    {
+     "pct": 40,
+     "rank": 41596
+    },
+    {
+     "pct": 50,
+     "rank": 51995
+    },
+    {
+     "pct": 60,
+     "rank": 62394
+    },
+    {
+     "pct": 70,
+     "rank": 72793
+    },
+    {
+     "pct": 80,
+     "rank": 83192
+    },
+    {
+     "pct": 90,
+     "rank": 93591
+    },
+    {
+     "pct": 100,
+     "rank": 103990
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 7,
+    "f": 0.82
    }
   },
   {
@@ -265,65 +324,6 @@
     "total": 59000,
     "err": 16,
     "f": 0.37
-   }
-  },
-  {
-   "id": 1796601600733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1796601600,
-   "total": 87841,
-   "created_at": "2026-12-04T11:51:52+00:00",
-   "updated_at": "2026-12-04T11:51:52+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 8784
-    },
-    {
-     "pct": 20,
-     "rank": 17568
-    },
-    {
-     "pct": 30,
-     "rank": 26352
-    },
-    {
-     "pct": 40,
-     "rank": 35136
-    },
-    {
-     "pct": 50,
-     "rank": 43920
-    },
-    {
-     "pct": 60,
-     "rank": 52704
-    },
-    {
-     "pct": 70,
-     "rank": 61488
-    },
-    {
-     "pct": 80,
-     "rank": 70272
-    },
-    {
-     "pct": 90,
-     "rank": 79056
-    },
-    {
-     "pct": 100,
-     "rank": 87841
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 11,
-    "f": 0.52
    }
   },
   {
