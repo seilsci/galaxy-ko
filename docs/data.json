@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-07T03:43:06+00:00",
+ "latest_update": "2026-12-07T06:28:00+00:00",
  "events": [
+  {
+   "id": 1796720400846,
+   "name_ko": "Mazda Furai Car Hunt Riot",
+   "name_zh": "Mazda Furai Car Hunt Riot",
+   "name_en": "Mazda Furai Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1796720400,
+   "total": 56972,
+   "created_at": "2026-12-07T06:28:00+00:00",
+   "updated_at": "2026-12-07T06:28:00+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 569
+    },
+    {
+     "pct": 5,
+     "rank": 2848
+    },
+    {
+     "pct": 25,
+     "rank": 14243
+    },
+    {
+     "pct": 50,
+     "rank": 28486
+    },
+    {
+     "pct": 75,
+     "rank": 42729
+    },
+    {
+     "pct": 100,
+     "rank": 56972
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 66000,
+    "err": 8,
+    "f": 0.77
+   }
+  },
   {
    "id": 1796806800790,
    "name_ko": "Overclock Showcase",
@@ -354,49 +397,6 @@
     "total": 98000,
     "err": 22,
     "f": 0.28
-   }
-  },
-  {
-   "id": 1796720400846,
-   "name_ko": "Mazda Furai Car Hunt Riot",
-   "name_zh": "Mazda Furai Car Hunt Riot",
-   "name_en": "Mazda Furai Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1796720400,
-   "total": 49435,
-   "created_at": "2026-12-06T07:27:55+00:00",
-   "updated_at": "2026-12-06T07:27:55+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 494
-    },
-    {
-     "pct": 5,
-     "rank": 2471
-    },
-    {
-     "pct": 25,
-     "rank": 12358
-    },
-    {
-     "pct": 50,
-     "rank": 24717
-    },
-    {
-     "pct": 75,
-     "rank": 37076
-    },
-    {
-     "pct": 100,
-     "rank": 49435
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 64000,
-    "err": 12,
-    "f": 0.57
    }
   },
   {
