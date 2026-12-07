@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-07T06:28:00+00:00",
+ "latest_update": "2026-12-07T06:30:44+00:00",
  "events": [
+  {
+   "id": 1797411600711,
+   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
+   "status": "active",
+   "ends_at": 1797411600,
+   "total": 72913,
+   "created_at": "2026-12-07T06:30:44+00:00",
+   "updated_at": "2026-12-07T06:30:44+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 7291
+    },
+    {
+     "pct": 30,
+     "rank": 21873
+    },
+    {
+     "pct": 50,
+     "rank": 36456
+    },
+    {
+     "pct": 75,
+     "rank": 54684
+    },
+    {
+     "pct": 100,
+     "rank": 72913
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 110000,
+    "err": 17,
+    "f": 0.35
+   }
+  },
   {
    "id": 1796720400846,
    "name_ko": "Mazda Furai Car Hunt Riot",
@@ -358,45 +397,6 @@
     "total": 160000,
     "err": 9,
     "f": 0.71
-   }
-  },
-  {
-   "id": 1797411600711,
-   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
-   "status": "active",
-   "ends_at": 1797411600,
-   "total": 64018,
-   "created_at": "2026-12-06T07:29:45+00:00",
-   "updated_at": "2026-12-06T07:29:45+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 6401
-    },
-    {
-     "pct": 30,
-     "rank": 19205
-    },
-    {
-     "pct": 50,
-     "rank": 32009
-    },
-    {
-     "pct": 75,
-     "rank": 48013
-    },
-    {
-     "pct": 100,
-     "rank": 64018
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 98000,
-    "err": 22,
-    "f": 0.28
    }
   },
   {
