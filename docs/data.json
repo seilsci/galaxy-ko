@@ -1,5 +1,5 @@
 {
- "latest_update": "2026-12-07T11:52:44+00:00",
+ "latest_update": "2026-12-07T23:53:45+00:00",
  "events": [
   {
    "id": 1796947200556,
@@ -8,52 +8,52 @@
    "name_en": "Elite Class B",
    "status": "active",
    "ends_at": 1796947200,
-   "total": 41528,
-   "created_at": "2026-12-07T11:52:44+00:00",
-   "updated_at": "2026-12-07T11:52:44+00:00",
+   "total": 43609,
+   "created_at": "2026-12-07T23:53:45+00:00",
+   "updated_at": "2026-12-07T23:53:45+00:00",
    "tiers": [
     {
      "pct": 1,
-     "rank": 415
+     "rank": 436
     },
     {
      "pct": 5,
-     "rank": 2076
+     "rank": 2180
     },
     {
      "pct": 10,
-     "rank": 4152
+     "rank": 4360
     },
     {
      "pct": 15,
-     "rank": 6229
+     "rank": 6541
     },
     {
      "pct": 20,
-     "rank": 8305
+     "rank": 8721
     },
     {
      "pct": 25,
-     "rank": 10382
+     "rank": 10902
     },
     {
      "pct": 50,
-     "rank": 20764
+     "rank": 21804
     },
     {
      "pct": 75,
-     "rank": 31146
+     "rank": 32706
     },
     {
      "pct": 100,
-     "rank": 41528
+     "rank": 43609
     }
    ],
    "src": "discord",
    "forecast": {
     "total": 60000,
-    "err": 14,
-    "f": 0.46
+    "err": 13,
+    "f": 0.54
    }
   },
   {
@@ -63,36 +63,36 @@
    "name_en": "BoS Black Friday (I)",
    "status": "active",
    "ends_at": 1796893200,
-   "total": 175251,
+   "total": 178240,
    "created_at": "2026-11-26T16:34:17.642+00:00",
-   "updated_at": "2026-12-07T11:50:02+00:00",
+   "updated_at": "2026-12-07T23:51:18+00:00",
    "tiers": [
     {
      "pct": 10,
-     "rank": 17525
+     "rank": 17824
     },
     {
      "pct": 25,
-     "rank": 43812
+     "rank": 44560
     },
     {
      "pct": 50,
-     "rank": 87625
+     "rank": 89120
     },
     {
      "pct": 75,
-     "rank": 131438
+     "rank": 133680
     },
     {
      "pct": 100,
-     "rank": 175251
+     "rank": 178240
     }
    ],
    "src": "discord",
    "forecast": {
     "total": 190000,
     "err": 8,
-    "f": 0.79
+    "f": 0.83
    }
   },
   {
