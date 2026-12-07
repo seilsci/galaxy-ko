@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-07T06:30:44+00:00",
+ "latest_update": "2026-12-07T11:50:02+00:00",
  "events": [
+  {
+   "id": 1796893200816,
+   "name_ko": "BoS Black Friday (I)",
+   "name_zh": "速度爆发 I",
+   "name_en": "BoS Black Friday (I)",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 175251,
+   "created_at": "2026-11-26T16:34:17.642+00:00",
+   "updated_at": "2026-12-07T11:50:02+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 17525
+    },
+    {
+     "pct": 25,
+     "rank": 43812
+    },
+    {
+     "pct": 50,
+     "rank": 87625
+    },
+    {
+     "pct": 75,
+     "rank": 131438
+    },
+    {
+     "pct": 100,
+     "rank": 175251
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 190000,
+    "err": 8,
+    "f": 0.79
+   }
+  },
   {
    "id": 1797411600711,
    "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
@@ -128,45 +167,6 @@
     "total": 430000,
     "err": 5,
     "f": 0.92
-   }
-  },
-  {
-   "id": 1796893200816,
-   "name_ko": "BoS Black Friday (I)",
-   "name_zh": "速度爆发 I",
-   "name_en": "BoS Black Friday (I)",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 172978,
-   "created_at": "2026-11-26T16:34:17.642+00:00",
-   "updated_at": "2026-12-07T00:21:49+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 17297
-    },
-    {
-     "pct": 25,
-     "rank": 43244
-    },
-    {
-     "pct": 50,
-     "rank": 86489
-    },
-    {
-     "pct": 75,
-     "rank": 129733
-    },
-    {
-     "pct": 100,
-     "rank": 172978
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 190000,
-    "err": 8,
-    "f": 0.75
    }
   },
   {
