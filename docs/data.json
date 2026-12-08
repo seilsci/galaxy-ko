@@ -1,6 +1,159 @@
 {
- "latest_update": "2026-12-08T09:29:54+00:00",
+ "latest_update": "2026-12-08T09:43:41+00:00",
  "events": [
+  {
+   "id": 1796979600774,
+   "name_ko": "Glickenhaus 007S",
+   "name_zh": "Glickenhaus 007S",
+   "name_en": "Glickenhaus 007S",
+   "status": "active",
+   "ends_at": 1796979600,
+   "total": 83553,
+   "created_at": "2026-12-08T09:43:41+00:00",
+   "updated_at": "2026-12-08T09:43:41+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 8355
+    },
+    {
+     "pct": 20,
+     "rank": 16710
+    },
+    {
+     "pct": 30,
+     "rank": 25065
+    },
+    {
+     "pct": 40,
+     "rank": 33421
+    },
+    {
+     "pct": 50,
+     "rank": 41776
+    },
+    {
+     "pct": 60,
+     "rank": 50131
+    },
+    {
+     "pct": 70,
+     "rank": 58487
+    },
+    {
+     "pct": 80,
+     "rank": 66842
+    },
+    {
+     "pct": 90,
+     "rank": 75197
+    },
+    {
+     "pct": 100,
+     "rank": 83553
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 220000,
+    "err": 56,
+    "f": 0.0
+   }
+  },
+  {
+   "id": 1796947200556,
+   "name_ko": "Elite Class B",
+   "name_zh": "Elite Class B",
+   "name_en": "Elite Class B",
+   "status": "active",
+   "ends_at": 1796947200,
+   "total": 44983,
+   "created_at": "2026-12-08T09:42:44+00:00",
+   "updated_at": "2026-12-08T09:42:44+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 449
+    },
+    {
+     "pct": 5,
+     "rank": 2249
+    },
+    {
+     "pct": 10,
+     "rank": 4498
+    },
+    {
+     "pct": 15,
+     "rank": 6747
+    },
+    {
+     "pct": 20,
+     "rank": 8996
+    },
+    {
+     "pct": 25,
+     "rank": 11245
+    },
+    {
+     "pct": 50,
+     "rank": 22491
+    },
+    {
+     "pct": 75,
+     "rank": 33737
+    },
+    {
+     "pct": 100,
+     "rank": 44983
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 59000,
+    "err": 12,
+    "f": 0.6
+   }
+  },
+  {
+   "id": 1796893200816,
+   "name_ko": "BoS Black Friday (I)",
+   "name_zh": "速度爆发 I",
+   "name_en": "BoS Black Friday (I)",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 179851,
+   "created_at": "2026-11-26T16:34:17.642+00:00",
+   "updated_at": "2026-12-08T09:40:51+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 17985
+    },
+    {
+     "pct": 25,
+     "rank": 44962
+    },
+    {
+     "pct": 50,
+     "rank": 89925
+    },
+    {
+     "pct": 75,
+     "rank": 134888
+    },
+    {
+     "pct": 100,
+     "rank": 179851
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 190000,
+    "err": 7,
+    "f": 0.86
+   }
+  },
   {
    "id": 1796896800451,
    "name_ko": "Ferrari F80 Spotlight",
@@ -245,100 +398,6 @@
     }
    ],
    "src": "discord"
-  },
-  {
-   "id": 1796947200556,
-   "name_ko": "Elite Class B",
-   "name_zh": "Elite Class B",
-   "name_en": "Elite Class B",
-   "status": "active",
-   "ends_at": 1796947200,
-   "total": 43609,
-   "created_at": "2026-12-07T23:53:45+00:00",
-   "updated_at": "2026-12-07T23:53:45+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 436
-    },
-    {
-     "pct": 5,
-     "rank": 2180
-    },
-    {
-     "pct": 10,
-     "rank": 4360
-    },
-    {
-     "pct": 15,
-     "rank": 6541
-    },
-    {
-     "pct": 20,
-     "rank": 8721
-    },
-    {
-     "pct": 25,
-     "rank": 10902
-    },
-    {
-     "pct": 50,
-     "rank": 21804
-    },
-    {
-     "pct": 75,
-     "rank": 32706
-    },
-    {
-     "pct": 100,
-     "rank": 43609
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 60000,
-    "err": 13,
-    "f": 0.54
-   }
-  },
-  {
-   "id": 1796893200816,
-   "name_ko": "BoS Black Friday (I)",
-   "name_zh": "速度爆发 I",
-   "name_en": "BoS Black Friday (I)",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 178240,
-   "created_at": "2026-11-26T16:34:17.642+00:00",
-   "updated_at": "2026-12-07T23:51:18+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 17824
-    },
-    {
-     "pct": 25,
-     "rank": 44560
-    },
-    {
-     "pct": 50,
-     "rank": 89120
-    },
-    {
-     "pct": 75,
-     "rank": 133680
-    },
-    {
-     "pct": 100,
-     "rank": 178240
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 190000,
-    "err": 8,
-    "f": 0.83
-   }
   },
   {
    "id": 1796601600733,
