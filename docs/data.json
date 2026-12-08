@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-08T08:18:41+00:00",
+ "latest_update": "2026-12-08T09:29:54+00:00",
  "events": [
+  {
+   "id": 1796896800451,
+   "name_ko": "Ferrari F80 Spotlight",
+   "name_zh": "F80聚光灯",
+   "name_en": "Ferrari F80 Spotlight",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 31619,
+   "created_at": "2026-11-22T03:22:21.23+00:00",
+   "updated_at": "2026-12-08T09:29:54+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 316
+    },
+    {
+     "pct": 10,
+     "rank": 3161
+    },
+    {
+     "pct": 25,
+     "rank": 7904
+    },
+    {
+     "pct": 50,
+     "rank": 15809
+    },
+    {
+     "pct": 75,
+     "rank": 23714
+    },
+    {
+     "pct": 100,
+     "rank": 31619
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 35000,
+    "err": 7,
+    "f": 0.89
+   }
+  },
   {
    "id": 1796893200362,
    "name_ko": "BoS Black Friday (III)",
@@ -350,49 +393,6 @@
     }
    ],
    "src": "discord"
-  },
-  {
-   "id": 1796896800451,
-   "name_ko": "Ferrari F80 Spotlight",
-   "name_zh": "F80聚光灯",
-   "name_en": "Ferrari F80 Spotlight",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 27727,
-   "created_at": "2026-11-22T03:22:21.23+00:00",
-   "updated_at": "2026-12-06T19:15:52+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 277
-    },
-    {
-     "pct": 10,
-     "rank": 2772
-    },
-    {
-     "pct": 25,
-     "rank": 6931
-    },
-    {
-     "pct": 50,
-     "rank": 13863
-    },
-    {
-     "pct": 75,
-     "rank": 20795
-    },
-    {
-     "pct": 100,
-     "rank": 27727
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 32000,
-    "err": 8,
-    "f": 0.8
-   }
   },
   {
    "id": 1796461200794,
