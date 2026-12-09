@@ -235,13 +235,13 @@ def load_discord_events(glossary, cache, now):
 
 def apply_aliases(events, aliases):
     """같은 대회가 다른 id로 올라오면(예: 디스코드 글의 종료 시각이 바뀜) 새 id 카드(from)의 값을 원래 카드(to)로 옮기고 새 카드는 목록에서 뺀다.
-    종료 시각·이름 등 to 카드의 나머지는 그대로(종료 시각은 end_overrides.json). 항목에 stale_total이 있으면 from 카드의 참가자 수가 그 값인 동안만 합침. 매번 해도 결과가 같다. 반환: [(from, to)]"""
+    종료 시각·이름 등 to 카드의 나머지는 그대로(종료 시각은 end_overrides.json). 항목에 stale_total이 있으면 from 카드의 참가자 수가 그 값의 70% 이상인 동안만 합침(뚝 떨어지면 새 대회). 매번 해도 결과가 같다. 반환: [(from, to)]"""
     by_id = {e["id"]: e for e in events}
     done = []
     for a in aliases:
         f, t = by_id.get(a["from"]), by_id.get(a["to"])
-        if f and t and a.get("stale_total") not in (None, f.get("total")):
-            continue                                     # stale_total이 있으면 그 값일 때만(= 전 대회 값이 잘못 들어온 동안만) 합침. 새 값이 들어오면 별개의 새 대회 카드로 보임
+        if f and t and a.get("stale_total") and (f.get("total") or 0) < a["stale_total"] * 0.7:
+            continue                                     # stale_total이 있으면 참가자 수가 그 값의 70% 이상인 동안만(= 전 대회 숫자가 계속 들어오는 동안만) 합침. 뚝 떨어지면 새 대회로 보고 별개 카드로 보임
         if f and t:
             for k in ("total", "tiers", "updated_at"):
                 if f.get(k) is not None:
