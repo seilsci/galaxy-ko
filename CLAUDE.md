@@ -19,6 +19,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - `end_overrides.json`: 디스코드 글의 종료 시각이 인게임과 다를 때 `ends_at`(epoch초)을 직접 지정 `[{"id","ends_at","note"}]`. `crawl.py`가 매번 이 값으로 덮어씀 — **사용자가 직접 정한 값이 디스코드 글보다 항상 우선**이고 09:00/18:00이 아니어도 경고하지 않음(id는 글의 원래 종료 시각으로 만든 값이라 그대로 둠). 지금은 Ferrari F80 Spotlight 12/10 18:00 KST(글에는 19:00) 1건.
 - `edits.json`: 화면 편집 모드(`?w=7`)로 고친 수정 이력 `{"v":1,"log":[{n,at,op,id,...}]}`. op = `set`(점 추가/수정: ts,to,prev) · `del`(점 삭제: ts,prev) · `event`(이름 `name_ko`·종료 시각 `ends_at`: to,prev) · `revert`(of=되돌릴 번호, 되돌림을 또 되돌리면 다시 적용). `history.edit_states`가 번호 순서로 다시 계산(되돌린 수정은 prev로 복원)하고 `apply_point_edits`가 기록에 반영, `crawl.py`가 매번 적용(멱등). 직접 넣은 점은 `clean_monotone(protect=…)`이 지우지 않고, 화면에서 고친 종료 시각은 `end_overrides.json`보다 우선. `update.yml`은 `edits.json` push에도 실행(저장 → 약 2~3분 안에 반영)하고 push 전에 `git pull --rebase`.
 - `event_aliases.json`: 디스코드 글이 다른 대회의 값을 잘못 담고 있을 때 쓰는 표 `[{"from","to","stale_total","note"}]`. `crawl.py apply_aliases`: from 카드의 참가자 수가 `stale_total`의 70% 이상인 동안만(= 전 대회 숫자가 계속 들어오는 동안만) 그 값·기록을 to 카드로 옮기고 from 카드는 숨김. 수치가 뚝 떨어지면(새 대회의 진짜 숫자) 합치기를 멈추고 같은 이름·1/6 종료의 별개 카드로 보임. from 카드는 중국 서버 기록과도 안 묶음(`link_same_events(skip_ids)`). 지금은 Overclock Showcase: 1/6 종료로 올라온 새 대회 글(1799226000790)에 전 대회 숫자 458,369명이 들어 있어서 12/10 카드(1796806800790)로 합침.
+- **같은 이름의 새 종료일 글이 또 올라오면** 자동 합치기 안 하고 사람이 판단(반복 대회라 자동은 위험): ① 이전 대회가 아직 안 끝났고 새 글 숫자가 이어지거나 같으면 잘못 들어온 글 → `event_aliases.json`에 한 줄 추가 ② 이전 대회가 끝났으면 정상 다음 대회 ③ 숫자가 뚝 떨어지면 새 대회. 디스코드가 종료 시각만 고쳐 올리는 경우(id가 바뀜)와 구분할 것(그땐 새로 고친 쪽이 맞는 값).
 - 종료 시각 점검: 대회(TLE) 마감은 보통 한국 시간 **09:00 또는 18:00**. 디스코드 글이 다른 시각을 주면 **그대로 적용**하고(자동 보정 안 함) `crawl.py` 로그에 `[종료 시각 점검] ⚠`로 표시 → 사용자가 인게임에서 다시 확인, 다르면 `end_overrides.json`에 추가.
 - `docs/index.html`: 화면. 카드마다 "📈 시간대별 그래프" 버튼 → 꺾은선 그래프 창(닫기 ✕·바깥 클릭·Esc, 기간 전체/7일/3일/24시간, 선형(기본)/로그 눈금, 상위 % 칩으로 선 켜고 끄기, 마우스 올리면 표 형태 말풍선(시각·각 컷 순위·참가자), 터치하면 말풍선 유지, 화면 밖으로 안 삐져나감).
 - `.github/workflows/update.yml`: 매시 23분(cron) + workflow_dispatch로 `crawl.py` 실행, 바뀌면 `docs/data.json`·`docs/history.json`·`translation_cache.json`을 "데이터 갱신"으로 커밋. `glossary.json`을 push해도 바로 실행.
@@ -49,6 +50,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - **같은 이름 대회 우선 (2026-12-05)**: `history.name_keys`(+`NAME_ALIASES`)로 이름을 정규화해, 같은 이름의 지난 대회 곡선이 있으면 그것을 먼저 씀. 곡선이 없는 옛 같은 이름 대회는 **최종 인원**만 기준값(prior)으로 쓰고, 곡선 예측과 **분산 역가중으로 로그 공간에서 섞음**. 지금 같은 이름 효과를 보는 건 Overclock Showcase·Weekly Competition뿐, 나머지는 규모 기준으로 돌아감. 시험에서 중앙값 오차는 비슷하지만 최악 오차가 크게 줄어듦(Elite B ±75→56%, LEGO 36%, Mazda 25%).
 - 함수 모양: `forecast_final(history, events, now_ts=None, ...)` → `{id:{total,err,f}}`. ±는 같은 이름 기준값이 있는 대회끼리/없는 대회끼리만 비교한 시간순 시험으로 계산.
 - ± 는 **시간순 시험**(그 대회보다 먼저 끝난 대회만으로 예측)의 최신 가중 **75% 지점** 오차(4번 중 3번은 이 안). 중앙값은 큰 오차를 가려서 안 씀. 2026-12-05 기준 56% 시점 ±12%, 82% ±7%. 데이터가 쌓이면 저절로 줄어듦.
+- **반복 대회는 이름마다 독립 표본 (2026-12-09 사용자 확인)**: Weekly Competition·Elite Class(S/C/B/A는 각각 별개)·Overclock Showcase·Legend Pass Showcase는 모두 반복되지만 기간·성격(Elite는 차량 보유 조건이라 인원도 크게 다름)이 달라 **이름이 같은 회차끼리만** 서로의 표본으로 씀. 계열로 묶지 않음(`name_keys`는 숫자·공백만 지우므로 Elite Class B ≠ C ≠ S). 같은 이름 지난 회차가 없으면 참가자 수 규모가 비슷한 대회로 예측.
 - 중국어 원문 부제는 `SHOW_ZH=false`로 진행 중·지난 대회 모두 숨김(하단 "원본 …" 출처 표기만 남음).
 
 ## 그래프 화면 (2026-12-04 작업, docs/index.html `buildRows`)
@@ -68,6 +70,13 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 
 ## 그래프 점 표시 (2026-12-05)
 - 기록이 있는 시점마다 선 색 점(흰 테두리). 점 간격이 7px 미만이면 생략. `docs/index.html` `drawTrend`.
+
+## 2026-12-09 작업 기록
+- **Overclock Showcase 종료 하루 연장**: 디스코드 글은 12/9 18:00 종료였지만 사용자가 12/10 18:00으로 변경 → `end_overrides.json`에 추가. 이미 지난 대회로 넘어간 카드는 종료 시각이 미래로 바뀌면 진행 중으로 되돌림(`crawl.py` 종료 시각 덮어쓰기 루프, 디스코드 출처만).
+- **잘못 들어온 1/6 글 처리**: 디스코드에 Overclock Showcase가 "종료 2027-01-06"로 올라왔는데 숫자(458,369명 등)는 전 대회 것 → 새 id 카드(1799226000790)가 따로 생김. `event_aliases.json`(`apply_aliases`)으로 숫자가 `stale_total`(458,369)의 70% 이상인 동안만 12/10 카드(1796806800790)로 합치고 새 카드는 숨김, 뚝 떨어지면 별개 새 카드로 보임(시험으로 확인, 실제 전환은 아직 못 봄). 새 카드는 중국 서버 기록과도 안 묶음(`link_same_events(skip_ids)`).
+- **편집 모드 토큰**: 사용자가 GitHub 토큰은 만들었음(저장소 1개·Contents 읽기/쓰기). 실제 저장 시험은 아직 안 함.
+- **예측 정리**: 반복 대회 4종(Weekly·Elite 각 클래스·Overclock·Legend Pass)은 이름별 독립 표본(위 "마감 인원 예측" 참고).
+- 폰이 예전 화면(11월)을 복원하던 문제는 기본 주소를 직접 열어 해결(위 "화면 새로고침").
 
 ## 작업 규칙 메모
 - `git push`는 Actions 봇 커밋과 겹치기 쉬움 → 먼저 `git fetch origin main` 후 반영. **강제 push(-f) 금지**(작업 브랜치 `claude/…`도 마찬가지, 겹치면 fetch 후 병합).
