@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-08T21:28:08+00:00",
+ "latest_update": "2026-12-09T00:33:08+00:00",
  "events": [
+  {
+   "id": 1797206400733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1797206400,
+   "total": 62726,
+   "created_at": "2026-12-09T00:33:08+00:00",
+   "updated_at": "2026-12-09T00:33:08+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 6272
+    },
+    {
+     "pct": 20,
+     "rank": 12545
+    },
+    {
+     "pct": 30,
+     "rank": 18817
+    },
+    {
+     "pct": 40,
+     "rank": 25090
+    },
+    {
+     "pct": 50,
+     "rank": 31363
+    },
+    {
+     "pct": 60,
+     "rank": 37635
+    },
+    {
+     "pct": 70,
+     "rank": 43908
+    },
+    {
+     "pct": 80,
+     "rank": 50180
+    },
+    {
+     "pct": 90,
+     "rank": 56453
+    },
+    {
+     "pct": 100,
+     "rank": 62726
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 14,
+    "f": 0.0
+   }
+  },
   {
    "id": 1796947200556,
    "name_ko": "Elite Class B",
