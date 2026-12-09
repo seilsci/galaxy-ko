@@ -252,6 +252,25 @@ def apply_aliases(events, aliases):
     return done
 
 
+def warn_shifted_ends(events, aliased_from=()):
+    """인게임 종료 시각이 하루 안팎으로 바뀌면 디스코드 글의 id도 바뀌어 같은 대회 카드가 둘 생길 수 있다.
+    같은 영어 이름·종료 시각 차이 36시간 이하·참가자 수가 이어지면(90% 이상) 로그로만 알린다(자동으로 합치지 않음 → event_aliases.json으로 사람이 판단)."""
+    g = {}
+    for e in events:
+        if e.get("src") == "discord" and e.get("ends_at") and e["id"] not in aliased_from and not e.get("dup_of"):
+            g.setdefault(e.get("name_en") or e.get("name_ko"), []).append(e)
+    n = 0
+    for name, es in g.items():
+        es.sort(key=lambda e: e["ends_at"])
+        for a, b in zip(es, es[1:]):
+            gap = (b["ends_at"] - a["ends_at"]) / 3600
+            if gap <= 36 and (b.get("total") or 0) >= 0.9 * (a.get("total") or 0):
+                print(f"[종료 시각 변경 의심] ⚠ {name}: 카드 둘 (id {a['id']} 종료 {a['ends_at']}, id {b['id']} 종료 {b['ends_at']}, {gap:.0f}시간 차) — 같은 대회의 종료 시각이 바뀐 것일 수 있음 → 확인 후 event_aliases.json")
+                n += 1
+    if not n:
+        print("[종료 시각 변경 의심] 없음")
+
+
 def link_same_events(events, pairs, skip_ids=()):
     """같은 이벤트인데 출처만 다른 두 기록(원본 사이트=중국어 이름, 디스코드=영어 이름)을 하나로 본다.
 
@@ -336,6 +355,7 @@ def main():
     events = merge_events(old.get("events", []), new_events)
     aliases = load_json(ALIAS_PATH, [])
     aliased = apply_aliases(events, aliases)
+    warn_shifted_ends(events, {a["from"] for a in aliases})
     if aliased:
         print(f"같은 대회로 합친 카드: {len(aliased)}개")
     ends = {o["id"]: o["ends_at"] for o in load_json(END_PATH, [])}      # 인게임 종료 시각으로 직접 고친 값(디스코드 글과 다를 때)
