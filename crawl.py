@@ -235,11 +235,13 @@ def load_discord_events(glossary, cache, now):
 
 def apply_aliases(events, aliases):
     """같은 대회가 다른 id로 올라오면(예: 디스코드 글의 종료 시각이 바뀜) 새 id 카드(from)의 값을 원래 카드(to)로 옮기고 새 카드는 목록에서 뺀다.
-    종료 시각·이름 등 to 카드의 나머지는 그대로(종료 시각은 end_overrides.json). 매번 해도 결과가 같다. 반환: [(from, to)]"""
+    종료 시각·이름 등 to 카드의 나머지는 그대로(종료 시각은 end_overrides.json). 항목에 stale_total이 있으면 from 카드의 참가자 수가 그 값인 동안만 합침. 매번 해도 결과가 같다. 반환: [(from, to)]"""
     by_id = {e["id"]: e for e in events}
     done = []
     for a in aliases:
         f, t = by_id.get(a["from"]), by_id.get(a["to"])
+        if f and t and a.get("stale_total") not in (None, f.get("total")):
+            continue                                     # stale_total이 있으면 그 값일 때만(= 전 대회 값이 잘못 들어온 동안만) 합침. 새 값이 들어오면 별개의 새 대회 카드로 보임
         if f and t:
             for k in ("total", "tiers", "updated_at"):
                 if f.get(k) is not None:
@@ -250,7 +252,7 @@ def apply_aliases(events, aliases):
     return done
 
 
-def link_same_events(events, pairs):
+def link_same_events(events, pairs, skip_ids=()):
     """같은 이벤트인데 출처만 다른 두 기록(원본 사이트=중국어 이름, 디스코드=영어 이름)을 하나로 본다.
 
     - 원본 사이트 쪽 이벤트에 dup_of=<디스코드 이벤트 id>를 달아 목록에서는 한 카드만 보이게 한다.
@@ -262,7 +264,7 @@ def link_same_events(events, pairs):
     for e in events:
         e.pop("dup_of", None)
     # 같은 이름이 달마다 되풀이되므로(예: OC精选) 이름마다 가장 최근 대회를 고른다
-    recent = sorted(events, key=lambda e: e.get("updated_at") or "")
+    recent = sorted((e for e in events if e["id"] not in skip_ids), key=lambda e: e.get("updated_at") or "")     # skip_ids: event_aliases.json의 새 카드(from)는 중국 서버 기록과 묶지 않음
     by_glob = {(e.get("name_en") or e["name_zh"]): e for e in recent if e.get("src") == "discord"}
     by_zh = {e["name_zh"]: e for e in recent if e.get("src") != "discord"}
     linked = []
@@ -332,7 +334,8 @@ def main():
     for e in new_events + list(dc_snaps or []):          # 인게임 기준: 컷 순위는 참가자 수 × % 를 내림
         floor_tiers(e.get("total"), e.get("tiers"))
     events = merge_events(old.get("events", []), new_events)
-    aliased = apply_aliases(events, load_json(ALIAS_PATH, []))
+    aliases = load_json(ALIAS_PATH, [])
+    aliased = apply_aliases(events, aliases)
     if aliased:
         print(f"같은 대회로 합친 카드: {len(aliased)}개")
     ends = {o["id"]: o["ends_at"] for o in load_json(END_PATH, [])}      # 인게임 종료 시각으로 직접 고친 값(디스코드 글과 다를 때)
@@ -348,7 +351,7 @@ def main():
         nm = edit_fields.get((str(e["id"]), "name_ko"))
         if nm and e.get("name_ko") != nm:
             e["name_ko"] = nm
-    linked = link_same_events(events, load_json(SAME_PATH, []))
+    linked = link_same_events(events, load_json(SAME_PATH, []), {a["from"] for a in aliases})
     force_finished(events, load_json(FINISHED_PATH, []))
     expire_events(events, now)
     ensure_100(events)
