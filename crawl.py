@@ -322,6 +322,8 @@ def main():
     for e in events:
         if e["id"] in ends and e.get("ends_at") != ends[e["id"]]:
             e["ends_at"] = ends[e["id"]]
+        if e["id"] in ends and ends[e["id"]] > now and e.get("status") == "finished" and e.get("src") == "discord":
+            e["status"] = "active"                                       # 종료 시각을 뒤로 미뤘으면 다시 진행 중으로(이미 지난 대회로 넘어갔어도)
         nm = edit_fields.get((str(e["id"]), "name_ko"))
         if nm and e.get("name_ko") != nm:
             e["name_ko"] = nm
