@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-09T07:57:21+00:00",
+ "latest_update": "2026-12-09T11:49:22+00:00",
  "events": [
+  {
+   "id": 1796979600774,
+   "name_ko": "Glickenhaus 007S",
+   "name_zh": "Glickenhaus 007S",
+   "name_en": "Glickenhaus 007S",
+   "status": "active",
+   "ends_at": 1796979600,
+   "total": 115052,
+   "created_at": "2026-12-09T11:49:22+00:00",
+   "updated_at": "2026-12-09T11:49:22+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 11505
+    },
+    {
+     "pct": 20,
+     "rank": 23010
+    },
+    {
+     "pct": 30,
+     "rank": 34515
+    },
+    {
+     "pct": 40,
+     "rank": 46020
+    },
+    {
+     "pct": 50,
+     "rank": 57526
+    },
+    {
+     "pct": 60,
+     "rank": 69031
+    },
+    {
+     "pct": 70,
+     "rank": 80536
+    },
+    {
+     "pct": 80,
+     "rank": 92041
+    },
+    {
+     "pct": 90,
+     "rank": 103546
+    },
+    {
+     "pct": 100,
+     "rank": 115052
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 160000,
+    "err": 33,
+    "f": 0.37
+   }
+  },
   {
    "id": 1797411600711,
    "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
@@ -354,65 +413,6 @@
     "total": 58000,
     "err": 15,
     "f": 0.68
-   }
-  },
-  {
-   "id": 1796979600774,
-   "name_ko": "Glickenhaus 007S",
-   "name_zh": "Glickenhaus 007S",
-   "name_en": "Glickenhaus 007S",
-   "status": "active",
-   "ends_at": 1796979600,
-   "total": 102111,
-   "created_at": "2026-12-08T21:24:10+00:00",
-   "updated_at": "2026-12-08T21:24:10+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 10211
-    },
-    {
-     "pct": 20,
-     "rank": 20422
-    },
-    {
-     "pct": 30,
-     "rank": 30633
-    },
-    {
-     "pct": 40,
-     "rank": 40844
-    },
-    {
-     "pct": 50,
-     "rank": 51055
-    },
-    {
-     "pct": 60,
-     "rank": 61266
-    },
-    {
-     "pct": 70,
-     "rank": 71477
-    },
-    {
-     "pct": 80,
-     "rank": 81688
-    },
-    {
-     "pct": 90,
-     "rank": 91899
-    },
-    {
-     "pct": 100,
-     "rank": 102111
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 310000,
-    "err": 43,
-    "f": 0.16
    }
   },
   {
