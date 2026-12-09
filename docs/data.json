@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-09T11:49:22+00:00",
+ "latest_update": "2026-12-09T11:50:44+00:00",
  "events": [
+  {
+   "id": 1796947200556,
+   "name_ko": "Elite Class B",
+   "name_zh": "Elite Class B",
+   "name_en": "Elite Class B",
+   "status": "active",
+   "ends_at": 1796947200,
+   "total": 48594,
+   "created_at": "2026-12-09T11:50:44+00:00",
+   "updated_at": "2026-12-09T11:50:44+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 485
+    },
+    {
+     "pct": 5,
+     "rank": 2429
+    },
+    {
+     "pct": 10,
+     "rank": 4859
+    },
+    {
+     "pct": 15,
+     "rank": 7289
+    },
+    {
+     "pct": 20,
+     "rank": 9718
+    },
+    {
+     "pct": 25,
+     "rank": 12148
+    },
+    {
+     "pct": 50,
+     "rank": 24297
+    },
+    {
+     "pct": 75,
+     "rank": 36445
+    },
+    {
+     "pct": 100,
+     "rank": 48594
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 57000,
+    "err": 9,
+    "f": 0.77
+   }
+  },
   {
    "id": 1796979600774,
    "name_ko": "Glickenhaus 007S",
@@ -358,61 +413,6 @@
     "total": 120000,
     "err": 12,
     "f": 0.0
-   }
-  },
-  {
-   "id": 1796947200556,
-   "name_ko": "Elite Class B",
-   "name_zh": "Elite Class B",
-   "name_en": "Elite Class B",
-   "status": "active",
-   "ends_at": 1796947200,
-   "total": 46764,
-   "created_at": "2026-12-08T21:28:08+00:00",
-   "updated_at": "2026-12-08T21:28:08+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 467
-    },
-    {
-     "pct": 5,
-     "rank": 2338
-    },
-    {
-     "pct": 10,
-     "rank": 4676
-    },
-    {
-     "pct": 15,
-     "rank": 7014
-    },
-    {
-     "pct": 20,
-     "rank": 9352
-    },
-    {
-     "pct": 25,
-     "rank": 11691
-    },
-    {
-     "pct": 50,
-     "rank": 23382
-    },
-    {
-     "pct": 75,
-     "rank": 35073
-    },
-    {
-     "pct": 100,
-     "rank": 46764
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 58000,
-    "err": 15,
-    "f": 0.68
    }
   },
   {
