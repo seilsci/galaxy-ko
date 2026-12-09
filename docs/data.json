@@ -1,6 +1,120 @@
 {
- "latest_update": "2026-12-09T23:39:12+00:00",
+ "latest_update": "2026-12-09T23:54:44+00:00",
  "events": [
+  {
+   "id": 1796947200556,
+   "name_ko": "Elite Class B",
+   "name_zh": "Elite Class B",
+   "name_en": "Elite Class B",
+   "status": "active",
+   "ends_at": 1796947200,
+   "total": 50529,
+   "created_at": "2026-12-09T23:54:44+00:00",
+   "updated_at": "2026-12-09T23:54:44+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 505
+    },
+    {
+     "pct": 5,
+     "rank": 2526
+    },
+    {
+     "pct": 10,
+     "rank": 5052
+    },
+    {
+     "pct": 15,
+     "rank": 7579
+    },
+    {
+     "pct": 20,
+     "rank": 10105
+    },
+    {
+     "pct": 25,
+     "rank": 12632
+    },
+    {
+     "pct": 50,
+     "rank": 25264
+    },
+    {
+     "pct": 75,
+     "rank": 37896
+    },
+    {
+     "pct": 100,
+     "rank": 50529
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 57000,
+    "err": 7,
+    "f": 0.85
+   }
+  },
+  {
+   "id": 1796979600774,
+   "name_ko": "Glickenhaus 007S",
+   "name_zh": "Glickenhaus 007S",
+   "name_en": "Glickenhaus 007S",
+   "status": "active",
+   "ends_at": 1796979600,
+   "total": 127328,
+   "created_at": "2026-12-09T23:52:52+00:00",
+   "updated_at": "2026-12-09T23:52:52+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 12732
+    },
+    {
+     "pct": 20,
+     "rank": 25465
+    },
+    {
+     "pct": 30,
+     "rank": 38198
+    },
+    {
+     "pct": 40,
+     "rank": 50931
+    },
+    {
+     "pct": 50,
+     "rank": 63664
+    },
+    {
+     "pct": 60,
+     "rank": 76396
+    },
+    {
+     "pct": 70,
+     "rank": 89129
+    },
+    {
+     "pct": 80,
+     "rank": 101862
+    },
+    {
+     "pct": 90,
+     "rank": 114595
+    },
+    {
+     "pct": 100,
+     "rank": 127328
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 160000,
+    "err": 13,
+    "f": 0.54
+   }
+  },
   {
    "id": 1796896800451,
    "name_ko": "Ferrari F80 Spotlight",
@@ -304,120 +418,6 @@
     "total": 460000,
     "err": 3,
     "f": 0.97
-   }
-  },
-  {
-   "id": 1796947200556,
-   "name_ko": "Elite Class B",
-   "name_zh": "Elite Class B",
-   "name_en": "Elite Class B",
-   "status": "active",
-   "ends_at": 1796947200,
-   "total": 48594,
-   "created_at": "2026-12-09T11:50:44+00:00",
-   "updated_at": "2026-12-09T11:50:44+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 485
-    },
-    {
-     "pct": 5,
-     "rank": 2429
-    },
-    {
-     "pct": 10,
-     "rank": 4859
-    },
-    {
-     "pct": 15,
-     "rank": 7289
-    },
-    {
-     "pct": 20,
-     "rank": 9718
-    },
-    {
-     "pct": 25,
-     "rank": 12148
-    },
-    {
-     "pct": 50,
-     "rank": 24297
-    },
-    {
-     "pct": 75,
-     "rank": 36445
-    },
-    {
-     "pct": 100,
-     "rank": 48594
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 57000,
-    "err": 8,
-    "f": 0.77
-   }
-  },
-  {
-   "id": 1796979600774,
-   "name_ko": "Glickenhaus 007S",
-   "name_zh": "Glickenhaus 007S",
-   "name_en": "Glickenhaus 007S",
-   "status": "active",
-   "ends_at": 1796979600,
-   "total": 115052,
-   "created_at": "2026-12-09T11:49:22+00:00",
-   "updated_at": "2026-12-09T11:49:22+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 11505
-    },
-    {
-     "pct": 20,
-     "rank": 23010
-    },
-    {
-     "pct": 30,
-     "rank": 34515
-    },
-    {
-     "pct": 40,
-     "rank": 46020
-    },
-    {
-     "pct": 50,
-     "rank": 57526
-    },
-    {
-     "pct": 60,
-     "rank": 69031
-    },
-    {
-     "pct": 70,
-     "rank": 80536
-    },
-    {
-     "pct": 80,
-     "rank": 92041
-    },
-    {
-     "pct": 90,
-     "rank": 103546
-    },
-    {
-     "pct": 100,
-     "rank": 115052
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 160000,
-    "err": 16,
-    "f": 0.37
    }
   },
   {
