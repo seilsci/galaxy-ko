@@ -26,6 +26,7 @@ SAME_PATH = ROOT / "same_events.json"
 FINISHED_PATH = ROOT / "finished_events.json"
 BAD_PATH = ROOT / "bad_points.json"
 END_PATH = ROOT / "end_overrides.json"
+ALIAS_PATH = ROOT / "event_aliases.json"    # 디스코드가 같은 대회를 다른 id(종료 시각이 달라짐)로 올릴 때 한 카드로 합치는 표
 EDITS_PATH = ROOT / "edits.json"            # 화면(?w=7)에서 직접 고친 기록·대회 정보의 수정 이력(되돌리기 가능)
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
@@ -232,6 +233,23 @@ def load_discord_events(glossary, cache, now):
     return events, "", snaps
 
 
+def apply_aliases(events, aliases):
+    """같은 대회가 다른 id로 올라오면(예: 디스코드 글의 종료 시각이 바뀜) 새 id 카드(from)의 값을 원래 카드(to)로 옮기고 새 카드는 목록에서 뺀다.
+    종료 시각·이름 등 to 카드의 나머지는 그대로(종료 시각은 end_overrides.json). 매번 해도 결과가 같다. 반환: [(from, to)]"""
+    by_id = {e["id"]: e for e in events}
+    done = []
+    for a in aliases:
+        f, t = by_id.get(a["from"]), by_id.get(a["to"])
+        if f and t:
+            for k in ("total", "tiers", "updated_at"):
+                if f.get(k) is not None:
+                    t[k] = f[k]
+            done.append((a["from"], a["to"]))
+    gone = {f for f, _ in done}
+    events[:] = [e for e in events if e["id"] not in gone]
+    return done
+
+
 def link_same_events(events, pairs):
     """같은 이벤트인데 출처만 다른 두 기록(원본 사이트=중국어 이름, 디스코드=영어 이름)을 하나로 본다.
 
@@ -314,6 +332,9 @@ def main():
     for e in new_events + list(dc_snaps or []):          # 인게임 기준: 컷 순위는 참가자 수 × % 를 내림
         floor_tiers(e.get("total"), e.get("tiers"))
     events = merge_events(old.get("events", []), new_events)
+    aliased = apply_aliases(events, load_json(ALIAS_PATH, []))
+    if aliased:
+        print(f"같은 대회로 합친 카드: {len(aliased)}개")
     ends = {o["id"]: o["ends_at"] for o in load_json(END_PATH, [])}      # 인게임 종료 시각으로 직접 고친 값(디스코드 글과 다를 때)
     edit_pts, edit_fields = edit_states((load_json(EDITS_PATH, {}) or {}).get("log", []))   # 화면에서 고친 수정 이력(되돌린 건 원래 값으로 계산됨)
     for (eid, f), v in edit_fields.items():
@@ -344,6 +365,9 @@ def main():
     added += sum(1 for sn in (dc_snaps or []) if add_snapshot(history, sn, fallback_ts=now))
     merged_h = sum(1 for z_id, g_id in linked if merge_histories(history, z_id, g_id))
     print(f"기록 합침: {merged_h}쌍")
+    for f_id, t_id in aliased:                           # 다른 id로 쌓인 기록도 원래 대회 아래로 합침
+        merge_histories(history, f_id, t_id)
+        history["events"].pop(str(f_id), None)
     normalize_ranks(history)                             # 기록도 내림 기준으로 (매번 해도 같음)
     bad = {}
     for b in load_json(BAD_PATH, []):
