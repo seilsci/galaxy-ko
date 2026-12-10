@@ -86,8 +86,8 @@
   /* 시간대별 그래프 창 */
   .tm { position: fixed; inset: 0; z-index: 50; background: rgba(20, 25, 32, .55); display: flex; align-items: center; justify-content: center; padding: 1rem; }
   .tm[hidden] { display: none; }
-  .tm-box { background: var(--paper); border-radius: 10px; width: min(960px, 100%); max-height: calc(100vh - 2rem); overflow: auto; padding: .8rem 1rem 1rem; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
-  .tm-h { display: flex; align-items: flex-start; gap: .6rem; }
+  .tm-box { background: var(--paper); border-radius: 10px; width: min(960px, 100%); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; padding: .8rem 1rem 1rem; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+  .tm-h { display: flex; align-items: flex-start; gap: .6rem; position: sticky; top: -.8rem; z-index: 5; background: var(--paper); margin: -.8rem -1rem 0; padding: .8rem 1rem .4rem; }   /* 편집 패널 등으로 길어져도 닫기 버튼이 항상 위에 보임 */
   .tm-h h3 { flex: 1; min-width: 0; margin: 0; font-size: 1.1rem; line-height: 1.35; }
   .tm-h small { display: block; color: var(--muted); font-weight: 400; font-size: .75rem; }
   .tm-x { flex: none; font: inherit; font-size: .85rem; font-weight: 500; color: var(--ink); background: var(--done-bg); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .8rem; min-height: 36px; cursor: pointer; }
@@ -154,6 +154,7 @@
     .trend { font-size: .75rem; padding: .3rem .3rem; }
     .tm { padding: .5rem; align-items: flex-end; }
     .tm-box { padding: .7rem .7rem .9rem; }
+    .tm-h { top: -.7rem; margin: -.7rem -.7rem 0; padding: .7rem .7rem .4rem; }
     #tm-cv { height: 260px; }
   }
 </style>
