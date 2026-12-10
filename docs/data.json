@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-10T08:55:13+00:00",
+ "latest_update": "2026-12-10T11:44:51+00:00",
  "events": [
+  {
+   "id": 1796947200556,
+   "name_ko": "Elite Class B",
+   "name_zh": "Elite Class B",
+   "name_en": "Elite Class B",
+   "status": "active",
+   "ends_at": 1796947200,
+   "total": 52359,
+   "created_at": "2026-12-10T11:44:51+00:00",
+   "updated_at": "2026-12-10T11:44:51+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 523
+    },
+    {
+     "pct": 5,
+     "rank": 2617
+    },
+    {
+     "pct": 10,
+     "rank": 5235
+    },
+    {
+     "pct": 15,
+     "rank": 7853
+    },
+    {
+     "pct": 20,
+     "rank": 10471
+    },
+    {
+     "pct": 25,
+     "rank": 13089
+    },
+    {
+     "pct": 50,
+     "rank": 26179
+    },
+    {
+     "pct": 75,
+     "rank": 39269
+    },
+    {
+     "pct": 100,
+     "rank": 52359
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 56000,
+    "err": 9,
+    "f": 0.92
+   }
+  },
   {
    "id": 1796893200362,
    "name_ko": "BoS Black Friday (III)",
@@ -221,61 +276,6 @@
     }
    ],
    "src": "discord"
-  },
-  {
-   "id": 1796947200556,
-   "name_ko": "Elite Class B",
-   "name_zh": "Elite Class B",
-   "name_en": "Elite Class B",
-   "status": "active",
-   "ends_at": 1796947200,
-   "total": 50529,
-   "created_at": "2026-12-09T23:54:44+00:00",
-   "updated_at": "2026-12-09T23:54:44+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 505
-    },
-    {
-     "pct": 5,
-     "rank": 2526
-    },
-    {
-     "pct": 10,
-     "rank": 5052
-    },
-    {
-     "pct": 15,
-     "rank": 7579
-    },
-    {
-     "pct": 20,
-     "rank": 10105
-    },
-    {
-     "pct": 25,
-     "rank": 12632
-    },
-    {
-     "pct": 50,
-     "rank": 25264
-    },
-    {
-     "pct": 75,
-     "rank": 37896
-    },
-    {
-     "pct": 100,
-     "rank": 50529
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 58000,
-    "err": 18,
-    "f": 0.85
-   }
   },
   {
    "id": 1796979600774,
