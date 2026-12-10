@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-10T11:46:46+00:00",
+ "latest_update": "2026-12-10T17:36:23+00:00",
  "events": [
+  {
+   "id": 1797206400733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1797206400,
+   "total": 82004,
+   "created_at": "2026-12-10T17:36:23+00:00",
+   "updated_at": "2026-12-10T17:36:23+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 8200
+    },
+    {
+     "pct": 20,
+     "rank": 16400
+    },
+    {
+     "pct": 30,
+     "rank": 24601
+    },
+    {
+     "pct": 40,
+     "rank": 32801
+    },
+    {
+     "pct": 50,
+     "rank": 41002
+    },
+    {
+     "pct": 60,
+     "rank": 49202
+    },
+    {
+     "pct": 70,
+     "rank": 57402
+    },
+    {
+     "pct": 80,
+     "rank": 65603
+    },
+    {
+     "pct": 90,
+     "rank": 73803
+    },
+    {
+     "pct": 100,
+     "rank": 82004
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 12,
+    "f": 0.34
+   }
+  },
   {
    "id": 1796979600774,
    "name_ko": "Glickenhaus 007S",
@@ -335,65 +394,6 @@
     }
    ],
    "src": "discord"
-  },
-  {
-   "id": 1797206400733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1797206400,
-   "total": 75267,
-   "created_at": "2026-12-09T23:34:10+00:00",
-   "updated_at": "2026-12-09T23:34:10+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 7526
-    },
-    {
-     "pct": 20,
-     "rank": 15053
-    },
-    {
-     "pct": 30,
-     "rank": 22580
-    },
-    {
-     "pct": 40,
-     "rank": 30106
-    },
-    {
-     "pct": 50,
-     "rank": 37633
-    },
-    {
-     "pct": 60,
-     "rank": 45160
-    },
-    {
-     "pct": 70,
-     "rank": 52686
-    },
-    {
-     "pct": 80,
-     "rank": 60213
-    },
-    {
-     "pct": 90,
-     "rank": 67740
-    },
-    {
-     "pct": 100,
-     "rank": 75267
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 12,
-    "f": 0.19
-   }
   },
   {
    "id": 1796720400846,
