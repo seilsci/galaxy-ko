@@ -1,6 +1,170 @@
 {
- "latest_update": "2026-12-10T08:48:10+00:00",
+ "latest_update": "2026-12-10T08:55:13+00:00",
  "events": [
+  {
+   "id": 1796893200362,
+   "name_ko": "BoS Black Friday (III)",
+   "name_zh": "速度爆发 III",
+   "name_en": "BoS Black Friday (III)",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 149069,
+   "created_at": "2026-11-26T16:40:38.825+00:00",
+   "updated_at": "2026-12-10T08:55:13+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 14906
+    },
+    {
+     "pct": 25,
+     "rank": 37267
+    },
+    {
+     "pct": 50,
+     "rank": 74534
+    },
+    {
+     "pct": 75,
+     "rank": 111801
+    },
+    {
+     "pct": 100,
+     "rank": 149069
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 150000,
+    "err": 2,
+    "f": 0.99
+   }
+  },
+  {
+   "id": 1796893200437,
+   "name_ko": "BoS Black Friday (II)",
+   "name_zh": "速度爆发 II",
+   "name_en": "BoS Black Friday (II)",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 156733,
+   "created_at": "2026-11-26T16:36:09.49+00:00",
+   "updated_at": "2026-12-10T08:53:43+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 15673
+    },
+    {
+     "pct": 25,
+     "rank": 39183
+    },
+    {
+     "pct": 50,
+     "rank": 78366
+    },
+    {
+     "pct": 75,
+     "rank": 117549
+    },
+    {
+     "pct": 100,
+     "rank": 156733
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 160000,
+    "err": 2,
+    "f": 0.99
+   }
+  },
+  {
+   "id": 1796893200816,
+   "name_ko": "BoS Black Friday (I)",
+   "name_zh": "速度爆发 I",
+   "name_en": "BoS Black Friday (I)",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 189878,
+   "created_at": "2026-11-26T16:34:17.642+00:00",
+   "updated_at": "2026-12-10T08:51:51+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 18987
+    },
+    {
+     "pct": 25,
+     "rank": 47469
+    },
+    {
+     "pct": 50,
+     "rank": 94939
+    },
+    {
+     "pct": 75,
+     "rank": 142408
+    },
+    {
+     "pct": 100,
+     "rank": 189878
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 190000,
+    "err": 2,
+    "f": 0.99
+   }
+  },
+  {
+   "id": 1796806800790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "OC精选",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 470523,
+   "created_at": "2026-11-11T13:36:47.462+00:00",
+   "updated_at": "2026-12-10T08:48:10+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 4705
+    },
+    {
+     "pct": 10,
+     "rank": 47052
+    },
+    {
+     "pct": 20,
+     "rank": 94104
+    },
+    {
+     "pct": 40,
+     "rank": 188209
+    },
+    {
+     "pct": 60,
+     "rank": 282313
+    },
+    {
+     "pct": 80,
+     "rank": 376418
+    },
+    {
+     "pct": 100,
+     "rank": 470523
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 470000,
+    "err": 4,
+    "f": 0.99
+   }
+  },
   {
    "id": 1797411600711,
    "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
@@ -254,170 +418,6 @@
     "total": 120000,
     "err": 12,
     "f": 0.19
-   }
-  },
-  {
-   "id": 1796893200362,
-   "name_ko": "BoS Black Friday (III)",
-   "name_zh": "速度爆发 III",
-   "name_en": "BoS Black Friday (III)",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 146396,
-   "created_at": "2026-11-26T16:40:38.825+00:00",
-   "updated_at": "2026-12-09T22:13:12+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 14639
-    },
-    {
-     "pct": 25,
-     "rank": 36599
-    },
-    {
-     "pct": 50,
-     "rank": 73198
-    },
-    {
-     "pct": 75,
-     "rank": 109797
-    },
-    {
-     "pct": 100,
-     "rank": 146396
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 150000,
-    "err": 3,
-    "f": 0.97
-   }
-  },
-  {
-   "id": 1796893200437,
-   "name_ko": "BoS Black Friday (II)",
-   "name_zh": "速度爆发 II",
-   "name_en": "BoS Black Friday (II)",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 154189,
-   "created_at": "2026-11-26T16:36:09.49+00:00",
-   "updated_at": "2026-12-09T22:11:46+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 15418
-    },
-    {
-     "pct": 25,
-     "rank": 38547
-    },
-    {
-     "pct": 50,
-     "rank": 77094
-    },
-    {
-     "pct": 75,
-     "rank": 115641
-    },
-    {
-     "pct": 100,
-     "rank": 154189
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 150000,
-    "err": 3,
-    "f": 0.97
-   }
-  },
-  {
-   "id": 1796893200816,
-   "name_ko": "BoS Black Friday (I)",
-   "name_zh": "速度爆发 I",
-   "name_en": "BoS Black Friday (I)",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 187674,
-   "created_at": "2026-11-26T16:34:17.642+00:00",
-   "updated_at": "2026-12-09T22:09:55+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 18767
-    },
-    {
-     "pct": 25,
-     "rank": 46918
-    },
-    {
-     "pct": 50,
-     "rank": 93837
-    },
-    {
-     "pct": 75,
-     "rank": 140755
-    },
-    {
-     "pct": 100,
-     "rank": 187674
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 190000,
-    "err": 3,
-    "f": 0.97
-   }
-  },
-  {
-   "id": 1796806800790,
-   "name_ko": "Overclock Showcase",
-   "name_zh": "OC精选",
-   "name_en": "Overclock Showcase",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 470523,
-   "created_at": "2026-11-11T13:36:47.462+00:00",
-   "updated_at": "2026-12-10T08:48:10+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 4705
-    },
-    {
-     "pct": 10,
-     "rank": 47052
-    },
-    {
-     "pct": 20,
-     "rank": 94104
-    },
-    {
-     "pct": 40,
-     "rank": 188209
-    },
-    {
-     "pct": 60,
-     "rank": 282313
-    },
-    {
-     "pct": 80,
-     "rank": 376418
-    },
-    {
-     "pct": 100,
-     "rank": 470523
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 470000,
-    "err": 4,
-    "f": 0.99
    }
   },
   {
