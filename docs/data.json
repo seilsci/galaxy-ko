@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-09T23:54:44+00:00",
+ "latest_update": "2026-12-10T05:42:00+00:00",
  "events": [
+  {
+   "id": 1796896800451,
+   "name_ko": "Ferrari F80 Spotlight",
+   "name_zh": "F80聚光灯",
+   "name_en": "Ferrari F80 Spotlight",
+   "status": "active",
+   "ends_at": 1796893200,
+   "total": 42658,
+   "created_at": "2026-11-22T03:22:21.23+00:00",
+   "updated_at": "2026-12-10T05:42:00+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 426
+    },
+    {
+     "pct": 10,
+     "rank": 4265
+    },
+    {
+     "pct": 25,
+     "rank": 10664
+    },
+    {
+     "pct": 50,
+     "rank": 21329
+    },
+    {
+     "pct": 75,
+     "rank": 31993
+    },
+    {
+     "pct": 100,
+     "rank": 42658
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 43000,
+    "err": 2,
+    "f": 0.99
+   }
+  },
   {
    "id": 1796947200556,
    "name_ko": "Elite Class B",
@@ -113,49 +156,6 @@
     "total": 160000,
     "err": 13,
     "f": 0.54
-   }
-  },
-  {
-   "id": 1796896800451,
-   "name_ko": "Ferrari F80 Spotlight",
-   "name_zh": "F80聚光灯",
-   "name_en": "Ferrari F80 Spotlight",
-   "status": "active",
-   "ends_at": 1796893200,
-   "total": 40643,
-   "created_at": "2026-11-22T03:22:21.23+00:00",
-   "updated_at": "2026-12-09T23:39:12+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 406
-    },
-    {
-     "pct": 10,
-     "rank": 4064
-    },
-    {
-     "pct": 25,
-     "rank": 10160
-    },
-    {
-     "pct": 50,
-     "rank": 20321
-    },
-    {
-     "pct": 75,
-     "rank": 30482
-    },
-    {
-     "pct": 100,
-     "rank": 40643
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 42000,
-    "err": 3,
-    "f": 0.98
    }
   },
   {
