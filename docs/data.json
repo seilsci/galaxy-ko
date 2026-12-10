@@ -6,7 +6,7 @@
    "name_ko": "BoS Black Friday (III)",
    "name_zh": "速度爆发 III",
    "name_en": "BoS Black Friday (III)",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1796893200,
    "total": 149069,
    "created_at": "2026-11-26T16:40:38.825+00:00",
@@ -33,19 +33,14 @@
      "rank": 149069
     }
    ],
-   "src": "discord",
-   "forecast": {
-    "total": 150000,
-    "err": 2,
-    "f": 0.99
-   }
+   "src": "discord"
   },
   {
    "id": 1796893200437,
    "name_ko": "BoS Black Friday (II)",
    "name_zh": "速度爆发 II",
    "name_en": "BoS Black Friday (II)",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1796893200,
    "total": 156733,
    "created_at": "2026-11-26T16:36:09.49+00:00",
@@ -72,19 +67,14 @@
      "rank": 156733
     }
    ],
-   "src": "discord",
-   "forecast": {
-    "total": 160000,
-    "err": 2,
-    "f": 0.99
-   }
+   "src": "discord"
   },
   {
    "id": 1796893200816,
    "name_ko": "BoS Black Friday (I)",
    "name_zh": "速度爆发 I",
    "name_en": "BoS Black Friday (I)",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1796893200,
    "total": 189878,
    "created_at": "2026-11-26T16:34:17.642+00:00",
@@ -111,19 +101,14 @@
      "rank": 189878
     }
    ],
-   "src": "discord",
-   "forecast": {
-    "total": 190000,
-    "err": 2,
-    "f": 0.99
-   }
+   "src": "discord"
   },
   {
    "id": 1796806800790,
    "name_ko": "Overclock Showcase",
    "name_zh": "OC精选",
    "name_en": "Overclock Showcase",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1796893200,
    "total": 470523,
    "created_at": "2026-11-11T13:36:47.462+00:00",
@@ -158,12 +143,7 @@
      "rank": 470523
     }
    ],
-   "src": "discord",
-   "forecast": {
-    "total": 470000,
-    "err": 4,
-    "f": 0.99
-   }
+   "src": "discord"
   },
   {
    "id": 1797411600711,
@@ -200,7 +180,7 @@
    "src": "discord",
    "forecast": {
     "total": 120000,
-    "err": 12,
+    "err": 31,
     "f": 0.56
    }
   },
@@ -209,7 +189,7 @@
    "name_ko": "Ferrari F80 Spotlight",
    "name_zh": "F80聚光灯",
    "name_en": "Ferrari F80 Spotlight",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1796893200,
    "total": 42658,
    "created_at": "2026-11-22T03:22:21.23+00:00",
@@ -240,12 +220,7 @@
      "rank": 42658
     }
    ],
-   "src": "discord",
-   "forecast": {
-    "total": 43000,
-    "err": 2,
-    "f": 0.99
-   }
+   "src": "discord"
   },
   {
    "id": 1796947200556,
@@ -297,8 +272,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 57000,
-    "err": 7,
+    "total": 58000,
+    "err": 18,
     "f": 0.85
    }
   },
@@ -357,7 +332,7 @@
    "src": "discord",
    "forecast": {
     "total": 160000,
-    "err": 13,
+    "err": 33,
     "f": 0.54
    }
   },
