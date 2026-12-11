@@ -104,7 +104,7 @@
    "name_ko": "Glickenhaus 007S",
    "name_zh": "Glickenhaus 007S",
    "name_en": "Glickenhaus 007S",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1796979600,
    "total": 140795,
    "created_at": "2026-12-10T21:07:08+00:00",
@@ -151,12 +151,7 @@
      "rank": 140795
     }
    ],
-   "src": "discord",
-   "forecast": {
-    "total": 160000,
-    "err": 20,
-    "f": 0.83
-   }
+   "src": "discord"
   },
   {
    "id": 1796947200556,
