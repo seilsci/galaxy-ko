@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-11T10:36:51+00:00",
+ "latest_update": "2026-12-11T12:06:18+00:00",
  "events": [
+  {
+   "id": 1798362000638,
+   "name_ko": "GEN4 Formula E Tour",
+   "name_zh": "GEN4 Formula E Tour",
+   "name_en": "GEN4 Formula E Tour",
+   "status": "active",
+   "ends_at": 1798362000,
+   "total": 21621,
+   "created_at": "2026-12-11T12:06:18+00:00",
+   "updated_at": "2026-12-11T12:06:18+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 2162
+    },
+    {
+     "pct": 30,
+     "rank": 6486
+    },
+    {
+     "pct": 50,
+     "rank": 10810
+    },
+    {
+     "pct": 75,
+     "rank": 16215
+    },
+    {
+     "pct": 100,
+     "rank": 21621
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 170000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
   {
    "id": 1797238800774,
    "name_ko": "Glickenhaus 007S",
