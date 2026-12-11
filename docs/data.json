@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-11T10:34:58+00:00",
+ "latest_update": "2026-12-11T10:36:51+00:00",
  "events": [
+  {
+   "id": 1797238800774,
+   "name_ko": "Glickenhaus 007S",
+   "name_zh": "Glickenhaus 007S",
+   "name_en": "Glickenhaus 007S",
+   "status": "active",
+   "ends_at": 1797238800,
+   "total": 146259,
+   "created_at": "2026-12-11T10:36:51+00:00",
+   "updated_at": "2026-12-11T10:36:51+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 14625
+    },
+    {
+     "pct": 20,
+     "rank": 29251
+    },
+    {
+     "pct": 30,
+     "rank": 43877
+    },
+    {
+     "pct": 40,
+     "rank": 58503
+    },
+    {
+     "pct": 50,
+     "rank": 73129
+    },
+    {
+     "pct": 60,
+     "rank": 87755
+    },
+    {
+     "pct": 70,
+     "rank": 102381
+    },
+    {
+     "pct": 80,
+     "rank": 117007
+    },
+    {
+     "pct": 90,
+     "rank": 131633
+    },
+    {
+     "pct": 100,
+     "rank": 146259
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 170000,
+    "err": 12,
+    "f": 0.0
+   }
+  },
   {
    "id": 1797552000062,
    "name_ko": "Elite Class A",
