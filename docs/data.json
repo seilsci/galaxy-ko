@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-11T07:28:58+00:00",
+ "latest_update": "2026-12-11T08:00:55+00:00",
  "events": [
+  {
+   "id": 1797325200433,
+   "name_ko": "Human Rights Day",
+   "name_zh": "Human Rights Day",
+   "name_en": "Human Rights Day",
+   "status": "active",
+   "ends_at": 1797325200,
+   "total": 58228,
+   "created_at": "2026-12-11T08:00:55+00:00",
+   "updated_at": "2026-12-11T08:00:55+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 5822
+    },
+    {
+     "pct": 20,
+     "rank": 11645
+    },
+    {
+     "pct": 30,
+     "rank": 17468
+    },
+    {
+     "pct": 40,
+     "rank": 23291
+    },
+    {
+     "pct": 50,
+     "rank": 29114
+    },
+    {
+     "pct": 60,
+     "rank": 34936
+    },
+    {
+     "pct": 70,
+     "rank": 40759
+    },
+    {
+     "pct": 80,
+     "rank": 46582
+    },
+    {
+     "pct": 90,
+     "rank": 52405
+    },
+    {
+     "pct": 100,
+     "rank": 58228
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 130000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
   {
    "id": 1797411600711,
    "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
