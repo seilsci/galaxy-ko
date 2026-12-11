@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-10T21:07:08+00:00",
+ "latest_update": "2026-12-11T07:28:58+00:00",
  "events": [
+  {
+   "id": 1797411600711,
+   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
+   "status": "active",
+   "ends_at": 1797411600,
+   "total": 94893,
+   "created_at": "2026-12-11T07:28:58+00:00",
+   "updated_at": "2026-12-11T07:28:58+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 9489
+    },
+    {
+     "pct": 30,
+     "rank": 28467
+    },
+    {
+     "pct": 50,
+     "rank": 47446
+    },
+    {
+     "pct": 75,
+     "rank": 71169
+    },
+    {
+     "pct": 100,
+     "rank": 94893
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 29,
+    "f": 0.64
+   }
+  },
   {
    "id": 1796979600774,
    "name_ko": "Glickenhaus 007S",
@@ -312,45 +351,6 @@
     }
    ],
    "src": "discord"
-  },
-  {
-   "id": 1797411600711,
-   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
-   "status": "active",
-   "ends_at": 1797411600,
-   "total": 91030,
-   "created_at": "2026-12-10T07:06:52+00:00",
-   "updated_at": "2026-12-10T07:06:52+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 9103
-    },
-    {
-     "pct": 30,
-     "rank": 27309
-    },
-    {
-     "pct": 50,
-     "rank": 45515
-    },
-    {
-     "pct": 75,
-     "rank": 68272
-    },
-    {
-     "pct": 100,
-     "rank": 91030
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 31,
-    "f": 0.56
-   }
   },
   {
    "id": 1796896800451,
