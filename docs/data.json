@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-11T08:00:55+00:00",
+ "latest_update": "2026-12-11T10:34:58+00:00",
  "events": [
+  {
+   "id": 1797552000062,
+   "name_ko": "Elite Class A",
+   "name_zh": "Elite Class A",
+   "name_en": "Elite Class A",
+   "status": "active",
+   "ends_at": 1797552000,
+   "total": 14379,
+   "created_at": "2026-12-11T10:34:58+00:00",
+   "updated_at": "2026-12-11T10:34:58+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 143
+    },
+    {
+     "pct": 5,
+     "rank": 718
+    },
+    {
+     "pct": 10,
+     "rank": 1437
+    },
+    {
+     "pct": 15,
+     "rank": 2156
+    },
+    {
+     "pct": 20,
+     "rank": 2875
+    },
+    {
+     "pct": 25,
+     "rank": 3594
+    },
+    {
+     "pct": 50,
+     "rank": 7189
+    },
+    {
+     "pct": 75,
+     "rank": 10784
+    },
+    {
+     "pct": 100,
+     "rank": 14379
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 110000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
   {
    "id": 1797325200433,
    "name_ko": "Human Rights Day",
