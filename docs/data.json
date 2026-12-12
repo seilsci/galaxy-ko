@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-12T10:29:13+00:00",
+ "latest_update": "2026-12-12T11:16:10+00:00",
  "events": [
+  {
+   "id": 1798362000638,
+   "name_ko": "GEN4 Formula E Tour",
+   "name_zh": "GEN4 Formula E Tour",
+   "name_en": "GEN4 Formula E Tour",
+   "status": "active",
+   "ends_at": 1798362000,
+   "total": 40500,
+   "created_at": "2026-12-12T11:16:10+00:00",
+   "updated_at": "2026-12-12T11:16:10+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 4050
+    },
+    {
+     "pct": 30,
+     "rank": 12150
+    },
+    {
+     "pct": 50,
+     "rank": 20250
+    },
+    {
+     "pct": 75,
+     "rank": 30375
+    },
+    {
+     "pct": 100,
+     "rank": 40500
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 130000,
+    "err": 36,
+    "f": 0.06
+   }
+  },
   {
    "id": 1797498000114,
    "name_ko": "VLF Force 1 V10 Car Hunt Riot",
@@ -339,45 +378,6 @@
    "forecast": {
     "total": 430000,
     "err": 12,
-    "f": 0.0
-   }
-  },
-  {
-   "id": 1798362000638,
-   "name_ko": "GEN4 Formula E Tour",
-   "name_zh": "GEN4 Formula E Tour",
-   "name_en": "GEN4 Formula E Tour",
-   "status": "active",
-   "ends_at": 1798362000,
-   "total": 21621,
-   "created_at": "2026-12-11T12:06:18+00:00",
-   "updated_at": "2026-12-11T12:06:18+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 2162
-    },
-    {
-     "pct": 30,
-     "rank": 6486
-    },
-    {
-     "pct": 50,
-     "rank": 10810
-    },
-    {
-     "pct": 75,
-     "rank": 16215
-    },
-    {
-     "pct": 100,
-     "rank": 21621
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 170000,
-    "err": 165,
     "f": 0.0
    }
   },
