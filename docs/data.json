@@ -1,6 +1,163 @@
 {
- "latest_update": "2026-12-12T08:41:43+00:00",
+ "latest_update": "2026-12-12T10:29:13+00:00",
  "events": [
+  {
+   "id": 1797498000114,
+   "name_ko": "VLF Force 1 V10 Car Hunt Riot",
+   "name_zh": "VLF Force 1 V10 Car Hunt Riot",
+   "name_en": "VLF Force 1 V10 Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1797498000,
+   "total": 1352,
+   "created_at": "2026-12-12T10:29:13+00:00",
+   "updated_at": "2026-12-12T10:29:13+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 13
+    },
+    {
+     "pct": 5,
+     "rank": 67
+    },
+    {
+     "pct": 25,
+     "rank": 338
+    },
+    {
+     "pct": 50,
+     "rank": 676
+    },
+    {
+     "pct": 75,
+     "rank": 1014
+    },
+    {
+     "pct": 100,
+     "rank": 1352
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 24000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
+  {
+   "id": 1797238800774,
+   "name_ko": "Glickenhaus 007S",
+   "name_zh": "Glickenhaus 007S",
+   "name_en": "Glickenhaus 007S",
+   "status": "active",
+   "ends_at": 1797238800,
+   "total": 159019,
+   "created_at": "2026-12-10T21:07:08+00:00",
+   "updated_at": "2026-12-12T10:27:52+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 15901
+    },
+    {
+     "pct": 20,
+     "rank": 31803
+    },
+    {
+     "pct": 30,
+     "rank": 47705
+    },
+    {
+     "pct": 40,
+     "rank": 63607
+    },
+    {
+     "pct": 50,
+     "rank": 79509
+    },
+    {
+     "pct": 60,
+     "rank": 95411
+    },
+    {
+     "pct": 70,
+     "rank": 111313
+    },
+    {
+     "pct": 80,
+     "rank": 127215
+    },
+    {
+     "pct": 90,
+     "rank": 143117
+    },
+    {
+     "pct": 100,
+     "rank": 159019
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 190000,
+    "err": 27,
+    "f": 0.68
+   }
+  },
+  {
+   "id": 1797552000062,
+   "name_ko": "Elite Class A",
+   "name_zh": "Elite Class A",
+   "name_en": "Elite Class A",
+   "status": "active",
+   "ends_at": 1797552000,
+   "total": 28003,
+   "created_at": "2026-12-12T10:25:54+00:00",
+   "updated_at": "2026-12-12T10:25:54+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 280
+    },
+    {
+     "pct": 5,
+     "rank": 1400
+    },
+    {
+     "pct": 10,
+     "rank": 2800
+    },
+    {
+     "pct": 15,
+     "rank": 4200
+    },
+    {
+     "pct": 20,
+     "rank": 5600
+    },
+    {
+     "pct": 25,
+     "rank": 7000
+    },
+    {
+     "pct": 50,
+     "rank": 14001
+    },
+    {
+     "pct": 75,
+     "rank": 21002
+    },
+    {
+     "pct": 100,
+     "rank": 28003
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 57000,
+    "err": 56,
+    "f": 0.15
+   }
+  },
   {
    "id": 1797325200433,
    "name_ko": "Human Rights Day",
@@ -183,120 +340,6 @@
     "total": 430000,
     "err": 12,
     "f": 0.0
-   }
-  },
-  {
-   "id": 1797238800774,
-   "name_ko": "Glickenhaus 007S",
-   "name_zh": "Glickenhaus 007S",
-   "name_en": "Glickenhaus 007S",
-   "status": "active",
-   "ends_at": 1797238800,
-   "total": 152968,
-   "created_at": "2026-12-10T21:07:08+00:00",
-   "updated_at": "2026-12-11T22:06:47+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 15296
-    },
-    {
-     "pct": 20,
-     "rank": 30593
-    },
-    {
-     "pct": 30,
-     "rank": 45890
-    },
-    {
-     "pct": 40,
-     "rank": 61187
-    },
-    {
-     "pct": 50,
-     "rank": 76484
-    },
-    {
-     "pct": 60,
-     "rank": 91780
-    },
-    {
-     "pct": 70,
-     "rank": 107077
-    },
-    {
-     "pct": 80,
-     "rank": 122374
-    },
-    {
-     "pct": 90,
-     "rank": 137671
-    },
-    {
-     "pct": 100,
-     "rank": 152968
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 190000,
-    "err": 30,
-    "f": 0.59
-   }
-  },
-  {
-   "id": 1797552000062,
-   "name_ko": "Elite Class A",
-   "name_zh": "Elite Class A",
-   "name_en": "Elite Class A",
-   "status": "active",
-   "ends_at": 1797552000,
-   "total": 22935,
-   "created_at": "2026-12-11T22:05:01+00:00",
-   "updated_at": "2026-12-11T22:05:01+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 229
-    },
-    {
-     "pct": 5,
-     "rank": 1146
-    },
-    {
-     "pct": 10,
-     "rank": 2293
-    },
-    {
-     "pct": 15,
-     "rank": 3440
-    },
-    {
-     "pct": 20,
-     "rank": 4587
-    },
-    {
-     "pct": 25,
-     "rank": 5733
-    },
-    {
-     "pct": 50,
-     "rank": 11467
-    },
-    {
-     "pct": 75,
-     "rank": 17201
-    },
-    {
-     "pct": 100,
-     "rank": 22935
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 74000,
-    "err": 54,
-    "f": 0.07
    }
   },
   {
