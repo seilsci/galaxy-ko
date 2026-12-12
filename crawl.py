@@ -25,6 +25,7 @@ TIER_KEY = re.compile(r"^(\d+(?:\.\d+)?)%$")
 SAME_PATH = ROOT / "same_events.json"
 FINISHED_PATH = ROOT / "finished_events.json"
 BAD_PATH = ROOT / "bad_points.json"
+TIER_FIX_PATH = ROOT / "tier_overrides.json"
 END_PATH = ROOT / "end_overrides.json"
 ALIAS_PATH = ROOT / "event_aliases.json"    # 디스코드가 같은 대회를 다른 id(종료 시각이 달라짐)로 올릴 때 한 카드로 합치는 표
 EDITS_PATH = ROOT / "edits.json"            # 화면(?w=7)에서 직접 고친 기록·대회 정보의 수정 이력(되돌리기 가능)
@@ -357,6 +358,42 @@ def link_same_events(events, pairs, skip_ids=()):
     return linked
 
 
+def fix_tiers(items, fixes):
+    """디스코드 글의 % 구간 표기가 인게임과 다를 때(tier_overrides.json) 구간을 바꾸고 순위는 참가자 수×%를 내림으로 다시 계산. 매번 해도 같음."""
+    fx = {}
+    for f in fixes:
+        fx.setdefault(f["id"], []).append(f)
+    n = 0
+    for e in items:
+        for f in fx.get(e.get("id"), []):
+            for t in e.get("tiers") or []:
+                if t["pct"] == f["from_pct"]:
+                    t["pct"] = f["to_pct"]
+                    if e.get("total"):
+                        t["rank"] = int(e["total"] * f["to_pct"] // 100)
+                    n += 1
+            if e.get("tiers"):
+                e["tiers"] = sorted({t["pct"]: t for t in e["tiers"]}.values(), key=lambda t: t["pct"])
+    return n
+
+
+def fix_history_tiers(history, fixes):
+    """기록에 이미 들어간 점도 tier_overrides.json대로 고침(멱등)."""
+    from datetime import datetime, timezone
+    for f in fixes:
+        key = str(f["id"])
+        rows = expand(history["events"].get(key) or [])
+        if not any(f["from_pct"] in pcts for _, _, _, pcts in rows):
+            continue
+        history["events"][key] = []
+        for ts, total, ranks, pcts in rows:
+            sn = {"id": f["id"], "total": total, "updated_at": datetime.fromtimestamp(ts, tz=timezone.utc).isoformat(),
+                  "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]}
+            fix_tiers([sn], [f])
+            add_snapshot(history, sn)
+        print(f"% 구간 고침(기록): {key} {f['from_pct']}% → {f['to_pct']}%")
+
+
 def ensure_100(events):
     """상위 100% 줄이 없는 대회는 참가자 수를 꼴찌 순위로 보고 100% 구간을 채운다(글로벌 글에는 100% 줄이 없음)."""
     n = 0
@@ -409,9 +446,12 @@ def main():
         sys.exit("두 출처 모두 받지 못해 data.json을 덮어쓰지 않습니다.")
 
     new_events = (sb_events or []) + (dc_events or [])
+    tier_fixes = load_json(TIER_FIX_PATH, [])                # 디스코드 글의 % 구간이 인게임과 다를 때 고치는 표
+    fix_tiers(new_events + list(dc_snaps or []), tier_fixes)
     for e in new_events + list(dc_snaps or []):          # 인게임 기준: 컷 순위는 참가자 수 × % 를 내림
         floor_tiers(e.get("total"), e.get("tiers"))
-    events = merge_events(old.get("events", []) + old.get("merged", []), new_events)   # merged: 종료 시각이 바뀌어 합친 옛 카드(매번 다시 판단)
+    events = merge_events(old.get("events", []) + old.get("merged", []), new_events)
+    fix_tiers(events, tier_fixes)                           # 예전에 저장된 카드도   # merged: 종료 시각이 바뀌어 합친 옛 카드(매번 다시 판단)
     history = load_history()
     prev_into = {e["id"]: e["merged_into"] for e in old.get("merged", []) if e.get("merged_into")}
     for e in events:                                     # 디스코드에서 새로 받은 카드에도 지난번 합침 표시를 이어 줌(합침 해제 때 필요)
@@ -458,6 +498,7 @@ def main():
         history["events"].pop(str(f_id), None)
     for f_id, t_id in shifted:                           # 종료 시각이 바뀐 같은 대회: 옛 기록을 새 id 아래로 합침(옛 기록은 합침 해제 대비로 남김)
         merge_histories(history, f_id, t_id)
+    fix_history_tiers(history, tier_fixes)
     normalize_ranks(history)                             # 기록도 내림 기준으로 (매번 해도 같음)
     bad = {}
     for b in load_json(BAD_PATH, []):
