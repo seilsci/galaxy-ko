@@ -56,7 +56,7 @@
    "status": "active",
    "ends_at": 1797238800,
    "total": 152968,
-   "created_at": "2026-12-11T22:06:47+00:00",
+   "created_at": "2026-12-10T21:07:08+00:00",
    "updated_at": "2026-12-11T22:06:47+00:00",
    "tiers": [
     {
@@ -102,9 +102,9 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 240000,
-    "err": 12,
-    "f": 0.16
+    "total": 190000,
+    "err": 30,
+    "f": 0.59
    }
   },
   {
@@ -298,60 +298,6 @@
     "err": 165,
     "f": 0.0
    }
-  },
-  {
-   "id": 1796979600774,
-   "name_ko": "Glickenhaus 007S",
-   "name_zh": "Glickenhaus 007S",
-   "name_en": "Glickenhaus 007S",
-   "status": "finished",
-   "ends_at": 1796979600,
-   "total": 140795,
-   "created_at": "2026-12-10T21:07:08+00:00",
-   "updated_at": "2026-12-10T21:07:08+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 14079
-    },
-    {
-     "pct": 20,
-     "rank": 28159
-    },
-    {
-     "pct": 30,
-     "rank": 42238
-    },
-    {
-     "pct": 40,
-     "rank": 56318
-    },
-    {
-     "pct": 50,
-     "rank": 70397
-    },
-    {
-     "pct": 60,
-     "rank": 84477
-    },
-    {
-     "pct": 70,
-     "rank": 98556
-    },
-    {
-     "pct": 80,
-     "rank": 112636
-    },
-    {
-     "pct": 90,
-     "rank": 126715
-    },
-    {
-     "pct": 100,
-     "rank": 140795
-    }
-   ],
-   "src": "discord"
   },
   {
    "id": 1796947200556,
@@ -9137,6 +9083,63 @@
      "rank": 55273
     }
    ]
+  }
+ ],
+ "merged": [
+  {
+   "id": 1796979600774,
+   "name_ko": "Glickenhaus 007S",
+   "name_zh": "Glickenhaus 007S",
+   "name_en": "Glickenhaus 007S",
+   "status": "finished",
+   "ends_at": 1796979600,
+   "total": 140795,
+   "created_at": "2026-12-10T21:07:08+00:00",
+   "updated_at": "2026-12-10T21:07:08+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 14079
+    },
+    {
+     "pct": 20,
+     "rank": 28159
+    },
+    {
+     "pct": 30,
+     "rank": 42238
+    },
+    {
+     "pct": 40,
+     "rank": 56318
+    },
+    {
+     "pct": 50,
+     "rank": 70397
+    },
+    {
+     "pct": 60,
+     "rank": 84477
+    },
+    {
+     "pct": 70,
+     "rank": 98556
+    },
+    {
+     "pct": 80,
+     "rank": 112636
+    },
+    {
+     "pct": 90,
+     "rank": 126715
+    },
+    {
+     "pct": 100,
+     "rank": 140795
+    }
+   ],
+   "src": "discord",
+   "merged_into": 1797238800774
   }
  ]
 }
