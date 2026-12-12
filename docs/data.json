@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-12T08:33:58+00:00",
+ "latest_update": "2026-12-12T08:40:15+00:00",
  "events": [
+  {
+   "id": 1797411600711,
+   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
+   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
+   "status": "active",
+   "ends_at": 1797411600,
+   "total": 100208,
+   "created_at": "2026-12-12T08:40:15+00:00",
+   "updated_at": "2026-12-12T08:40:15+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 10020
+    },
+    {
+     "pct": 30,
+     "rank": 30062
+    },
+    {
+     "pct": 50,
+     "rank": 50104
+    },
+    {
+     "pct": 75,
+     "rank": 75156
+    },
+    {
+     "pct": 100,
+     "rank": 100208
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 24,
+    "f": 0.71
+   }
+  },
   {
    "id": 1799312400287,
    "name_ko": "Legend Pass Showcase",
@@ -199,45 +238,6 @@
     "total": 74000,
     "err": 54,
     "f": 0.07
-   }
-  },
-  {
-   "id": 1797411600711,
-   "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_zh": "LEGO Technic Ferrari FXX K Unleashed",
-   "name_en": "LEGO Technic Ferrari FXX K Unleashed",
-   "status": "active",
-   "ends_at": 1797411600,
-   "total": 97786,
-   "created_at": "2026-12-11T20:44:46+00:00",
-   "updated_at": "2026-12-11T20:44:46+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 9778
-    },
-    {
-     "pct": 30,
-     "rank": 29335
-    },
-    {
-     "pct": 50,
-     "rank": 48893
-    },
-    {
-     "pct": 75,
-     "rank": 73339
-    },
-    {
-     "pct": 100,
-     "rank": 97786
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 27,
-    "f": 0.68
    }
   },
   {
