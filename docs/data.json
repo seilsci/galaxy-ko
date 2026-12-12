@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-12T08:40:15+00:00",
+ "latest_update": "2026-12-12T08:41:43+00:00",
  "events": [
+  {
+   "id": 1797325200433,
+   "name_ko": "Human Rights Day",
+   "name_zh": "Human Rights Day",
+   "name_en": "Human Rights Day",
+   "status": "active",
+   "ends_at": 1797325200,
+   "total": 84084,
+   "created_at": "2026-12-12T08:41:43+00:00",
+   "updated_at": "2026-12-12T08:41:43+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 8408
+    },
+    {
+     "pct": 20,
+     "rank": 16816
+    },
+    {
+     "pct": 30,
+     "rank": 25225
+    },
+    {
+     "pct": 40,
+     "rank": 33633
+    },
+    {
+     "pct": 50,
+     "rank": 42042
+    },
+    {
+     "pct": 60,
+     "rank": 50450
+    },
+    {
+     "pct": 70,
+     "rank": 58858
+    },
+    {
+     "pct": 80,
+     "rank": 67267
+    },
+    {
+     "pct": 90,
+     "rank": 75675
+    },
+    {
+     "pct": 100,
+     "rank": 84084
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 130000,
+    "err": 41,
+    "f": 0.25
+   }
+  },
   {
    "id": 1797411600711,
    "name_ko": "LEGO Technic Ferrari FXX K Unleashed",
@@ -238,65 +297,6 @@
     "total": 74000,
     "err": 54,
     "f": 0.07
-   }
-  },
-  {
-   "id": 1797325200433,
-   "name_ko": "Human Rights Day",
-   "name_zh": "Human Rights Day",
-   "name_en": "Human Rights Day",
-   "status": "active",
-   "ends_at": 1797325200,
-   "total": 73526,
-   "created_at": "2026-12-11T20:42:54+00:00",
-   "updated_at": "2026-12-11T20:42:54+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 7352
-    },
-    {
-     "pct": 20,
-     "rank": 14705
-    },
-    {
-     "pct": 30,
-     "rank": 22057
-    },
-    {
-     "pct": 40,
-     "rank": 29410
-    },
-    {
-     "pct": 50,
-     "rank": 36763
-    },
-    {
-     "pct": 60,
-     "rank": 44115
-    },
-    {
-     "pct": 70,
-     "rank": 51468
-    },
-    {
-     "pct": 80,
-     "rank": 58820
-    },
-    {
-     "pct": 90,
-     "rank": 66173
-    },
-    {
-     "pct": 100,
-     "rank": 73526
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 170000,
-    "err": 56,
-    "f": 0.13
    }
   },
   {
