@@ -1,6 +1,53 @@
 {
- "latest_update": "2026-12-11T22:06:47+00:00",
+ "latest_update": "2026-12-12T05:32:53+00:00",
  "events": [
+  {
+   "id": 1799226000790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "Overclock Showcase",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1799226000,
+   "total": 75095,
+   "created_at": "2026-12-12T05:32:53+00:00",
+   "updated_at": "2026-12-12T05:32:53+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 750
+    },
+    {
+     "pct": 10,
+     "rank": 7509
+    },
+    {
+     "pct": 20,
+     "rank": 15019
+    },
+    {
+     "pct": 40,
+     "rank": 30038
+    },
+    {
+     "pct": 60,
+     "rank": 45057
+    },
+    {
+     "pct": 80,
+     "rank": 60076
+    },
+    {
+     "pct": 100,
+     "rank": 75095
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 430000,
+    "err": 12,
+    "f": 0.0
+   }
+  },
   {
    "id": 1797238800774,
    "name_ko": "Glickenhaus 007S",
