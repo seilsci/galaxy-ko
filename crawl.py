@@ -271,6 +271,65 @@ def warn_shifted_ends(events, aliased_from=()):
         print("[종료 시각 변경 의심] 없음")
 
 
+SHIFT_MAX_DAYS = 7        # 종료 시각이 이만큼 안에서 뒤로 밀린 같은 이름 카드만 후보
+SHIFT_GAP_H = 48          # 옛 카드 마지막 값 뒤 이 시간 안에 새 카드 첫 값이 있어야 함
+SHIFT_KEEP = 0.9          # 새 카드 첫 값·현재 값이 옛 카드 마지막 참가자 수의 90% 이상(= 숫자가 이어짐)
+
+
+def merge_shifted_ends(events, history, skip_ids=()):
+    """인게임 종료 시각이 바뀌어 디스코드 글 id가 바뀌면 같은 대회 카드가 둘 생긴다. 데이터로 판단해 자동으로 합친다.
+    조건(같은 영어 이름, 디스코드 출처): 새 카드 종료가 옛 카드보다 늦고 7일 이내 · 새 카드 첫 값이 옛 카드 마지막 값 뒤 48시간 안 ·
+    새 카드의 첫 값과 현재 값이 모두 옛 카드 마지막 참가자 수의 90% 이상(새 반복 대회는 0부터 다시 시작하므로 여기 안 걸림).
+    옛 카드는 목록에서 빼서 data.json의 "merged"에 보관(merged_into=새 id), 기록은 main()에서 새 id 아래로 합침(옛 기록도 남겨 둠).
+    조건이 깨지면(숫자가 뚝 떨어짐) 합친 옛 점을 새 기록에서 빼고 옛 카드를 다시 보임. 매번 다시 계산(멱등). 반환: (합친 [(옛 id, 새 id)], 보관할 옛 카드들)"""
+    from datetime import datetime, timezone
+    def ts_of(e):
+        try:
+            return int(datetime.fromisoformat(e["updated_at"]).timestamp())
+        except Exception:
+            return None
+    g = {}
+    for e in events:
+        if e.get("src") == "discord" and e.get("ends_at") and e["id"] not in skip_ids:
+            g.setdefault(e.get("name_en") or e.get("name_ko"), []).append(e)
+    pairs, parked = [], []
+    for name, es in g.items():
+        es.sort(key=lambda e: e["ends_at"])
+        for a, b in zip(es, es[1:]):
+            last_ts, last_n = ts_of(a), a.get("total") or 0
+            if not last_ts or not last_n or not (0 < b["ends_at"] - a["ends_at"] <= SHIFT_MAX_DAYS * 86400):
+                continue
+            later = [r for r in expand(history["events"].get(str(b["id"])) or []) if r[0] > last_ts]
+            first_ts, first_n = (later[0][0], later[0][1]) if later else (ts_of(b), b.get("total") or 0)
+            if (first_ts and first_ts - last_ts <= SHIFT_GAP_H * 3600
+                    and first_n >= SHIFT_KEEP * last_n and (b.get("total") or 0) >= SHIFT_KEEP * last_n):
+                pairs.append((a["id"], b["id"]))
+                print(f"[종료 시각 변경 → 자동 합침] {name}: id {a['id']}(마지막 {last_n:,}명) → id {b['id']}(첫 값 {first_n:,}명, 지금 {b.get('total') or 0:,}명), 종료 {(b['ends_at'] - a['ends_at']) / 3600:.0f}시간 뒤로")
+    into = dict(pairs)
+    for e in events:
+        if e["id"] in into:
+            e["merged_into"] = into[e["id"]]
+            parked.append(e)
+        elif e.get("merged_into"):                       # 전에 합쳤는데 이제 조건이 깨짐 → 옛 점을 새 기록에서 빼고 다시 보임
+            old_ts = {r[0] for r in expand(history["events"].get(str(e["id"])) or [])}
+            tgt = str(e.pop("merged_into"))
+            rows = [r for r in expand(history["events"].get(tgt) or []) if r[0] not in old_ts]
+            history["events"][tgt] = []
+            for ts, total, ranks, pcts in rows:
+                add_snapshot(history, {"id": int(tgt), "total": total, "updated_at": datetime.fromtimestamp(ts, tz=timezone.utc).isoformat(),
+                                       "tiers": [{"pct": p, "rank": r} for p, r in zip(pcts, ranks)]})
+            print(f"[종료 시각 변경 합침 해제] id {e['id']} ↔ {tgt}: 숫자가 이어지지 않아 다시 별개 카드로")
+    by_id = {e["id"]: e for e in events}
+    for a_id, b_id in pairs:
+        b = by_id[b_id]
+        b["created_at"] = min(filter(None, [b.get("created_at"), by_id[a_id].get("created_at")]), default=None)
+    gone = set(into)
+    events[:] = [e for e in events if e["id"] not in gone]
+    if not pairs:
+        print("[종료 시각 변경 → 자동 합침] 없음")
+    return pairs, parked
+
+
 def link_same_events(events, pairs, skip_ids=()):
     """같은 이벤트인데 출처만 다른 두 기록(원본 사이트=중국어 이름, 디스코드=영어 이름)을 하나로 본다.
 
@@ -352,9 +411,15 @@ def main():
     new_events = (sb_events or []) + (dc_events or [])
     for e in new_events + list(dc_snaps or []):          # 인게임 기준: 컷 순위는 참가자 수 × % 를 내림
         floor_tiers(e.get("total"), e.get("tiers"))
-    events = merge_events(old.get("events", []), new_events)
+    events = merge_events(old.get("events", []) + old.get("merged", []), new_events)   # merged: 종료 시각이 바뀌어 합친 옛 카드(매번 다시 판단)
+    history = load_history()
+    prev_into = {e["id"]: e["merged_into"] for e in old.get("merged", []) if e.get("merged_into")}
+    for e in events:                                     # 디스코드에서 새로 받은 카드에도 지난번 합침 표시를 이어 줌(합침 해제 때 필요)
+        if e["id"] in prev_into:
+            e["merged_into"] = prev_into[e["id"]]
     aliases = load_json(ALIAS_PATH, [])
     aliased = apply_aliases(events, aliases)
+    shifted, parked = merge_shifted_ends(events, history, {a["from"] for a in aliases} | {a["to"] for a in aliases})
     warn_shifted_ends(events, {a["from"] for a in aliases})
     if aliased:
         print(f"같은 대회로 합친 카드: {len(aliased)}개")
@@ -380,10 +445,10 @@ def main():
     result = {
         "latest_update": max(e["updated_at"] for e in events if e["updated_at"]),
         "events": events,
+        "merged": parked,
     }
 
     # 시간대별 기록(docs/history.json): 값이 바뀐 대회만 새 점을 더한다
-    history = load_history()
     added = sum(1 for e in (sb_events or []) if add_snapshot(history, e, fallback_ts=now))
     added += sum(1 for sn in (dc_snaps or []) if add_snapshot(history, sn, fallback_ts=now))
     merged_h = sum(1 for z_id, g_id in linked if merge_histories(history, z_id, g_id))
@@ -391,6 +456,8 @@ def main():
     for f_id, t_id in aliased:                           # 다른 id로 쌓인 기록도 원래 대회 아래로 합침
         merge_histories(history, f_id, t_id)
         history["events"].pop(str(f_id), None)
+    for f_id, t_id in shifted:                           # 종료 시각이 바뀐 같은 대회: 옛 기록을 새 id 아래로 합침(옛 기록은 합침 해제 대비로 남김)
+        merge_histories(history, f_id, t_id)
     normalize_ranks(history)                             # 기록도 내림 기준으로 (매번 해도 같음)
     bad = {}
     for b in load_json(BAD_PATH, []):
