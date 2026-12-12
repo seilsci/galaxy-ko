@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-12T05:32:53+00:00",
+ "latest_update": "2026-12-12T08:33:58+00:00",
  "events": [
+  {
+   "id": 1799312400287,
+   "name_ko": "Legend Pass Showcase",
+   "name_zh": "Legend Pass Showcase",
+   "name_en": "Legend Pass Showcase",
+   "status": "active",
+   "ends_at": 1799312400,
+   "total": 85966,
+   "created_at": "2026-12-12T08:33:58+00:00",
+   "updated_at": "2026-12-12T08:33:58+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 859
+    },
+    {
+     "pct": 5,
+     "rank": 4298
+    },
+    {
+     "pct": 25,
+     "rank": 21491
+    },
+    {
+     "pct": 50,
+     "rank": 42983
+    },
+    {
+     "pct": 100,
+     "rank": 85966
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 370000,
+    "err": 12,
+    "f": 0.0
+   }
+  },
   {
    "id": 1799226000790,
    "name_ko": "Overclock Showcase",
