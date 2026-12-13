@@ -366,7 +366,7 @@ function render() {
     return;
   }
 
-  const limit = state.tab === "active" || q ? all.length : state.shown;
+  const limit = state.tab === "active" || q || (state.yr && state.mo) ? all.length : state.shown;   // 월을 고르면 더 보기 없이 전부
   const grid = el("div", "grid");
   all.slice(0, limit).forEach(e => grid.append(renderEvent(e)));
   list.append(grid);
