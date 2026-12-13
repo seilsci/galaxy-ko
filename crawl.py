@@ -3,6 +3,7 @@
 
 기존 data.json에 있던 대회는 원본 서버에서 사라져도 지우지 않고 보존한다(병합).
 """
+import hashlib
 import json
 import os
 import re
@@ -556,6 +557,7 @@ def main():
     print(f"[마감 인원 예측] 진행 중 {live_n}개 중 {len(fc)}개 예측")
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
+    write_web_history(history, events, now)
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(
@@ -565,6 +567,32 @@ def main():
         json.dumps(cache, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
     print(f"{len(events)}개 대회 저장 완료")
+
+
+WEB_OLD = Path(__file__).resolve().parent / "docs" / "hist_old.json"
+WEB_LIVE = Path(__file__).resolve().parent / "docs" / "hist_live.json"
+OLD_AFTER = 3 * 86400   # 끝난 지 3일 넘은 대회는 '과거 기록' 파일로(화면이 기기에 저장해 두고 바뀔 때만 다시 받음)
+
+
+def write_web_history(history, events, now):
+    """화면용 기록 파일 둘: hist_live.json(진행 중·최근 끝난 대회, 매번 받음) + hist_old.json(과거 대회, 내용이 바뀔 때만 새로 씀).
+    hist_live.json의 "old"는 과거 기록 내용의 지문 — 화면은 지문이 같으면 기기에 저장한 과거 기록을 그대로 씀.
+    docs/history.json(전체 원본)은 그대로 두고 crawl.py가 계속 그것을 읽고 씀."""
+    hot = set()
+    for e in events:
+        ends = e.get("ends_at") or 0
+        if (e.get("status") == "active" and (not ends or ends > now)) or ends > now - OLD_AFTER:
+            hot.add(str(e["id"]))
+    evs = history.get("events", {})
+    old = {k: evs[k] for k in sorted(evs) if k not in hot}
+    live = {k: evs[k] for k in sorted(evs) if k in hot}
+    old_text = json.dumps({"v": 1, "events": old}, ensure_ascii=False, separators=(",", ":")) + "\n"
+    ver = hashlib.sha1(old_text.encode("utf-8")).hexdigest()[:10]
+    if not WEB_OLD.exists() or WEB_OLD.read_text(encoding="utf-8") != old_text:
+        WEB_OLD.write_text(old_text, encoding="utf-8")
+        print(f"[화면 기록] 과거 기록 파일 새로 씀 (지문 {ver}, {len(old)}개 대회)")
+    WEB_LIVE.write_text(json.dumps({"v": 1, "old": ver, "events": live}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"[화면 기록] 매번 받는 기록 {len(live)}개 대회 · 과거 {len(old)}개 대회")
 
 
 if __name__ == "__main__":

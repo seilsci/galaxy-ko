@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <script>/* 데이터·기록을 페이지 받자마자 같이 요청(차례로 기다리지 않음) */
-window.__GK = { d: fetch("data.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), h: fetch("history.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null) };
+window.__GK = { d: fetch("data.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), h: fetch("hist_live.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null) };
 window.__GK.d.catch(() => {});</script>
 <style>
   :root {
@@ -696,36 +696,60 @@ function edOpen() { if (!EDIT) return; ED.form = null; ED.more = 30; ED.msg = ""
 
 let loadedAt = 0;
 // 기기 저장: 지난번 받은 data.json·history.json 글자 그대로. 열면 이것으로 바로 그리고, 새로 받은 게 다를 때만 다시 그림
+try { localStorage.removeItem("gk_hist"); } catch (e) {}
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-let curD = null, curH = null;                      // 지금 화면에 쓴 자료(글자)
-function applyData(dText, hText) {                 // 받은 글자로 화면을 그림. 바뀐 게 없으면 아무것도 안 함
-  if (dText === curD && hText === curH) return;
+let curD = null, curH = null;                      // 지금 화면에 쓴 자료(data 글자, 기록 지문)
+// 기록 = hist_live.json(진행 중·최근 끝난 대회, 매번 받음) + hist_old.json(과거 대회, 지문이 같으면 기기 저장본 그대로 = 다시 안 받음)
+function oldHist(ver) {                            // 과거 기록 글자: 기기에 같은 지문이 있으면 그것, 없으면 지문 붙은 주소로 받음(브라우저 캐시도 씀)
+  if (LS.get("gk_old_v") === ver && LS.get("gk_old")) return Promise.resolve(LS.get("gk_old"));
+  return fetch("hist_old.json?v=" + ver).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => { LS.set("gk_old", t); LS.set("gk_old_v", ver); return t; });
+}
+function histOf(liveText) {                        // → {key, text?} 또는 null. 옛 방식(hist_live.json 없음)이면 history.json 전체
+  if (!liveText) return fetch("history.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null)
+    .then(t => (t ? { key: "full:" + t.length + ":" + t.slice(-64), full: t } : null));
+  const lv = JSON.parse(liveText);
+  return oldHist(lv.old).then(o => ({ key: liveText + "|" + lv.old, live: liveText, old: o })).catch(() => null);
+}
+function parseHist(h) {
+  if (!h) return null;
+  try {
+    if (h.full) return JSON.parse(h.full);
+    const lv = JSON.parse(h.live), od = JSON.parse(h.old);
+    return { v: 1, events: Object.assign({}, od.events, lv.events) };
+  } catch (e) { return null; }
+}
+function applyData(dText, h) {                     // 받은 자료로 화면을 그림. 바뀐 게 없으면 아무것도 안 함
+  const hk = h ? h.key : null;
+  if (dText === curD && hk === curH) return;
   const data = JSON.parse(dText);
-  let hist = null;
-  if (hText) { try { hist = JSON.parse(hText); } catch (e) { hist = null; } }
   state.events = data.events;
   state.latest = data.latest_update;
   document.getElementById("updated").textContent = "데이터 기준 " + kstFull(data.latest_update);
-  HIST = hist || { events: {} };
-  curD = dText; curH = hText;
+  HIST = parseHist(h) || { events: {} };
+  curD = dText; curH = hk;
   render();
 }
+let curHObj = null;
 function loadAll(first) {                          // 데이터·기록을 새로 받아 그림(처음 열 때, 오래 켜 둔 화면을 다시 볼 때)
   const pre = first && window.__GK;
   const pd = pre ? pre.d : fetch("data.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
-  const ph = pre ? pre.h : fetch("history.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null);
+  const pl = pre ? pre.h : fetch("hist_live.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null);
+  const ph = pl.then(histOf).catch(() => null);
   if (first) {                                     // 지난 자료가 있으면 먼저 그림
-    const oD = LS.get("gk_data"), oH = LS.get("gk_hist");
-    if (oD) { try { applyData(oD, oH); } catch (e) { curD = curH = null; } }
+    const oD = LS.get("gk_data"), oL = LS.get("gk_live"), oV = LS.get("gk_old_v"), oO = LS.get("gk_old");
+    const oh = oL && oO && oV ? { key: oL + "|" + oV, live: oL, old: oO } : null;
+    if (oD) { try { applyData(oD, oh); curHObj = oh; } catch (e) { curD = curH = null; } }
   }
   return pd.then(dText => {
       loadedAt = Date.now();
       LS.set("gk_data", dText);
-      if (!curD) applyData(dText, curH);           // 처음 보는 기기: 목록부터 바로 그림(그래프 버튼은 기록이 오면 생김)
-      return ph.then(hText => {
-        if (hText) LS.set("gk_hist", hText);
-        applyData(dText, hText || curH);
+      if (!curD) applyData(dText, curHObj);        // 처음 보는 기기: 목록부터 바로 그림(그래프 버튼은 기록이 오면 생김)
+      return ph.then(h => {
+        if (h && h.live) LS.set("gk_live", h.live);
+        if (h) curHObj = h;
+        applyData(dText, h || curHObj);
       });
     })
     .catch(() => {
