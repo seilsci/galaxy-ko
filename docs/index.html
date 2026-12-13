@@ -49,6 +49,16 @@ window.__GK.d.catch(() => {});</script>
   .tabs button { cursor: pointer; }
   .tabs button[aria-pressed="true"] { background: var(--tarmac); border-color: var(--tarmac); color: #fff; }
   .tabs .count { margin-left: .4rem; opacity: .7; }
+  /* 지난 대회: 연·월 고르기 */
+  .ymp { display: flex; flex-direction: column; gap: .45rem; padding: .55rem 0 .1rem; }
+  .ymp[hidden], .ymp .row[hidden] { display: none; }
+  .ymp .row { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .ymp button { font: inherit; font-family: "Barlow Condensed", "Noto Sans KR", sans-serif; font-weight: 600; font-size: 1.05rem; line-height: 1;
+    border: 0; border-radius: 999px; padding: .5rem .95rem; min-height: 36px; min-width: 2.6rem; cursor: pointer; color: #5c6570; }
+  .ymp .yr button { background: #dfe2e6; }
+  .ymp .mo { flex-wrap: nowrap; gap: .3rem; }
+  .ymp .mo button { background: var(--paper); flex: 0 1 3rem; min-width: 0; padding: .5rem 0; }
+  .ymp button[aria-pressed="true"] { background: var(--tarmac); color: #fff; }
   .controls input { flex: 0 1 18rem; min-width: 0; }
   .updated { margin-left: auto; color: var(--muted); font-size: .85rem; }
   button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #2b6cdf; outline-offset: 2px; }
@@ -181,6 +191,7 @@ window.__GK.d.catch(() => {});</script>
     <input type="search" id="q" placeholder="대회 이름 검색" aria-label="대회 이름 검색">
     <span class="updated" id="updated"></span>
   </div>
+  <div class="ymp" id="ymp" hidden><div class="row yr" id="ymp-y" role="group" aria-label="연도"></div><div class="row mo" id="ymp-m" role="group" aria-label="월"></div></div>
   <main id="list" aria-live="polite"></main>
 </div>
 
@@ -210,6 +221,36 @@ window.__GK.d.catch(() => {});</script>
 const STEP = 12;
 const state = { tab: "active", q: "", events: [], shown: STEP };
 try { if (sessionStorage.getItem("gk_tab") === "finished") state.tab = "finished"; } catch (e) {}   // 새로고침해도 보던 탭 그대로
+state.yr = null; state.mo = null;                  // 지난 대회 연·월 고르기(없으면 전체)
+try { const v = JSON.parse(sessionStorage.getItem("gk_ym") || "null"); if (v) { state.yr = v[0] || null; state.mo = v[1] || null; } } catch (e) {}
+function saveYm() { try { sessionStorage.setItem("gk_ym", JSON.stringify([state.yr, state.mo])); } catch (e) {} }
+function evYm(e) {                                 // 대회의 연·월(한국 시간): 종료 시각, 없으면 마지막 갱신 시각
+  const t = e.ends_at ? e.ends_at * 1000 : Date.parse(e.updated_at);
+  if (!isFinite(t)) return null;
+  const d = new Date(t + 9 * 3600e3);
+  return [d.getUTCFullYear(), d.getUTCMonth() + 1];
+}
+function drawYmp(fin) {                            // 지난 대회가 있는 연도·달만 버튼으로
+  const box = document.getElementById("ymp");
+  box.hidden = state.tab !== "finished";
+  if (box.hidden) return;
+  const yrs = new Map();
+  fin.forEach(e => { const y = evYm(e); if (y) (yrs.get(y[0]) || yrs.set(y[0], new Set()).get(y[0])).add(y[1]); });
+  if (state.yr && !yrs.has(state.yr)) { state.yr = state.mo = null; }
+  if (state.yr && state.mo && !yrs.get(state.yr).has(state.mo)) state.mo = null;
+  const mk = (txt, on, fn) => { const b = el("button", "", String(txt)); b.type = "button"; b.setAttribute("aria-pressed", String(on)); b.addEventListener("click", fn); return b; };
+  document.getElementById("ymp-y").replaceChildren(...[...yrs.keys()].sort((a, b) => a - b).map(y =>
+    mk(y, y === state.yr, () => { if (state.yr === y) state.yr = null; else state.yr = y; state.mo = null; state.shown = STEP; saveYm(); render(); })));
+  const mb = document.getElementById("ymp-m");
+  mb.hidden = !state.yr;
+  mb.replaceChildren(...(state.yr ? [...yrs.get(state.yr)].sort((a, b) => a - b).map(m =>
+    mk(m, m === state.mo, () => { state.mo = state.mo === m ? null : m; state.shown = STEP; saveYm(); render(); })) : []));
+}
+function inYm(e) {
+  if (state.tab !== "finished" || !state.yr) return true;
+  const y = evYm(e);
+  return !!y && y[0] === state.yr && (!state.mo || y[1] === state.mo);
+}
 const nf = new Intl.NumberFormat("ko-KR");
 const collator = new Intl.Collator("ko", { numeric: true, sensitivity: "base" });
 const kstFull = iso => new Date(iso).toLocaleString("ko-KR", {
@@ -308,11 +349,13 @@ function render() {
       state.events.filter(e => !e.dup_of && (tab === "active") === isActive(e)).length;
   });
 
+  drawYmp(state.events.filter(e => !e.dup_of && !isActive(e)));
   const list = document.getElementById("list");
   list.replaceChildren();
   const all = state.events
     .filter(e => !e.dup_of)
     .filter(e => (state.tab === "active") === isActive(e))
+    .filter(inYm)
     .filter(matches)
     .sort(state.tab === "active"
       ? (a, b) => (a.ends_at || Infinity) - (b.ends_at || Infinity) || collator.compare(a.name_ko, b.name_ko)   // 종료 시각이 빠른 순, 같으면 이름순(종료 시각 없는 카드는 맨 뒤)
