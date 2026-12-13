@@ -7,13 +7,13 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - 디자인 변경은 미리보기 그림 먼저.
 - 긴 작업은 단계마다 "단계 끝 / 전체 n/N / 지금(KST) / 100% 예상".
 - 확인(문법·화면)한 변경은 묻지 않고 main(빨리감기만, 강제 push·기록 다시 쓰기 금지). Actions 봇이 매시간 커밋하니 push 전에 `git fetch origin main`, 겹치면 병합.
-- 개인정보·키는 저장소·외부 요청에 넣지 않음(키는 Secrets: SUPABASE_ANON_KEY, ANTHROPIC_API_KEY).
+- 개인정보·키는 저장소·외부 요청에 넣지 않음(키는 Secrets: SUPABASE_ANON_KEY, ANTHROPIC_API_KEY, DISCORD_BOT_TOKEN, DISCORD_CHANNEL_ID).
 
 ## 파일
 - crawl.py: 순위 → docs/data.json(대회 이름은 glossary.json·translation_cache.json으로 번역), 매번 history.py로 docs/history.json에 값이 바뀔 때만 점 추가(`{"v":1,"events":{id:[[epoch초,총인원,[순위],[퍼센트]?],...]}}`).
 - tools/backfill_history.py: 과거 커밋의 data.json에서 기록 복원.
 - docs/index.html: 화면(카드마다 시간대별 그래프 창, 자세히 notes/04).
-- .github/workflows/update.yml: 매시 23분 + dispatch로 crawl.py, 바뀌면 "데이터 갱신" 커밋. glossary.json push 때도 실행.
+- .github/workflows/update.yml: 매시 23분 + dispatch로 crawl.py, 바뀌면 "데이터 갱신" 커밋. glossary.json·edits.json push 때도 실행.
 - 고치는 표: bad_points.json(튀는 점)·tier_overrides.json(% 구간)·end_overrides.json(종료 시각, 사용자 값 우선)·edits.json(편집 모드 `?w=7` 이력)·event_aliases.json(잘못 들어온 글 합치기). 같은 이름 새 종료일 글은 merge_shifted_ends로 자동 합치기(notes/01).
 - 데이터 쪽 변경은 crawl.py를 네트워크 없이 모의 실행해 확인(경로를 임시 폴더로, load_*_events를 가짜로).
 - docs/는 공개 폴더 → 기록은 맨 위 notes/. 새 페이지엔 화면 오류 상자.

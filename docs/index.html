@@ -338,7 +338,7 @@ function renderEvent(ev) {
 function render() {
   const q = state.q.trim().toLowerCase();
   const isActive = live;
-  const altsOf = {};                                   // 같은 이벤트의 다른 서버 값(dup_of)은 글로벌 카드 안에서 보여 줌
+  const altsOf = {};                                   // 같은 이벤트의 다른 서버 카드(dup_of)는 목록에서 빼고, 그 이름은 글로벌 카드 검색에 포함
   state.events.forEach(e => { if (e.dup_of) (altsOf[e.dup_of] = altsOf[e.dup_of] || []).push(e); });
   const text = e => [e.name_ko, e.name_zh].concat((altsOf[e.id] || []).map(a => a.name_ko + " " + a.name_zh)).join(" ");
   const matches = e => !q || text(e).toLowerCase().includes(q);
@@ -740,7 +740,7 @@ async function edLoadLog() { try { if (ghTok()) await ghLoad(); else ED.log = []
 function edOpen() { if (!EDIT) return; ED.form = null; ED.more = 30; ED.msg = ""; edRender(); edLoadLog(); }
 
 let loadedAt = 0;
-// 기기 저장: 지난번 받은 data.json·history.json 글자 그대로. 열면 이것으로 바로 그리고, 새로 받은 게 다를 때만 다시 그림
+// 기기 저장: 지난번 받은 data.json·hist_live.json·hist_old.json 글자 그대로(gk_data·gk_live·gk_old, 옛 gk_hist는 지움). 열면 이것으로 바로 그리고, 새로 받은 게 다를 때만 다시 그림
 try { localStorage.removeItem("gk_hist"); } catch (e) {}
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
              set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -751,7 +751,7 @@ function oldHist(ver) {                            // 과거 기록 글자: 기�
   return fetch("hist_old.json?v=" + ver).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(t => { LS.set("gk_old", t); LS.set("gk_old_v", ver); return t; });
 }
-function histOf(liveText) {                        // → {key, text?} 또는 null. 옛 방식(hist_live.json 없음)이면 history.json 전체
+function histOf(liveText) {                        // → {key, live, old} 또는 null. 옛 방식(hist_live.json 없음)이면 {key, full: history.json 전체}
   if (!liveText) return fetch("history.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null)
     .then(t => (t ? { key: "full:" + t.length + ":" + t.slice(-64), full: t } : null));
   const lv = JSON.parse(liveText);
@@ -803,7 +803,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
         el("p", "empty", "데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요."));
     });
 }
-// 브라우저가 껐다 켠 탭을 예전 화면 그대로 복원해도, 5분 넘게 지났으면 다시 받음(그래프 창이 열려 있으면 건너뜀)
+// 탭으로 돌아오거나 창을 다시 볼 때 5분 넘게 지났으면 다시 받음(뒤로 가기로 복원된 화면은 바로 다시 받음, 그래프 창이 열려 있으면 건너뜀)
 function refreshIfStale() {
   if (document.visibilityState === "hidden" || Date.now() - loadedAt < 5 * 60 * 1000) return;
   if (!document.getElementById("tm").hidden) return;

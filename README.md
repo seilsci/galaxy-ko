@@ -20,7 +20,7 @@
 - 저장소 Secrets에 `DISCORD_BOT_TOKEN`(Developer Portal → Bot → Reset Token), `DISCORD_CHANNEL_ID`(채널 우클릭 → 채널 ID 복사)를 등록합니다.
 - 봇에 **Message Content Intent**를 켜고, 서버에 초대하고, 그 채널을 볼 수 있어야 합니다(View Channel, Read Message History).
 - 코드: `discord_source.py`(읽기·해석), `crawl.py`(원본 사이트와 합침). 한쪽 출처가 실패해도 다른 쪽으로 계속 갱신하고, 둘 다 실패하면 data.json을 덮어쓰지 않습니다.
-- 디스코드 대회는 id를 `종료 시각×1000+제목 해시 3자리`로 만들고 `src: "discord"`로 표시합니다. 영어 이름은 용어집(`glossary.json`) → API 번역(키가 있을 때) 순으로 한국어로 바꾸고, 원래 영어 이름은 `name_zh` 자리에 보입니다.
+- 디스코드 대회는 id를 `종료 시각×1000+제목 해시 3자리`로 만들고 `src: "discord"`로 표시합니다. 영어 이름은 용어집(`glossary.json`) → API 번역(키가 있을 때) 순으로 한국어로 바꾸고, 원래 영어 이름은 `name_en`(과 `name_zh`)에 남깁니다. 화면의 원문 줄은 지금 꺼 둠(index.html `SHOW_ZH`).
 
 ## 로컬 테스트
 ```

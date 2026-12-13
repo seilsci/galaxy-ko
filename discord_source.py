@@ -1,6 +1,6 @@
 """디스코드 #event-count 채널에 봇이 올리는 글에서 대회 순위 컷을 읽는다.
 
-글 한 개 = 대회 한 개의 한 시점 값(embed). 모양 예:
+글 한 개 = 대회 한 개의 한 시점 값(embed, 새 방식 컴포넌트 글·본문도 읽음). 모양 예:
     제목:  Cyber Monday
     내용:  TOP 10% → Rank 11,065 / TOP 20% → Rank 22,130 ... / Players: 110,648 / Ends <t:1796461200:R> (<t:1796461200:F>)
 봇 토큰으로 채널 글을 읽는다(DISCORD_BOT_TOKEN, DISCORD_CHANNEL_ID). 토큰은 로그·저장소에 남기지 않는다.
@@ -79,7 +79,7 @@ def _clean_title(line):
 
 
 def message_text(msg):
-    """글 본문과 embed(제목·설명·필드·바닥글)를 한 덩어리 글로 합친다."""
+    """글 본문, embed(제목·설명·필드·바닥글), 새 방식 컴포넌트 글을 한 덩어리 글로 합친다."""
     parts = [msg.get("content") or ""]
     for em in msg.get("embeds") or []:
         parts.append(em.get("title") or "")
@@ -143,7 +143,7 @@ def with_100(tiers, total):
 def build_events(messages, now_ts, translate):
     """글 목록 → (이벤트 목록, 시점별 기록 목록). 같은 (제목, 종료 시각)은 한 대회로 묶는다.
 
-    translate(영어 이름) → 한국어 이름. 기록 목록은 시간 순서의 (이벤트 id, 이벤트 모양 dict) 들이다.
+    translate(영어 이름) → 한국어 이름. 기록 목록은 시간 순서의 점 dict({id, total, tiers, updated_at}, add_snapshot에 그대로 넣음)들이다.
     """
     parsed = []
     for msg in messages:

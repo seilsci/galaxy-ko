@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""狂野飙车传奇 순위 데이터를 가져와 한국어 이름을 붙여 docs/data.json 으로 저장한다.
+"""순위 컷 데이터를 두 출처(원본 사이트 Supabase = 중국 서버 狂野飙车传奇, 디스코드 #event-count = 글로벌)에서 가져와
+한국어 이름을 붙여 docs/data.json 으로 저장하고, 시간대별 기록(docs/history.json, 화면용 hist_live·hist_old.json)도 갱신한다.
 
-기존 data.json에 있던 대회는 원본 서버에서 사라져도 지우지 않고 보존한다(병합).
+기존 data.json에 있던 대회는 출처에서 사라져도 지우지 않고 보존한다(병합). 한쪽 출처가 실패해도 다른 쪽으로 계속하고, 둘 다 실패하면 덮어쓰지 않는다.
 """
 import hashlib
 import json
@@ -77,7 +78,7 @@ def apply_glossary(text, glossary):
 
 
 def translate_api(text):
-    """용어집으로 해결되지 않은 이름만 Claude API로 번역한다. 키가 없으면 None."""
+    """용어집으로 해결되지 않은 이름만 Claude API로 번역한다. 키가 없거나 실패하면 None."""
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         return None
@@ -256,7 +257,7 @@ def apply_aliases(events, aliases):
 
 def warn_shifted_ends(events, aliased_from=()):
     """인게임 종료 시각이 하루 안팎으로 바뀌면 디스코드 글의 id도 바뀌어 같은 대회 카드가 둘 생길 수 있다.
-    같은 영어 이름·종료 시각 차이 36시간 이하·참가자 수가 이어지면(90% 이상) 로그로만 알린다(자동으로 합치지 않음 → event_aliases.json으로 사람이 판단)."""
+    같은 영어 이름·종료 시각 차이 36시간 이하·참가자 수가 이어지면(90% 이상) 로그로만 알린다. 자동 합침은 앞서 merge_shifted_ends가 하므로 여기엔 그 조건에 안 맞아 남은 쌍만 나옴(→ 확인 후 event_aliases.json)."""
     g = {}
     for e in events:
         if e.get("src") == "discord" and e.get("ends_at") and e["id"] not in aliased_from and not e.get("dup_of"):
@@ -451,8 +452,8 @@ def main():
     fix_tiers(new_events + list(dc_snaps or []), tier_fixes)
     for e in new_events + list(dc_snaps or []):          # 인게임 기준: 컷 순위는 참가자 수 × % 를 내림
         floor_tiers(e.get("total"), e.get("tiers"))
-    events = merge_events(old.get("events", []) + old.get("merged", []), new_events)
-    fix_tiers(events, tier_fixes)                           # 예전에 저장된 카드도   # merged: 종료 시각이 바뀌어 합친 옛 카드(매번 다시 판단)
+    events = merge_events(old.get("events", []) + old.get("merged", []), new_events)   # merged: 종료 시각이 바뀌어 합친 옛 카드(매번 다시 판단)
+    fix_tiers(events, tier_fixes)                           # 예전에 저장된 카드도
     history = load_history()
     prev_into = {e["id"]: e["merged_into"] for e in old.get("merged", []) if e.get("merged_into")}
     for e in events:                                     # 디스코드에서 새로 받은 카드에도 지난번 합침 표시를 이어 줌(합침 해제 때 필요)
@@ -536,7 +537,7 @@ def main():
         pct = round((v - base) / (limit - base) * 100)          # 증가 배수는 1배(변화 없음)가 출발점
         warn = "  ⚠ 기준에 가까움 — history.py 기준값 점검" if pct >= 50 else ""
         print(f"[튀는 값 점검] {label} {v:.2f} / 기준 {limit} ({pct}%) — {names.get(eid, eid)}{warn}")
-    # 종료 시각 점검(end_overrides.json으로 직접 정한 대회는 제외): 보통 한국 시간 09:00 또는 18:00 → 다른 시각이면(자동으로 고치지 않고 그대로 둠) 인게임에서 다시 확인하도록 로그에 표시
+    # 종료 시각 점검(end_overrides.json이나 화면(?w=7)에서 직접 정한 대회는 제외): 보통 한국 시간 09:00 또는 18:00 → 다른 시각이면(자동으로 고치지 않고 그대로 둠) 인게임에서 다시 확인하도록 로그에 표시
     from datetime import datetime, timedelta, timezone
     kst = timezone(timedelta(hours=9))
     odd = [(e.get("name_ko"), datetime.fromtimestamp(e["ends_at"], kst)) for e in events
@@ -546,7 +547,7 @@ def main():
         print(f"[종료 시각 점검] ⚠ {name}: {t:%m/%d %H:%M} KST — 보통 09:00/18:00 → 인게임에서 확인 필요(고치려면 end_overrides.json)")
     if not odd:
         print("[종료 시각 점검] 진행 중 대회 종료 시각이 모두 09:00/18:00")
-    # 마감 인원 예측: 진행 중이고 종료 시각이 있는 대회는 모두(지난 대회에는 예측을 남기지 않음)
+    # 마감 인원 예측: 진행 중이고 종료 시각이 있는 대회 전부가 대상(자료가 모자라면 건너뜀, 지난 대회에는 예측을 남기지 않음)
     for e in events:
         e.pop("forecast", None)
     fc = forecast_final(history, events, now_ts=now)
