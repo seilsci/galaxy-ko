@@ -338,7 +338,7 @@ function renderEvent(ev) {
 function render() {
   const q = state.q.trim().toLowerCase();
   const isActive = live;
-  const altsOf = {};                                   // 같은 이벤트의 다른 서버 카드(dup_of)는 목록에서 빼고, 그 이름은 글로벌 카드 검색에 포함
+  const altsOf = {};                                   // 같은 이벤트의 다른 서버 카드(dup_of)는 목록에서 빼고, 그 이름은 글로벌 카드 검색에 포함. 중국 서버가 멈추기 전까지는 그 서버 값도 글로벌 카드 안에 보여 줌(기록은 crawl.py가 합침)
   state.events.forEach(e => { if (e.dup_of) (altsOf[e.dup_of] = altsOf[e.dup_of] || []).push(e); });
   const text = e => [e.name_ko, e.name_zh].concat((altsOf[e.id] || []).map(a => a.name_ko + " " + a.name_zh)).join(" ");
   const matches = e => !q || text(e).toLowerCase().includes(q);
