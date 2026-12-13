@@ -8,7 +8,10 @@
 <meta name="description" content="狂野飙车传奇 Galaxy 클럽 순위 데이터를 한국어로 보여주는 비공식 페이지">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<script>/* 데이터·기록을 페이지 받자마자 같이 요청(차례로 기다리지 않음) */
+window.__GK = { d: fetch("data.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), h: fetch("history.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null) };
+window.__GK.d.catch(() => {});</script>
 <style>
   :root {
     --concrete: #e6e8eb;
@@ -692,16 +695,38 @@ async function edLoadLog() { try { if (ghTok()) await ghLoad(); else ED.log = []
 function edOpen() { if (!EDIT) return; ED.form = null; ED.more = 30; ED.msg = ""; edRender(); edLoadLog(); }
 
 let loadedAt = 0;
-function loadAll() {                               // 데이터·기록을 새로 받아 그림(처음 열 때, 오래 켜 둔 화면을 다시 볼 때)
-  return fetch("data.json", { cache: "no-store" })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => {
-      state.events = data.events;
-      state.latest = data.latest_update;
-      document.getElementById("updated").textContent = "데이터 기준 " + kstFull(data.latest_update);
-      HIST = null;                                  // 기록도 새로 받음
+// 기기 저장: 지난번 받은 data.json·history.json 글자 그대로. 열면 이것으로 바로 그리고, 새로 받은 게 다를 때만 다시 그림
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+             set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+let curD = null, curH = null;                      // 지금 화면에 쓴 자료(글자)
+function applyData(dText, hText) {                 // 받은 글자로 화면을 그림. 바뀐 게 없으면 아무것도 안 함
+  if (dText === curD && hText === curH) return;
+  const data = JSON.parse(dText);
+  let hist = null;
+  if (hText) { try { hist = JSON.parse(hText); } catch (e) { hist = null; } }
+  state.events = data.events;
+  state.latest = data.latest_update;
+  document.getElementById("updated").textContent = "데이터 기준 " + kstFull(data.latest_update);
+  HIST = hist || { events: {} };
+  curD = dText; curH = hText;
+  render();
+}
+function loadAll(first) {                          // 데이터·기록을 새로 받아 그림(처음 열 때, 오래 켜 둔 화면을 다시 볼 때)
+  const pre = first && window.__GK;
+  const pd = pre ? pre.d : fetch("data.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+  const ph = pre ? pre.h : fetch("history.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null);
+  if (first) {                                     // 지난 자료가 있으면 먼저 그림
+    const oD = LS.get("gk_data"), oH = LS.get("gk_hist");
+    if (oD) { try { applyData(oD, oH); } catch (e) { curD = curH = null; } }
+  }
+  return pd.then(dText => {
       loadedAt = Date.now();
-      return loadHist().then(render);               // 기록을 먼저 받아야 그래프 버튼을 보일지 정할 수 있음
+      LS.set("gk_data", dText);
+      if (!curD) applyData(dText, curH);           // 처음 보는 기기: 목록부터 바로 그림(그래프 버튼은 기록이 오면 생김)
+      return ph.then(hText => {
+        if (hText) LS.set("gk_hist", hText);
+        applyData(dText, hText || curH);
+      });
     })
     .catch(() => {
       if (state.events.length) return;              // 새로 고치다 실패하면 보던 화면을 그대로 둠
@@ -718,7 +743,7 @@ function refreshIfStale() {
 document.addEventListener("visibilitychange", refreshIfStale);
 window.addEventListener("pageshow", e => { if (e.persisted) { loadedAt = 0; refreshIfStale(); } });
 window.addEventListener("focus", refreshIfStale);
-loadAll();
+loadAll(true);
 </script>
 </body>
 </html>
