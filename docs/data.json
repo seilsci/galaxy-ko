@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-13T10:44:45+00:00",
+ "latest_update": "2026-12-13T15:31:20+00:00",
  "events": [
+  {
+   "id": 1797498000616,
+   "name_ko": "Burst of Speed Bugatti Bolide",
+   "name_zh": "Burst of Speed Bugatti Bolide",
+   "name_en": "Burst of Speed Bugatti Bolide",
+   "status": "active",
+   "ends_at": 1797498000,
+   "total": 2585,
+   "created_at": "2026-12-13T15:31:20+00:00",
+   "updated_at": "2026-12-13T15:31:20+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 25
+    },
+    {
+     "pct": 10,
+     "rank": 258
+    },
+    {
+     "pct": 25,
+     "rank": 646
+    },
+    {
+     "pct": 50,
+     "rank": 1292
+    },
+    {
+     "pct": 75,
+     "rank": 1938
+    },
+    {
+     "pct": 100,
+     "rank": 2585
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 10000,
+    "err": 56,
+    "f": 0.19
+   }
+  },
   {
    "id": 1797238800774,
    "name_ko": "Glickenhaus 007S",
@@ -379,49 +422,6 @@
     "total": 49000,
     "err": 55,
     "f": 0.18
-   }
-  },
-  {
-   "id": 1797498000616,
-   "name_ko": "Burst of Speed Bugatti Bolide",
-   "name_zh": "Burst of Speed Bugatti Bolide",
-   "name_en": "Burst of Speed Bugatti Bolide",
-   "status": "active",
-   "ends_at": 1797498000,
-   "total": 1967,
-   "created_at": "2026-12-13T01:49:16+00:00",
-   "updated_at": "2026-12-13T01:49:16+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 19
-    },
-    {
-     "pct": 10,
-     "rank": 196
-    },
-    {
-     "pct": 25,
-     "rank": 491
-    },
-    {
-     "pct": 50,
-     "rank": 983
-    },
-    {
-     "pct": 75,
-     "rank": 1475
-    },
-    {
-     "pct": 100,
-     "rank": 1967
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 13000,
-    "err": 36,
-    "f": 0.06
    }
   },
   {
