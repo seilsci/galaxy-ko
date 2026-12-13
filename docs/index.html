@@ -49,15 +49,16 @@ window.__GK.d.catch(() => {});</script>
   .tabs button { cursor: pointer; }
   .tabs button[aria-pressed="true"] { background: var(--tarmac); border-color: var(--tarmac); color: #fff; }
   .tabs .count { margin-left: .4rem; opacity: .7; }
-  /* 지난 대회: 연·월 고르기 */
-  .ymp { display: flex; flex-direction: column; gap: .45rem; padding: .55rem 0 .1rem; }
+  /* 지난 대회: 연·월 고르기(가계부 페이지 .ympk와 같은 모양) */
+  .ymp { display: flex; flex-direction: column; gap: 5px; margin: .6rem auto 0; max-width: 560px; }
   .ymp[hidden], .ymp .row[hidden] { display: none; }
-  .ymp .row { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .ymp button { font: inherit; font-family: "Barlow Condensed", "Noto Sans KR", sans-serif; font-weight: 600; font-size: 1.05rem; line-height: 1;
-    border: 0; border-radius: 999px; padding: .5rem .95rem; min-height: 36px; min-width: 2.6rem; cursor: pointer; color: #5c6570; }
-  .ymp .yr button { background: #dfe2e6; }
-  .ymp .mo { flex-wrap: nowrap; gap: .3rem; }
-  .ymp .mo button { background: var(--paper); flex: 0 1 3rem; min-width: 0; padding: .5rem 0; }
+  .ymp .row { display: flex; gap: 4px; }
+  .ymp .yr { overflow-x: auto; scrollbar-width: none; }
+  .ymp .yr::-webkit-scrollbar { display: none; }
+  .ymp button { border: 0; border-radius: 999px; background: #d5d9de; color: #5c6570; font: inherit; font-size: 12px; font-weight: 700;
+    padding: 4px 0; white-space: nowrap; cursor: pointer; }
+  .ymp .yr button { flex: 0 0 auto; padding: 4px 12px; }
+  .ymp .mo button { flex: 0 1 calc((100% - 44px) / 12); min-width: 0; background: var(--paper); }
   .ymp button[aria-pressed="true"] { background: var(--tarmac); color: #fff; }
   .controls input { flex: 0 1 18rem; min-width: 0; }
   .updated { margin-left: auto; color: var(--muted); font-size: .85rem; }
