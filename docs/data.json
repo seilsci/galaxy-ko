@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-13T09:02:44+00:00",
+ "latest_update": "2026-12-13T09:44:14+00:00",
  "events": [
+  {
+   "id": 1798362000638,
+   "name_ko": "GEN4 Formula E Tour",
+   "name_zh": "GEN4 Formula E Tour",
+   "name_en": "GEN4 Formula E Tour",
+   "status": "active",
+   "ends_at": 1798362000,
+   "total": 56314,
+   "created_at": "2026-12-13T09:44:14+00:00",
+   "updated_at": "2026-12-13T09:44:14+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 5631
+    },
+    {
+     "pct": 30,
+     "rank": 16894
+    },
+    {
+     "pct": 50,
+     "rank": 28157
+    },
+    {
+     "pct": 75,
+     "rank": 42235
+    },
+    {
+     "pct": 100,
+     "rank": 56314
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 130000,
+    "err": 56,
+    "f": 0.12
+   }
+  },
   {
    "id": 1799226000790,
    "name_ko": "Overclock Showcase",
@@ -442,45 +481,6 @@
     "total": 120000,
     "err": 12,
     "f": 0.73
-   }
-  },
-  {
-   "id": 1798362000638,
-   "name_ko": "GEN4 Formula E Tour",
-   "name_zh": "GEN4 Formula E Tour",
-   "name_en": "GEN4 Formula E Tour",
-   "status": "active",
-   "ends_at": 1798362000,
-   "total": 40500,
-   "created_at": "2026-12-12T11:16:10+00:00",
-   "updated_at": "2026-12-12T11:16:10+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 4050
-    },
-    {
-     "pct": 30,
-     "rank": 12150
-    },
-    {
-     "pct": 50,
-     "rank": 20250
-    },
-    {
-     "pct": 75,
-     "rank": 30375
-    },
-    {
-     "pct": 100,
-     "rank": 40500
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 130000,
-    "err": 36,
-    "f": 0.06
    }
   },
   {
