@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-14T06:48:45+00:00",
+ "latest_update": "2026-12-14T08:18:50+00:00",
  "events": [
+  {
+   "id": 1797325200433,
+   "name_ko": "Human Rights Day",
+   "name_zh": "Human Rights Day",
+   "name_en": "Human Rights Day",
+   "status": "active",
+   "ends_at": 1797325200,
+   "total": 118950,
+   "created_at": "2026-12-14T08:18:50+00:00",
+   "updated_at": "2026-12-14T08:18:50+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 11895
+    },
+    {
+     "pct": 20,
+     "rank": 23790
+    },
+    {
+     "pct": 30,
+     "rank": 35685
+    },
+    {
+     "pct": 40,
+     "rank": 47580
+    },
+    {
+     "pct": 50,
+     "rank": 59475
+    },
+    {
+     "pct": 60,
+     "rank": 71370
+    },
+    {
+     "pct": 70,
+     "rank": 83265
+    },
+    {
+     "pct": 80,
+     "rank": 95160
+    },
+    {
+     "pct": 90,
+     "rank": 107055
+    },
+    {
+     "pct": 100,
+     "rank": 118950
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 140000,
+    "err": 23,
+    "f": 0.75
+   }
+  },
   {
    "id": 1799226000790,
    "name_ko": "Overclock Showcase",
@@ -335,65 +394,6 @@
     "total": 130000,
     "err": 56,
     "f": 0.12
-   }
-  },
-  {
-   "id": 1797325200433,
-   "name_ko": "Human Rights Day",
-   "name_zh": "Human Rights Day",
-   "name_en": "Human Rights Day",
-   "status": "active",
-   "ends_at": 1797325200,
-   "total": 103138,
-   "created_at": "2026-12-13T08:25:28+00:00",
-   "updated_at": "2026-12-13T08:25:28+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 10313
-    },
-    {
-     "pct": 20,
-     "rank": 20627
-    },
-    {
-     "pct": 30,
-     "rank": 30941
-    },
-    {
-     "pct": 40,
-     "rank": 41255
-    },
-    {
-     "pct": 50,
-     "rank": 51569
-    },
-    {
-     "pct": 60,
-     "rank": 61882
-    },
-    {
-     "pct": 70,
-     "rank": 72196
-    },
-    {
-     "pct": 80,
-     "rank": 82510
-    },
-    {
-     "pct": 90,
-     "rank": 92824
-    },
-    {
-     "pct": 100,
-     "rank": 103138
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 140000,
-    "err": 34,
-    "f": 0.5
    }
   },
   {
