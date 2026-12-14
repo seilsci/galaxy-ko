@@ -9,8 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-<script>/* 데이터·기록을 페이지 받자마자 같이 요청(차례로 기다리지 않음) */
-window.__GK = { d: fetch("data.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), h: fetch("hist_live.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null) };
+<script>/* 데이터·기록을 페이지 받자마자 같이 요청(차례로 기다리지 않음).
+   gkGet(2026-12-14, 가계부·매매일지와 같음): 연결 끊김·서버 오류(5xx)면 1.5초 뒤 두 번 더(없는 파일 404는 바로 실패). 글자 그대로 돌려줌 */
+function gkGet(u, n) {
+  n = n || 1;
+  return fetch(u, { cache: "no-store" }).then(r => { if (!r.ok) { const e = new Error(u + " " + r.status); e.st = r.status; throw e; } return r.text(); })
+    .catch(e => { if (n >= 3 || (e.st && e.st < 500)) throw e; return new Promise(z => setTimeout(z, 1500)).then(() => gkGet(u, n + 1)); });
+}
+window.__GK = { d: gkGet("data.json"), h: gkGet("hist_live.json").catch(() => null) };
 window.__GK.d.catch(() => {});</script>
 <style>
   :root {
@@ -779,8 +785,8 @@ function applyData(dText, h) {                     // 받은 자료로 화면을
 let curHObj = null;
 function loadAll(first) {                          // 데이터·기록을 새로 받아 그림(처음 열 때, 오래 켜 둔 화면을 다시 볼 때)
   const pre = first && window.__GK;
-  const pd = pre ? pre.d : fetch("data.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
-  const pl = pre ? pre.h : fetch("hist_live.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null);
+  const pd = pre ? pre.d : gkGet("data.json");
+  const pl = pre ? pre.h : gkGet("hist_live.json").catch(() => null);
   const ph = pl.then(histOf).catch(() => null);
   if (first) {                                     // 지난 자료가 있으면 먼저 그림
     const oD = LS.get("gk_data"), oL = LS.get("gk_live"), oV = LS.get("gk_old_v"), oO = LS.get("gk_old");
@@ -797,22 +803,44 @@ function loadAll(first) {                          // 데이터·기록을 새�
         applyData(dText, h || curHObj);
       });
     })
-    .catch(() => {
+    .catch(e => {
       if (state.events.length) return;              // 새로 고치다 실패하면 보던 화면을 그대로 둠
-      document.getElementById("list").replaceChildren(
-        el("p", "empty", "데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요."));
+      const box = el("div", "empty"), bt = el("button", "", "다시 불러오기");   // 세 번 다 실패: 원인과 다시 불러오기 단추(2026-12-14)
+      bt.type = "button"; bt.style.cssText = "margin-top:10px;padding:6px 14px;font:inherit;cursor:pointer";
+      bt.onclick = () => { box.replaceChildren(el("p", "", "불러오는 중…")); loadAll(); };
+      box.append(el("p", "", "데이터를 불러오지 못했습니다."), el("p", "", "원인: " + String(e && e.message || e).slice(0, 80)), bt);
+      box.lastChild.previousSibling.style.fontSize = "12px";
+      document.getElementById("list").replaceChildren(box);
     });
 }
-// 탭으로 돌아오거나 창을 다시 볼 때 5분 넘게 지났으면 다시 받음(뒤로 가기로 복원된 화면은 바로 다시 받음, 그래프 창이 열려 있으면 건너뜀)
+// 새 판 확인(2026-12-14, 가계부·항공권과 같음): docs/version.txt(tools/stamp_version.py가 씀)가 이 파일의 판(GK_B)과 다르면 옛 파일
+// (폰이 복원한 탭·브라우저 캐시)이므로 파일을 새로 받아 새로고침. 그래프 창이 열려 있거나 편집 모드면 건너뜀(다음에 다시 볼 때 확인),
+// 같은 판으로는 한 번만(무한 새로고침 없음), 30초 안 반복 확인은 건너뜀. 판 번호는 index.html을 고친 뒤 stamp_version.py로 바꿈
+const GK_B = "68490146";
+let vck = 0;
+function verCheck() {
+  if (location.protocol === "file:" || !/^[0-9a-f]{8}$/.test(GK_B) || Date.now() - vck < 30000) return;
+  vck = Date.now();
+  fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(r => (r.ok ? r.text() : "")).then(t => {
+    t = String(t || "").trim();
+    if (!/^[0-9a-f]{8}$/.test(t) || t === GK_B || !document.getElementById("tm").hidden || EDIT) return;
+    try { if (sessionStorage.getItem("gkBuild") === t) return; sessionStorage.setItem("gkBuild", t); } catch (e) { return; }
+    fetch(location.href, { cache: "reload" }).then(() => location.reload(), () => location.reload());
+  }).catch(() => {});
+}
+// 탭으로 돌아오거나 창을 다시 볼 때 5분 넘게 지났으면 다시 받음(뒤로 가기로 복원된 화면은 바로 다시 받음, 그래프 창이 열려 있으면 건너뜀). 새 판 확인은 그때마다
 function refreshIfStale() {
-  if (document.visibilityState === "hidden" || Date.now() - loadedAt < 5 * 60 * 1000) return;
+  if (document.visibilityState === "hidden") return;
+  verCheck();
+  if (Date.now() - loadedAt < 5 * 60 * 1000) return;
   if (!document.getElementById("tm").hidden) return;
   loadAll();
 }
 document.addEventListener("visibilitychange", refreshIfStale);
-window.addEventListener("pageshow", e => { if (e.persisted) { loadedAt = 0; refreshIfStale(); } });
+window.addEventListener("pageshow", e => { if (e.persisted) { loadedAt = 0; vck = 0; refreshIfStale(); } });
 window.addEventListener("focus", refreshIfStale);
 loadAll(true);
+verCheck();
 </script>
 </body>
 </html>
