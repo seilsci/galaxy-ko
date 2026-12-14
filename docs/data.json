@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-14T01:18:47+00:00",
+ "latest_update": "2026-12-14T01:20:46+00:00",
  "events": [
+  {
+   "id": 1797238800774,
+   "name_ko": "Glickenhaus 007S",
+   "name_zh": "Glickenhaus 007S",
+   "name_en": "Glickenhaus 007S",
+   "status": "active",
+   "ends_at": 1797238800,
+   "total": 182616,
+   "created_at": "2026-12-10T21:07:08+00:00",
+   "updated_at": "2026-12-14T01:20:46+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 18261
+    },
+    {
+     "pct": 20,
+     "rank": 36523
+    },
+    {
+     "pct": 30,
+     "rank": 54784
+    },
+    {
+     "pct": 40,
+     "rank": 73046
+    },
+    {
+     "pct": 50,
+     "rank": 91308
+    },
+    {
+     "pct": 60,
+     "rank": 109569
+    },
+    {
+     "pct": 70,
+     "rank": 127831
+    },
+    {
+     "pct": 80,
+     "rank": 146092
+    },
+    {
+     "pct": 90,
+     "rank": 164354
+    },
+    {
+     "pct": 100,
+     "rank": 182616
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 190000,
+    "err": 11,
+    "f": 0.95
+   }
+  },
   {
    "id": 1797552000062,
    "name_ko": "Elite Class A",
@@ -151,65 +210,6 @@
     "total": 9400,
     "err": 46,
     "f": 0.21
-   }
-  },
-  {
-   "id": 1797238800774,
-   "name_ko": "Glickenhaus 007S",
-   "name_zh": "Glickenhaus 007S",
-   "name_en": "Glickenhaus 007S",
-   "status": "active",
-   "ends_at": 1797238800,
-   "total": 173105,
-   "created_at": "2026-12-10T21:07:08+00:00",
-   "updated_at": "2026-12-13T10:44:45+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 17310
-    },
-    {
-     "pct": 20,
-     "rank": 34621
-    },
-    {
-     "pct": 30,
-     "rank": 51931
-    },
-    {
-     "pct": 40,
-     "rank": 69242
-    },
-    {
-     "pct": 50,
-     "rank": 86552
-    },
-    {
-     "pct": 60,
-     "rank": 103863
-    },
-    {
-     "pct": 70,
-     "rank": 121173
-    },
-    {
-     "pct": 80,
-     "rank": 138484
-    },
-    {
-     "pct": 90,
-     "rank": 155794
-    },
-    {
-     "pct": 100,
-     "rank": 173105
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 190000,
-    "err": 18,
-    "f": 0.84
    }
   },
   {
