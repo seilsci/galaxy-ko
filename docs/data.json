@@ -1,5 +1,5 @@
 {
- "latest_update": "2026-12-14T02:29:19+00:00",
+ "latest_update": "2026-12-14T05:58:56+00:00",
  "events": [
   {
    "id": 1797498000616,
@@ -8,40 +8,40 @@
    "name_en": "Burst of Speed Bugatti Bolide",
    "status": "active",
    "ends_at": 1797498000,
-   "total": 2871,
-   "created_at": "2026-12-14T02:29:19+00:00",
-   "updated_at": "2026-12-14T02:29:19+00:00",
+   "total": 2934,
+   "created_at": "2026-12-14T05:58:56+00:00",
+   "updated_at": "2026-12-14T05:58:56+00:00",
    "tiers": [
     {
      "pct": 1,
-     "rank": 28
+     "rank": 29
     },
     {
      "pct": 10,
-     "rank": 287
+     "rank": 293
     },
     {
      "pct": 25,
-     "rank": 717
+     "rank": 733
     },
     {
      "pct": 50,
-     "rank": 1435
+     "rank": 1467
     },
     {
      "pct": 75,
-     "rank": 2153
+     "rank": 2200
     },
     {
      "pct": 100,
-     "rank": 2871
+     "rank": 2934
     }
    ],
    "src": "discord",
    "forecast": {
-    "total": 8800,
+    "total": 8500,
     "err": 42,
-    "f": 0.29
+    "f": 0.32
    }
   },
   {
