@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-13T21:07:08+00:00",
+ "latest_update": "2026-12-14T01:18:47+00:00",
  "events": [
+  {
+   "id": 1797552000062,
+   "name_ko": "Elite Class A",
+   "name_zh": "Elite Class A",
+   "name_en": "Elite Class A",
+   "status": "active",
+   "ends_at": 1797552000,
+   "total": 38512,
+   "created_at": "2026-12-14T01:18:47+00:00",
+   "updated_at": "2026-12-14T01:18:47+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 385
+    },
+    {
+     "pct": 5,
+     "rank": 1925
+    },
+    {
+     "pct": 10,
+     "rank": 3851
+    },
+    {
+     "pct": 15,
+     "rank": 5776
+    },
+    {
+     "pct": 20,
+     "rank": 7702
+    },
+    {
+     "pct": 25,
+     "rank": 9628
+    },
+    {
+     "pct": 50,
+     "rank": 19256
+    },
+    {
+     "pct": 75,
+     "rank": 28884
+    },
+    {
+     "pct": 100,
+     "rank": 38512
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 58000,
+    "err": 38,
+    "f": 0.4
+   }
+  },
   {
    "id": 1797206400733,
    "name_ko": "Weekly Competition",
@@ -155,61 +210,6 @@
     "total": 190000,
     "err": 18,
     "f": 0.84
-   }
-  },
-  {
-   "id": 1797552000062,
-   "name_ko": "Elite Class A",
-   "name_zh": "Elite Class A",
-   "name_en": "Elite Class A",
-   "status": "active",
-   "ends_at": 1797552000,
-   "total": 34892,
-   "created_at": "2026-12-13T10:42:53+00:00",
-   "updated_at": "2026-12-13T10:42:53+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 348
-    },
-    {
-     "pct": 5,
-     "rank": 1744
-    },
-    {
-     "pct": 10,
-     "rank": 3489
-    },
-    {
-     "pct": 15,
-     "rank": 5233
-    },
-    {
-     "pct": 20,
-     "rank": 6978
-    },
-    {
-     "pct": 25,
-     "rank": 8723
-    },
-    {
-     "pct": 50,
-     "rank": 17446
-    },
-    {
-     "pct": 75,
-     "rank": 26169
-    },
-    {
-     "pct": 100,
-     "rank": 34892
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 60000,
-    "err": 42,
-    "f": 0.31
    }
   },
   {
