@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-14T08:23:04+00:00",
+ "latest_update": "2026-12-14T23:55:09+00:00",
  "events": [
+  {
+   "id": 1797552000062,
+   "name_ko": "Elite Class A",
+   "name_zh": "Elite Class A",
+   "name_en": "Elite Class A",
+   "status": "active",
+   "ends_at": 1797552000,
+   "total": 42464,
+   "created_at": "2026-12-14T23:55:09+00:00",
+   "updated_at": "2026-12-14T23:55:09+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 424
+    },
+    {
+     "pct": 5,
+     "rank": 2123
+    },
+    {
+     "pct": 10,
+     "rank": 4246
+    },
+    {
+     "pct": 15,
+     "rank": 6369
+    },
+    {
+     "pct": 20,
+     "rank": 8492
+    },
+    {
+     "pct": 25,
+     "rank": 10616
+    },
+    {
+     "pct": 50,
+     "rank": 21232
+    },
+    {
+     "pct": 75,
+     "rank": 31848
+    },
+    {
+     "pct": 100,
+     "rank": 42464
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 58000,
+    "err": 33,
+    "f": 0.54
+   }
+  },
   {
    "id": 1797498000114,
    "name_ko": "VLF Force 1 V10 Car Hunt Riot",
@@ -324,61 +379,6 @@
     }
    ],
    "src": "discord"
-  },
-  {
-   "id": 1797552000062,
-   "name_ko": "Elite Class A",
-   "name_zh": "Elite Class A",
-   "name_en": "Elite Class A",
-   "status": "active",
-   "ends_at": 1797552000,
-   "total": 38512,
-   "created_at": "2026-12-14T01:18:47+00:00",
-   "updated_at": "2026-12-14T01:18:47+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 385
-    },
-    {
-     "pct": 5,
-     "rank": 1925
-    },
-    {
-     "pct": 10,
-     "rank": 3851
-    },
-    {
-     "pct": 15,
-     "rank": 5776
-    },
-    {
-     "pct": 20,
-     "rank": 7702
-    },
-    {
-     "pct": 25,
-     "rank": 9628
-    },
-    {
-     "pct": 50,
-     "rank": 19256
-    },
-    {
-     "pct": 75,
-     "rank": 28884
-    },
-    {
-     "pct": 100,
-     "rank": 38512
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 58000,
-    "err": 38,
-    "f": 0.4
-   }
   },
   {
    "id": 1797206400733,
