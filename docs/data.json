@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-15T08:07:42+00:00",
+ "latest_update": "2026-12-15T09:51:01+00:00",
  "events": [
+  {
+   "id": 1797552000062,
+   "name_ko": "Elite Class A",
+   "name_zh": "Elite Class A",
+   "name_en": "Elite Class A",
+   "status": "active",
+   "ends_at": 1797552000,
+   "total": 44514,
+   "created_at": "2026-12-15T09:51:01+00:00",
+   "updated_at": "2026-12-15T09:51:01+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 445
+    },
+    {
+     "pct": 5,
+     "rank": 2225
+    },
+    {
+     "pct": 10,
+     "rank": 4451
+    },
+    {
+     "pct": 15,
+     "rank": 6677
+    },
+    {
+     "pct": 20,
+     "rank": 8902
+    },
+    {
+     "pct": 25,
+     "rank": 11128
+    },
+    {
+     "pct": 50,
+     "rank": 22257
+    },
+    {
+     "pct": 75,
+     "rank": 33385
+    },
+    {
+     "pct": 100,
+     "rank": 44514
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 58000,
+    "err": 30,
+    "f": 0.61
+   }
+  },
   {
    "id": 1797325200433,
    "name_ko": "Human Rights Day",
@@ -301,61 +356,6 @@
    "src": "discord",
    "forecast": {
     "total": 6900,
-    "err": 33,
-    "f": 0.54
-   }
-  },
-  {
-   "id": 1797552000062,
-   "name_ko": "Elite Class A",
-   "name_zh": "Elite Class A",
-   "name_en": "Elite Class A",
-   "status": "active",
-   "ends_at": 1797552000,
-   "total": 42464,
-   "created_at": "2026-12-14T23:55:09+00:00",
-   "updated_at": "2026-12-14T23:55:09+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 424
-    },
-    {
-     "pct": 5,
-     "rank": 2123
-    },
-    {
-     "pct": 10,
-     "rank": 4246
-    },
-    {
-     "pct": 15,
-     "rank": 6369
-    },
-    {
-     "pct": 20,
-     "rank": 8492
-    },
-    {
-     "pct": 25,
-     "rank": 10616
-    },
-    {
-     "pct": 50,
-     "rank": 21232
-    },
-    {
-     "pct": 75,
-     "rank": 31848
-    },
-    {
-     "pct": 100,
-     "rank": 42464
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 58000,
     "err": 33,
     "f": 0.54
    }
