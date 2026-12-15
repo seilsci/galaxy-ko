@@ -8,7 +8,7 @@
 <meta name="description" content="狂野飙车传奇 Galaxy 클럽 순위 데이터를 한국어로 보여주는 비공식 페이지">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <script>/* 데이터·기록을 페이지 받자마자 같이 요청(차례로 기다리지 않음).
    gkGet(2026-12-14, 가계부·매매일지와 같음): 연결 끊김·서버 오류(5xx)면 1.5초 뒤 두 번 더(없는 파일 404는 바로 실패). 글자 그대로 돌려줌 */
 function gkGet(u, n) {
@@ -24,7 +24,7 @@ window.__GK.d.catch(() => {});</script>
     --paper: #ffffff;
     --tarmac: #1d232b;
     --ink: #1a2029;
-    --muted: #66707c;
+    --muted: #5c6672;   /* 연한 회색 바탕에서도 글자 대비 4.5 이상(PageSpeed 접근성) */
     --line: #d3d7dc;
     --kerb: #d8392b;
     --go: #1d7f49;
@@ -97,6 +97,7 @@ window.__GK.d.catch(() => {});</script>
 
   .more { display: block; margin: .2rem auto 1.5rem; font: inherit; padding: .55rem 1.4rem; min-height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; }
   .empty { padding: 2rem 1rem; text-align: center; color: var(--muted); }
+  main#list:empty { min-height: 100vh; }   /* 목록이 오기 전에도 자리를 잡아 아래 푸터가 밀려 내려가지 않게(레이아웃 이동 CLS) */
   footer { border-top: 1px solid var(--line); padding: .9rem 0; color: var(--muted); font-size: .82rem; text-align: center; }
   footer a { color: inherit; }
 
@@ -816,7 +817,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 // 새 판 확인(2026-12-14, 가계부·항공권과 같음): docs/version.txt(tools/stamp_version.py가 씀)가 이 파일의 판(GK_B)과 다르면 옛 파일
 // (폰이 복원한 탭·브라우저 캐시)이므로 파일을 새로 받아 새로고침. 그래프 창이 열려 있거나 편집 모드면 건너뜀(다음에 다시 볼 때 확인),
 // 같은 판으로는 한 번만(무한 새로고침 없음), 30초 안 반복 확인은 건너뜀. 판 번호는 index.html을 고친 뒤 stamp_version.py로 바꿈
-const GK_B = "68490146";
+const GK_B = "9ef76d7a";
 let vck = 0;
 function verCheck() {
   if (location.protocol === "file:" || !/^[0-9a-f]{8}$/.test(GK_B) || Date.now() - vck < 30000) return;
