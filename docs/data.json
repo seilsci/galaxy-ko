@@ -1,6 +1,92 @@
 {
- "latest_update": "2026-12-15T07:00:08+00:00",
+ "latest_update": "2026-12-15T07:03:47+00:00",
  "events": [
+  {
+   "id": 1799226000790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "Overclock Showcase",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1799226000,
+   "total": 134069,
+   "created_at": "2026-12-15T07:03:47+00:00",
+   "updated_at": "2026-12-15T07:03:47+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 1340
+    },
+    {
+     "pct": 10,
+     "rank": 13406
+    },
+    {
+     "pct": 20,
+     "rank": 26813
+    },
+    {
+     "pct": 40,
+     "rank": 53627
+    },
+    {
+     "pct": 60,
+     "rank": 80441
+    },
+    {
+     "pct": 80,
+     "rank": 107255
+    },
+    {
+     "pct": 100,
+     "rank": 134069
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 480000,
+    "err": 12,
+    "f": 0.12
+   }
+  },
+  {
+   "id": 1799312400287,
+   "name_ko": "Legend Pass Showcase",
+   "name_zh": "Legend Pass Showcase",
+   "name_en": "Legend Pass Showcase",
+   "status": "active",
+   "ends_at": 1799312400,
+   "total": 165873,
+   "created_at": "2026-12-15T07:01:53+00:00",
+   "updated_at": "2026-12-15T07:01:53+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 1658
+    },
+    {
+     "pct": 5,
+     "rank": 8293
+    },
+    {
+     "pct": 25,
+     "rank": 41468
+    },
+    {
+     "pct": 50,
+     "rank": 82936
+    },
+    {
+     "pct": 100,
+     "rank": 165873
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 370000,
+    "err": 12,
+    "f": 0.11
+   }
+  },
   {
    "id": 1797498000114,
    "name_ko": "VLF Force 1 V10 Car Hunt Riot",
@@ -238,92 +324,6 @@
     "total": 140000,
     "err": 23,
     "f": 0.75
-   }
-  },
-  {
-   "id": 1799226000790,
-   "name_ko": "Overclock Showcase",
-   "name_zh": "Overclock Showcase",
-   "name_en": "Overclock Showcase",
-   "status": "active",
-   "ends_at": 1799226000,
-   "total": 118273,
-   "created_at": "2026-12-14T06:48:45+00:00",
-   "updated_at": "2026-12-14T06:48:45+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 1182
-    },
-    {
-     "pct": 10,
-     "rank": 11827
-    },
-    {
-     "pct": 20,
-     "rank": 23654
-    },
-    {
-     "pct": 40,
-     "rank": 47309
-    },
-    {
-     "pct": 60,
-     "rank": 70963
-    },
-    {
-     "pct": 80,
-     "rank": 94618
-    },
-    {
-     "pct": 100,
-     "rank": 118273
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 490000,
-    "err": 12,
-    "f": 0.08
-   }
-  },
-  {
-   "id": 1799312400287,
-   "name_ko": "Legend Pass Showcase",
-   "name_zh": "Legend Pass Showcase",
-   "name_en": "Legend Pass Showcase",
-   "status": "active",
-   "ends_at": 1799312400,
-   "total": 145242,
-   "created_at": "2026-12-14T06:46:59+00:00",
-   "updated_at": "2026-12-14T06:46:59+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 1452
-    },
-    {
-     "pct": 5,
-     "rank": 7262
-    },
-    {
-     "pct": 25,
-     "rank": 36310
-    },
-    {
-     "pct": 50,
-     "rank": 72621
-    },
-    {
-     "pct": 100,
-     "rank": 145242
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 370000,
-    "err": 12,
-    "f": 0.07
    }
   },
   {
