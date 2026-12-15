@@ -16,7 +16,10 @@ function gkGet(u, n) {
   return fetch(u, { cache: "no-store" }).then(r => { if (!r.ok) { const e = new Error(u + " " + r.status); e.st = r.status; throw e; } return r.text(); })
     .catch(e => { if (n >= 3 || (e.st && e.st < 500)) throw e; return new Promise(z => setTimeout(z, 1500)).then(() => gkGet(u, n + 1)); });
 }
-window.__GK = { d: gkGet("data.json"), h: gkGet("hist_live.json").catch(() => null) };
+/* 과거 기록(hist_old.json)은 기기에 저장본이 없을 때(처음 보는 기기)만 미리 같이 요청 — hist_live.json이 와야 알 수 있는 지문을 기다리느라 한 박자 늦던 것을 없앰(화면 코드가 지문을 확인하고, 다르면 지문 붙은 주소로 다시 받음) */
+var gkOld = null;
+try { if (!(localStorage.getItem("gk_old_v") && localStorage.getItem("gk_old"))) gkOld = gkGet("hist_old.json").catch(function () { return null; }); } catch (e) {}
+window.__GK = { d: gkGet("data.json"), h: gkGet("hist_live.json").catch(() => null), o: gkOld };
 window.__GK.d.catch(() => {});</script>
 <style>
   :root {
@@ -753,10 +756,18 @@ const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return
              set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 let curD = null, curH = null;                      // 지금 화면에 쓴 자료(data 글자, 기록 지문)
 // 기록 = hist_live.json(진행 중·최근 끝난 대회, 매번 받음) + hist_old.json(과거 대회, 지문이 같으면 기기 저장본 그대로 = 다시 안 받음)
-function oldHist(ver) {                            // 과거 기록 글자: 기기에 같은 지문이 있으면 그것, 없으면 지문 붙은 주소로 받음(브라우저 캐시도 씀)
+function sha10(t) {                                // crawl.py의 지문(sha1 앞 10자리)과 같은 값
+  return crypto.subtle.digest("SHA-1", new TextEncoder().encode(t))
+    .then(b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 10));
+}
+function oldHist(ver) {                            // 과거 기록 글자: 기기에 같은 지문이 있으면 그것, 미리 받아 둔 것이 지문과 맞으면 그것, 아니면 지문 붙은 주소로 받음(브라우저 캐시도 씀)
   if (LS.get("gk_old_v") === ver && LS.get("gk_old")) return Promise.resolve(LS.get("gk_old"));
-  return fetch("hist_old.json?v=" + ver).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(t => { LS.set("gk_old", t); LS.set("gk_old_v", ver); return t; });
+  const pre = window.__GK && window.__GK.o;
+  if (window.__GK) window.__GK.o = null;           // 미리 받은 것은 한 번만 씀
+  const save = t => { LS.set("gk_old", t); LS.set("gk_old_v", ver); return t; };
+  const fetchV = () => fetch("hist_old.json?v=" + ver).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(save);
+  if (!pre || !(window.crypto && crypto.subtle)) return fetchV();
+  return pre.then(t => (t ? sha10(t).then(h => (h === ver ? save(t) : null)) : null)).catch(() => null).then(t => t || fetchV());
 }
 function histOf(liveText) {                        // → {key, live, old} 또는 null. 옛 방식(hist_live.json 없음)이면 {key, full: history.json 전체}
   if (!liveText) return fetch("history.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null)
@@ -817,7 +828,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 // 새 판 확인(2026-12-14, 가계부·항공권과 같음): docs/version.txt(tools/stamp_version.py가 씀)가 이 파일의 판(GK_B)과 다르면 옛 파일
 // (폰이 복원한 탭·브라우저 캐시)이므로 파일을 새로 받아 새로고침. 그래프 창이 열려 있거나 편집 모드면 건너뜀(다음에 다시 볼 때 확인),
 // 같은 판으로는 한 번만(무한 새로고침 없음), 30초 안 반복 확인은 건너뜀. 판 번호는 index.html을 고친 뒤 stamp_version.py로 바꿈
-const GK_B = "9ef76d7a";
+const GK_B = "ee06efbb";
 let vck = 0;
 function verCheck() {
   if (location.protocol === "file:" || !/^[0-9a-f]{8}$/.test(GK_B) || Date.now() - vck < 30000) return;
