@@ -462,6 +462,10 @@ def main():
     aliases = load_json(ALIAS_PATH, [])
     aliased = apply_aliases(events, aliases)
     shifted, parked = merge_shifted_ends(events, history, {a["from"] for a in aliases} | {a["to"] for a in aliases})
+    carried = [dict(f, id=t_id) for f in tier_fixes for f_id, t_id in shifted if f["id"] == f_id]
+    if carried:                                          # 종료 시각이 바뀌어 id가 달라져도 % 구간 고침(tier_overrides.json)을 새 id에 이어 줌
+        tier_fixes += carried
+        fix_tiers(events + list(dc_snaps or []), carried)
     warn_shifted_ends(events, {a["from"] for a in aliases})
     if aliased:
         print(f"같은 대회로 합친 카드: {len(aliased)}개")
