@@ -17,15 +17,35 @@ def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True, encoding="utf-8")
 
 
+def blobs(shas):
+    """커밋마다 docs/data.json 내용을 git 한 번(cat-file --batch)으로 받음. 없으면 None."""
+    req = "".join(f"{sha}:docs/data.json\n" for sha, _ in shas).encode()
+    out = subprocess.run(["git", "-C", str(ROOT), "cat-file", "--batch"], input=req, capture_output=True, check=True).stdout
+    res, i = [], 0
+    for _ in shas:
+        j = out.index(b"\n", i)
+        head = out[i:j].split()
+        if len(head) < 3 or head[1] != b"blob":   # "… missing" 등
+            res.append(None)
+            i = j + 1
+            continue
+        n = int(head[2])
+        res.append(out[j + 1:j + 1 + n].decode("utf-8"))
+        i = j + 1 + n + 1
+    return res
+
+
 def main():
     shas = git("log", "--reverse", "--format=%H %ct", "--", "docs/data.json").split("\n")
     shas = [s.split() for s in shas if s.strip()]
     history = {"v": 1, "events": {}}
     added = 0
-    for sha, ct in shas:
+    for (sha, ct), text in zip(shas, blobs(shas)):
         try:
-            data = json.loads(git("show", f"{sha}:docs/data.json"))
-        except (subprocess.CalledProcessError, json.JSONDecodeError):
+            data = json.loads(text) if text is not None else None
+        except json.JSONDecodeError:
+            continue
+        if data is None:
             continue
         for ev in data.get("events", []):
             if add_snapshot(history, ev, fallback_ts=int(ct)):
