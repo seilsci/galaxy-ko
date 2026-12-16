@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-15T09:51:01+00:00",
+ "latest_update": "2026-12-16T02:29:05+00:00",
  "events": [
+  {
+   "id": 1797498000616,
+   "name_ko": "Burst of Speed Bugatti Bolide",
+   "name_zh": "Burst of Speed Bugatti Bolide",
+   "name_en": "Burst of Speed Bugatti Bolide",
+   "status": "active",
+   "ends_at": 1797498000,
+   "total": 3651,
+   "created_at": "2026-12-16T02:29:05+00:00",
+   "updated_at": "2026-12-16T02:29:05+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 36
+    },
+    {
+     "pct": 10,
+     "rank": 365
+    },
+    {
+     "pct": 25,
+     "rank": 912
+    },
+    {
+     "pct": 50,
+     "rank": 1825
+    },
+    {
+     "pct": 75,
+     "rank": 2738
+    },
+    {
+     "pct": 100,
+     "rank": 3651
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 5900,
+    "err": 24,
+    "f": 0.72
+   }
+  },
   {
    "id": 1797552000062,
    "name_ko": "Elite Class A",
@@ -315,49 +358,6 @@
     "total": 370000,
     "err": 12,
     "f": 0.11
-   }
-  },
-  {
-   "id": 1797498000616,
-   "name_ko": "Burst of Speed Bugatti Bolide",
-   "name_zh": "Burst of Speed Bugatti Bolide",
-   "name_en": "Burst of Speed Bugatti Bolide",
-   "status": "active",
-   "ends_at": 1797498000,
-   "total": 3369,
-   "created_at": "2026-12-15T06:58:22+00:00",
-   "updated_at": "2026-12-15T06:58:22+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 33
-    },
-    {
-     "pct": 10,
-     "rank": 336
-    },
-    {
-     "pct": 25,
-     "rank": 842
-    },
-    {
-     "pct": 50,
-     "rank": 1684
-    },
-    {
-     "pct": 75,
-     "rank": 2526
-    },
-    {
-     "pct": 100,
-     "rank": 3369
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 6900,
-    "err": 33,
-    "f": 0.54
    }
   },
   {
