@@ -124,6 +124,9 @@ def main():
             print("사라진 카드:", ", ".join(map(str, gone)))
         if a.keep:
             shutil.copytree(w1, a.keep, dirs_exist_ok=True)
+            for p in (ROOT / "docs").iterdir():   # 화면 파일(index.html·아이콘)도 넣어 screen_test.js로 바로 열리게
+                if p.is_file() and not (Path(a.keep) / "docs" / p.name).exists():
+                    shutil.copy(p, Path(a.keep) / "docs" / p.name)
             print("결과 폴더:", a.keep)
         print("\n모의 실행 OK" if ok else "\n모의 실행 실패")
         sys.exit(0 if ok else 1)

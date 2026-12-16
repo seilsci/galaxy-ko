@@ -27,8 +27,11 @@ from history import expand  # noqa: E402
 
 def load(name, site):
     if site:
-        with urllib.request.urlopen(SITE + name, timeout=30) as r:
-            return json.load(r)
+        try:
+            with urllib.request.urlopen(SITE + name, timeout=30) as r:
+                return json.load(r)
+        except OSError as e:   # URLError 포함
+            sys.exit(f"사이트 자료 받기 실패({SITE + name}): {e}\n→ 이 환경 네트워크가 seilsci.github.io를 막았으면 --site 없이 저장소 자료로 보세요")
     return json.loads((ROOT / "docs" / name).read_text(encoding="utf-8"))
 
 

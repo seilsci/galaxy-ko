@@ -9,6 +9,7 @@ const path = require("path");
 const { chromium } = require("playwright");
 
 const DIR = path.resolve(process.argv[2] || path.join(__dirname, "..", "docs"));
+if (!fs.existsSync(path.join(DIR, "index.html"))) { console.log(`✗ ${DIR}에 index.html 없음(mock_crawl.py --keep 결과면 최신 도구로 다시 만들기)`); process.exit(1); }
 const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".txt": "text/plain", ".png": "image/png", ".svg": "image/svg+xml" };
 
 const server = http.createServer((req, res) => {
