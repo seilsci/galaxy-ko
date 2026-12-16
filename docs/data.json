@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-16T10:01:11+00:00",
+ "latest_update": "2026-12-16T11:15:55+00:00",
  "events": [
+  {
+   "id": 1798362000638,
+   "name_ko": "GEN4 Formula E Tour",
+   "name_zh": "GEN4 Formula E Tour",
+   "name_en": "GEN4 Formula E Tour",
+   "status": "active",
+   "ends_at": 1798362000,
+   "total": 91410,
+   "created_at": "2026-12-16T11:15:55+00:00",
+   "updated_at": "2026-12-16T11:15:55+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 9141
+    },
+    {
+     "pct": 30,
+     "rank": 27423
+    },
+    {
+     "pct": 50,
+     "rank": 45705
+    },
+    {
+     "pct": 75,
+     "rank": 68557
+    },
+    {
+     "pct": 100,
+     "rank": 91410
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 140000,
+    "err": 41,
+    "f": 0.31
+   }
+  },
   {
    "id": 1797552000062,
    "name_ko": "Elite Class A",
@@ -315,45 +354,6 @@
     }
    ],
    "src": "discord"
-  },
-  {
-   "id": 1798362000638,
-   "name_ko": "GEN4 Formula E Tour",
-   "name_zh": "GEN4 Formula E Tour",
-   "name_en": "GEN4 Formula E Tour",
-   "status": "active",
-   "ends_at": 1798362000,
-   "total": 80661,
-   "created_at": "2026-12-15T07:37:53+00:00",
-   "updated_at": "2026-12-15T07:37:53+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 8066
-    },
-    {
-     "pct": 30,
-     "rank": 24198
-    },
-    {
-     "pct": 50,
-     "rank": 40330
-    },
-    {
-     "pct": 75,
-     "rank": 60495
-    },
-    {
-     "pct": 100,
-     "rank": 80661
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 130000,
-    "err": 41,
-    "f": 0.24
-   }
   },
   {
    "id": 1797238800774,
