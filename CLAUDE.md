@@ -10,6 +10,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 | 마감 예측 | notes/03 |
 | 화면(그래프·편집 모드·새로고침·받기 다시 시도·새 판·속도·연월) | notes/04 |
 | 자료 위치 기준 | notes/05 |
+| 시험·문제 진단 도구(언제·사용법·증상별 처방) | notes/07 |
 (notes 06 = 옛 CLAUDE 원문)
 
 ## 방식 (6곳 공통 — 고치면 notes/00 저장소 지도의 6곳 모두)
@@ -32,12 +33,12 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - tools/stamp_version.py: docs/index.html을 고치면 push 전에 실행(판 번호 GK_B·docs/version.txt → 열린 화면이 새 판으로 바뀜, notes/04).
 - .github/workflows/update.yml: 매시 23분 + dispatch로 crawl.py, 바뀌면 "데이터 갱신" 커밋. glossary.json·edits.json push 때도 실행.
 - 고치는 표: bad_points.json(튀는 점)·tier_overrides.json(% 구간)·end_overrides.json(종료 시각, 사용자 값 우선)·edits.json(편집 모드 `?w=7` 이력)·event_aliases.json(잘못 들어온 글 합치기). 같은 이름 새 종료일 글은 merge_shifted_ends로 자동 합치기(notes/01).
-- 데이터 쪽 변경은 crawl.py를 네트워크 없이 모의 실행해 확인(경로를 임시 폴더로, load_*_events를 가짜로).
+- 확인 도구(notes/07): push 전 `bash tools/check.sh`(문법·판 번호·crawl 모의 실행·화면 시험), 따로는 tools/mock_crawl.py·screen_test.js, 진단은 tools/show_event.py·actions_log.sh. crawl.py를 진짜로 돌리지 않음.
 - docs/는 공개 폴더 → 기록은 맨 위 notes/. 새 페이지엔 화면 오류 상자.
 
 ## 지금 (2026-12-16)
 - 12/15 한 일: 6곳 공통 방식 2줄(속도·구조는 6곳 비교, 새 기능은 '같이 멈추는지'로 가름, notes/00 기록).
-- 12/16 한 일: 예상 마감이 지금 인원보다 작게 나오지 않게 함(03).
+- 12/16 한 일: 예상 마감이 지금 인원보다 작게 나오지 않게 함(03). 임시로 짜던 시험·진단을 tools/에 도구로 저장, 언제·사용법은 notes/07.
 
 ## 기록 규칙 (토큰 아끼기, 6곳 공통)
 - 이 파일은 세션마다 통째로 읽힘 → 규칙·지금 상태·색인만(60줄 안). 한 일·이유·수치는 색인의 notes 파일 맨 아래에 `- 날짜(KST): 무엇(사용자 "말")`, 새 주제는 다음 번호 파일 + 색인 한 줄. '지금'은 쌓지 말고 바꿔 씀.
