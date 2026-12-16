@@ -400,6 +400,18 @@ def _combine(shape, sig_shape, prior):
     return _math.exp((w_s * _math.log(shape) + w_p * _math.log(p)) / (w_s + w_p)), (1 / (w_s + w_p)) ** 0.5
 
 
+def _round_total(pred, now):
+    """예상 마감 인원을 유효숫자 2자리로 반올림. 지금 인원보다 작아지면(곡선이 낮게 보거나 반올림으로 내려가면) 안 되므로,
+    그때는 지금 인원 이상이 되도록 유효숫자 3자리에서 올림한다(122,182명 → 123,000명)."""
+    pred = max(pred, now)
+    digits = len(str(int(pred))) - 2
+    total = int(round(pred, -digits)) if digits > 0 else int(pred)
+    if total < now:
+        step = 10 ** max(digits - 1, 0)
+        total = -(-int(now) // step) * step
+    return total
+
+
 def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_days=5, half_life_days=60, min_errs=5, use_names=True):
     """진행 중 대회의 마감 때 총 참가자 수를 예측한다(기록을 바꾸지 않음). events: data.json의 대회 목록.
 
@@ -490,7 +502,6 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
         if len(errs) < min_errs:                           # 비교할 대회가 모자라면 곡선 방식만의 오차(더 보수적)를 씀
             errs = sh_errs
             ws = [1.0] * len(errs)
-        digits = len(str(int(pred))) - 2
-        out[eid] = {"total": int(round(pred, -digits)) if digits > 0 else int(pred),
+        out[eid] = {"total": _round_total(pred, max(now, info["total"] or 0)),
                     "err": max(1, round(_wquantile(errs, ws, 0.75) * 100)), "f": round(f, 2)}
     return out
