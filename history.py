@@ -434,11 +434,14 @@ def _combine(shape, sig_shape, prior):
     return _math.exp((w_s * _math.log(shape) + w_p * _math.log(p)) / (w_s + w_p)), (1 / (w_s + w_p)) ** 0.5
 
 
-def _round_total(pred, now):
-    """예상 마감 인원을 유효숫자 2자리로 반올림. 지금 인원보다 작아지면(곡선이 낮게 보거나 반올림으로 내려가면) 안 되므로,
-    그때는 지금 인원 이상이 되도록 유효숫자 3자리에서 올림한다(122,182명 → 123,000명)."""
+NEAR_END_F = 0.9          # 진행률이 이 이상(마감 직전)이면 예상 마감을 유효숫자 3자리로(2026-12-17 사용자 "세 자리까지 보여줘")
+
+
+def _round_total(pred, now, sig=2):
+    """예상 마감 인원을 유효숫자 sig자리(보통 2, 마감 직전 3)로 반올림. 지금 인원보다 작아지면(곡선이 낮게 보거나 반올림으로 내려가면) 안 되므로,
+    그때는 지금 인원 이상이 되도록 한 자리 더(sig+1) 올림한다(122,182명 → 123,000명)."""
     pred = max(pred, now)
-    digits = len(str(int(pred))) - 2
+    digits = len(str(int(pred))) - sig
     total = int(round(pred, -digits)) if digits > 0 else int(pred)
     if total < now:
         step = 10 ** max(digits - 1, 0)
@@ -539,6 +542,6 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
         if len(errs) < min_errs:                           # 비교할 대회가 모자라면 곡선 방식만의 오차(더 보수적)를 씀
             errs = sh_errs
             ws = [1.0] * len(errs)
-        out[eid] = {"total": _round_total(pred, max(now, info["total"] or 0)),
+        out[eid] = {"total": _round_total(pred, max(now, info["total"] or 0), 3 if f >= NEAR_END_F else 2),
                     "err": max(1, round(_wquantile(errs, ws, 0.75) * 100)), "f": round(f, 2)}
     return out
