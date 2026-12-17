@@ -380,6 +380,7 @@ def _shape_predict(pool, keys, now, f, ref_ts, half, use_names=True):
 
 RATE_WIN = 24 * 3600      # 최근 속도: 마지막 24시간(그 안에 점이 없으면 가장 가까운 앞 점부터)
 TAIL_CUT = 0.001          # 막판 배수를 배울 때 최댓값의 99.9%에 닿은 뒤(끝난 뒤 평평한 꼬리)는 자름(2026-12-17)
+SAME_SRC_F = 0.8          # 진행률 이 이상이면 막판 배수를 같은 서버(글로벌=디스코드) 대회에서 배움(3개 이상일 때)
 RATE_W = 0.75             # 곡선 예측과 '최근 속도' 예측을 로그 눈금에서 섞을 때 속도 쪽 가중(2026-12-17 시간순 시험으로 정함)
 
 
@@ -402,13 +403,16 @@ def _rate_mult(o, f):
     return (o["fin"] - _at(o["rows"], t)) / (r * rem)
 
 
-def _curve_predict(pool, keys, now, f, ref_ts, half, rate, rem, use_names=True):
+def _curve_predict(pool, keys, now, f, ref_ts, half, rate, rem, use_names=True, src=None):
     """곡선 예측에 그 대회 자신의 최근 속도 예측(지금 + 속도 × 남은 시간 × 지난 대회들의 막판 배수 중앙값)을 섞는다.
     시간순 시험(2026-12-17, 진행률 10~97%)에서 곡선만 쓸 때보다 75% 지점 오차·최대 오차가 모두 줄어듦. 속도를 못 구하면 곡선만."""
     shape = _shape_predict(pool, keys, now, f, ref_ts, half, use_names)
     if not shape or not rate or rate <= 0 or rem <= 0:
         return shape
-    ms = [m for m in (_rate_mult(o, f) for o in pool) if m is not None]
+    same_src = [o for o in pool if o.get("src") == src] if f >= SAME_SRC_F else []   # 마감 직전 배수는 같은 서버 대회에서 먼저(글로벌은 막판 급증이 중국 서버보다 큼, 2026-12-17). 초반은 글로벌 표본이 적어 전체
+    ms = [m for m in (_rate_mult(o, f) for o in same_src) if m is not None]
+    if len(ms) < 3:
+        ms = [m for m in (_rate_mult(o, f) for o in pool) if m is not None]
     if len(ms) < 3:
         return shape
     by_rate = now + rate * rem * _wquantile(ms, [1.0] * len(ms))
@@ -481,7 +485,7 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
             continue
         eid = str(e["id"]); keys = name_keys(e)
         if e.get("status") == "active" and e.get("ends_at") and e["ends_at"] > now_ts:
-            live[eid] = {"end": e["ends_at"], "start": ep(e.get("created_at")), "total": e.get("total"), "ts": ep(e.get("updated_at")), "keys": keys}
+            live[eid] = {"end": e["ends_at"], "start": ep(e.get("created_at")), "total": e.get("total"), "ts": ep(e.get("updated_at")), "keys": keys, "src": e.get("src")}
         elif e.get("status") == "finished" and (e.get("total") or 0) > 0:
             rows = [(r[0], r[1]) for r in expand(history["events"].get(eid) or []) if (r[1] or 0) > 0]
             t_end = rows[-1][0] if rows else (e.get("ends_at") or ep(e.get("updated_at")))
@@ -491,13 +495,13 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
             if len(rows) >= min_train_points and rows[-1][0] - rows[0][0] >= min_train_days * 86400:
                 mx = max(r[1] for r in rows)                 # 막판 배수용: 최댓값의 99.9%에 처음 닿은 때를 실제 종료로 보고 그 뒤 꼬리를 자름
                 cut = rows[:next(i for i, r in enumerate(rows) if r[1] >= mx * (1 - TAIL_CUT)) + 1]
-                train.append({"id": eid, "rows": rows, "t0": rows[0][0], "t1": rows[-1][0], "fin": rows[-1][1], "keys": keys,
+                train.append({"id": eid, "rows": rows, "t0": rows[0][0], "t1": rows[-1][0], "fin": rows[-1][1], "keys": keys, "src": e.get("src"),
                               "cut": {"rows": cut, "t0": cut[0][0], "t1": cut[-1][0], "fin": cut[-1][1]}})
     train.sort(key=lambda o: o["t1"])
     finals.sort(key=lambda x: x[0])
 
-    def estimate(pool, fin_pool, keys, now, f, ref_ts, sig_shape, rate, rem):
-        shape = _curve_predict(pool, keys, now, f, ref_ts, half, rate, rem, use_names)
+    def estimate(pool, fin_pool, keys, now, f, ref_ts, sig_shape, rate, rem, src):
+        shape = _curve_predict(pool, keys, now, f, ref_ts, half, rate, rem, use_names, src)
         if not shape:
             return None
         return _combine(shape, sig_shape, _prior(fin_pool, keys, ref_ts, half) if use_names else None)[0]
@@ -523,13 +527,13 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
         for i, o in enumerate(train):
             if i < 4:
                 continue
-            p = _curve_predict(train[:i], o["keys"], _at(o["rows"], at_f(o)), f, o["t1"], half, _rate_at(o["rows"], at_f(o)), o["t1"] - at_f(o), use_names)
+            p = _curve_predict(train[:i], o["keys"], _at(o["rows"], at_f(o)), f, o["t1"], half, _rate_at(o["rows"], at_f(o)), o["t1"] - at_f(o), use_names, o["src"])
             if p:
                 sh_errs.append(abs(p - o["fin"]) / o["fin"])
         if len(sh_errs) < min_errs:
             continue
         sig_shape = max(0.03, sorted(sh_errs)[int(len(sh_errs) * 0.75)] / 1.15)
-        pred = estimate(train, finals, info["keys"], now, f, now_ts, sig_shape, rate, rem)
+        pred = estimate(train, finals, info["keys"], now, f, now_ts, sig_shape, rate, rem, info["src"])
         if not pred:
             continue
         # 전체 방식(이름 우선 + 기준값 섞기)의 시간순 오차 → 표시할 ±
@@ -542,7 +546,7 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
             fin_before = [x for x in finals if x[0] < o["t1"]]
             if bool(use_names and _prior(fin_before, o["keys"], o["t1"], half)) != has_prior:
                 continue
-            p = estimate(train[:i], fin_before, o["keys"], _at(o["rows"], at_f(o)), f, o["t1"], sig_shape, _rate_at(o["rows"], at_f(o)), o["t1"] - at_f(o))
+            p = estimate(train[:i], fin_before, o["keys"], _at(o["rows"], at_f(o)), f, o["t1"], sig_shape, _rate_at(o["rows"], at_f(o)), o["t1"] - at_f(o), o["src"])
             if p:
                 errs.append(abs(p - o["fin"]) / o["fin"]); ws.append(0.5 ** (max(now_ts - o["t1"], 0) / half))
         if len(errs) < min_errs:                           # 비교할 대회가 모자라면 곡선 방식만의 오차(더 보수적)를 씀
