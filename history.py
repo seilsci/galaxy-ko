@@ -378,6 +378,40 @@ def _shape_predict(pool, keys, now, f, ref_ts, half, use_names=True):
     return now / _wquantile(ratios, ws)
 
 
+RATE_WIN = 24 * 3600      # 최근 속도: 마지막 24시간(그 안에 점이 없으면 가장 가까운 앞 점부터)
+RATE_W = 0.75             # 곡선 예측과 '최근 속도' 예측을 로그 눈금에서 섞을 때 속도 쪽 가중(2026-12-17 시간순 시험으로 정함)
+
+
+def _rate_at(rows, t):
+    """t 시점까지 최근 24시간의 시간당 증가(초 단위). 구간이 1시간 미만이면 None."""
+    prev = [r for r in rows if r[0] <= t - RATE_WIN]
+    p = prev[-1] if prev else rows[0]
+    dt = min(t, rows[-1][0]) - p[0] if t >= rows[0][0] else 0
+    return (_at(rows, t) - p[1]) / dt if dt > 3600 else None
+
+
+def _rate_mult(o, f):
+    """지난 대회 o에서 진행률 f 이후 실제 증가 ÷ (그때 속도 × 남은 시간). 막판에 몰리면 1보다 큼."""
+    t = o["t0"] + f * (o["t1"] - o["t0"])
+    r, rem = _rate_at(o["rows"], t), o["t1"] - t
+    if not r or r <= 0 or rem <= 0:
+        return None
+    return (o["fin"] - _at(o["rows"], t)) / (r * rem)
+
+
+def _curve_predict(pool, keys, now, f, ref_ts, half, rate, rem, use_names=True):
+    """곡선 예측에 그 대회 자신의 최근 속도 예측(지금 + 속도 × 남은 시간 × 지난 대회들의 막판 배수 중앙값)을 섞는다.
+    시간순 시험(2026-12-17, 진행률 10~97%)에서 곡선만 쓸 때보다 75% 지점 오차·최대 오차가 모두 줄어듦. 속도를 못 구하면 곡선만."""
+    shape = _shape_predict(pool, keys, now, f, ref_ts, half, use_names)
+    if not shape or not rate or rate <= 0 or rem <= 0:
+        return shape
+    ms = [m for m in (_rate_mult(o, f) for o in pool) if m is not None]
+    if len(ms) < 3:
+        return shape
+    by_rate = now + rate * rem * _wquantile(ms, [1.0] * len(ms))
+    return _math.exp((1 - RATE_W) * _math.log(shape) + RATE_W * _math.log(by_rate))
+
+
 def _prior(finals, keys, ref_ts, half):
     """같은 이름 지난 대회들의 최종 인원 → (중앙값, 로그 표준편차 추정, 개수). 이름이 같은 게 없으면 None."""
     peers = [(t, tot) for (t, tot, ks) in finals if keys and (ks & keys) and t < ref_ts and tot > 0]
@@ -420,6 +454,7 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
        참고 대회 수 k=clamp(√모수,3,8), 오래된 대회일수록 가중치를 줄이는 가중 중앙값(60일마다 절반).
     2) 같은 이름 지난 대회의 **최종 인원**(곡선이 없어도 됨)을 기준값으로 두고, 곡선 예측과 로그 눈금에서 역분산 가중으로 섞는다
        → 같은 이름 대회의 최종 인원이 일정할수록 기준값을 더 믿고, 진행률이 높아져 곡선이 정확해지면 곡선을 더 믿는다.
+    1-1) 그 대회 자신의 최근 24시간 속도로 남은 시간 증가를 구한 예측(막판 몰림은 지난 대회 배수로 반영)을 곡선 예측과 섞는다(속도 쪽 75%, `_curve_predict`).
     3) 오차(err)는 시간순 시험(그 대회보다 먼저 끝난 대회만 사용)의 최신 가중 **75% 지점**. 같은 방식(이름 우선·기준값 섞기)으로 시험한다.
     반환: {id(str): {"total": 예측(유효숫자 2자리), "err": 오차 %, "f": 진행률}}
     """
@@ -452,8 +487,8 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
     train.sort(key=lambda o: o["t1"])
     finals.sort(key=lambda x: x[0])
 
-    def estimate(pool, fin_pool, keys, now, f, ref_ts, sig_shape):
-        shape = _shape_predict(pool, keys, now, f, ref_ts, half, use_names)
+    def estimate(pool, fin_pool, keys, now, f, ref_ts, sig_shape, rate, rem):
+        shape = _curve_predict(pool, keys, now, f, ref_ts, half, rate, rem, use_names)
         if not shape:
             return None
         return _combine(shape, sig_shape, _prior(fin_pool, keys, ref_ts, half) if use_names else None)[0]
@@ -472,18 +507,20 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
             continue
         t0 = min(starts)
         f = min(max((cur_ts - t0) / (info["end"] - t0), 0.0), 0.99)
+        rate, rem = (_rate_at(rows, cur_ts) if len(rows) >= 2 else None), info["end"] - cur_ts
+        at_f = lambda o: o["t0"] + f * (o["t1"] - o["t0"])   # 시험 대회의 같은 진행률 시각
         # 곡선 방식만의 시간순 오차(섞을 때의 곡선 쪽 불확실성)
         sh_errs = []
         for i, o in enumerate(train):
             if i < 4:
                 continue
-            p = _shape_predict(train[:i], o["keys"], _at(o["rows"], o["t0"] + f * (o["t1"] - o["t0"])), f, o["t1"], half, use_names)
+            p = _curve_predict(train[:i], o["keys"], _at(o["rows"], at_f(o)), f, o["t1"], half, _rate_at(o["rows"], at_f(o)), o["t1"] - at_f(o), use_names)
             if p:
                 sh_errs.append(abs(p - o["fin"]) / o["fin"])
         if len(sh_errs) < min_errs:
             continue
         sig_shape = max(0.03, sorted(sh_errs)[int(len(sh_errs) * 0.75)] / 1.15)
-        pred = estimate(train, finals, info["keys"], now, f, now_ts, sig_shape)
+        pred = estimate(train, finals, info["keys"], now, f, now_ts, sig_shape, rate, rem)
         if not pred:
             continue
         # 전체 방식(이름 우선 + 기준값 섞기)의 시간순 오차 → 표시할 ±
@@ -496,7 +533,7 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
             fin_before = [x for x in finals if x[0] < o["t1"]]
             if bool(use_names and _prior(fin_before, o["keys"], o["t1"], half)) != has_prior:
                 continue
-            p = estimate(train[:i], fin_before, o["keys"], _at(o["rows"], o["t0"] + f * (o["t1"] - o["t0"])), f, o["t1"], sig_shape)
+            p = estimate(train[:i], fin_before, o["keys"], _at(o["rows"], at_f(o)), f, o["t1"], sig_shape, _rate_at(o["rows"], at_f(o)), o["t1"] - at_f(o))
             if p:
                 errs.append(abs(p - o["fin"]) / o["fin"]); ws.append(0.5 ** (max(now_ts - o["t1"], 0) / half))
         if len(errs) < min_errs:                           # 비교할 대회가 모자라면 곡선 방식만의 오차(더 보수적)를 씀
