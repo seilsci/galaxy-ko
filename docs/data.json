@@ -119,8 +119,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 370000,
-    "err": 14,
+    "total": 390000,
+    "err": 15,
     "f": 0.2
    }
   },
@@ -159,7 +159,7 @@
    "src": "discord",
    "forecast": {
     "total": 370000,
-    "err": 14,
+    "err": 15,
     "f": 0.19
    }
   },
@@ -272,8 +272,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 55000,
-    "err": 20,
+    "total": 56000,
+    "err": 13,
     "f": 0.85
    }
   },
@@ -311,8 +311,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 150000,
-    "err": 34,
+    "total": 170000,
+    "err": 26,
     "f": 0.31
    }
   },
