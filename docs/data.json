@@ -39,8 +39,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 51000,
-    "err": 4,
+    "total": 50000,
+    "err": 6,
     "f": 0.97
    }
   },
@@ -82,8 +82,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 4900,
-    "err": 11,
+    "total": 4400,
+    "err": 14,
     "f": 0.95
    }
   },
@@ -196,8 +196,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 57000,
-    "err": 18,
+    "total": 55000,
+    "err": 20,
     "f": 0.85
    }
   },
@@ -235,8 +235,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 140000,
-    "err": 41,
+    "total": 150000,
+    "err": 34,
     "f": 0.31
    }
   },
@@ -282,8 +282,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 460000,
-    "err": 12,
+    "total": 390000,
+    "err": 15,
     "f": 0.16
    }
   },
@@ -322,7 +322,7 @@
    "src": "discord",
    "forecast": {
     "total": 370000,
-    "err": 12,
+    "err": 14,
     "f": 0.15
    }
   },
