@@ -380,6 +380,7 @@ def _shape_predict(pool, keys, now, f, ref_ts, half, use_names=True):
 
 RATE_WIN = 24 * 3600      # 최근 속도: 마지막 24시간(그 안에 점이 없으면 가장 가까운 앞 점부터)
 TAIL_CUT = 0.001          # 막판 배수를 배울 때 최댓값의 99.9%에 닿은 뒤(끝난 뒤 평평한 꼬리)는 자름(2026-12-17)
+SCALE_BAND = 3            # 막판 배수는 지금 인원의 1/3~3배 대회에서(3개 이상일 때, 없으면 전체). 시험: 막판 3.5→3.3%, 중반 그대로
 SAME_SRC_F = 0.8          # 진행률 이 이상이면 막판 배수를 같은 서버(글로벌=디스코드) 대회에서 배움(3개 이상일 때)
 RATE_END_F, RATE_W_END = 0.85, 0.9   # 진행률 85%↑는 속도 쪽 90%(시험: 막판 75% 오차 3.8→3.5%, Bugatti 12:13 재현 4,392→4,303 vs 실제 약 4,286, 2026-12-17)
 RATE_W = 0.75             # 곡선 예측과 '최근 속도' 예측을 로그 눈금에서 섞을 때 속도 쪽 가중(2026-12-17 시간순 시험으로 정함)
@@ -410,10 +411,15 @@ def _curve_predict(pool, keys, now, f, ref_ts, half, rate, rem, use_names=True, 
     shape = _shape_predict(pool, keys, now, f, ref_ts, half, use_names)
     if not shape or not rate or rate <= 0 or rem <= 0:
         return shape
-    same_src = [o for o in pool if o.get("src") == src] if f >= SAME_SRC_F else []   # 마감 직전 배수는 같은 서버 대회에서 먼저(글로벌은 막판 급증이 중국 서버보다 큼, 2026-12-17). 초반은 글로벌 표본이 적어 전체
-    ms = [m for m in (_rate_mult(o, f) for o in same_src) if m is not None]
-    if len(ms) < 3:
-        ms = [m for m in (_rate_mult(o, f) for o in pool) if m is not None]
+    ok = [o for o in pool if _rate_mult(o, f) is not None]
+    size = lambda o: _at(o.get("cut", o)["rows"], o.get("cut", o)["t0"] + f * (o.get("cut", o)["t1"] - o.get("cut", o)["t0"]))
+    near = [o for o in ok if 1 / SCALE_BAND <= size(o) / now <= SCALE_BAND]   # 규모가 3배 넘게 다른 대회의 배수는 안 씀(작은 대회 배수를 큰 대회에 쓰지 않음, 사용자 2026-12-17)
+    if len(near) >= 3:
+        ok = near
+    same_src = [o for o in ok if o.get("src") == src] if f >= SAME_SRC_F else []   # 마감 직전은 같은 서버(글로벌) 대회 먼저(막판 급증이 더 큼). 초반은 글로벌 표본이 적어 전체
+    if len(same_src) >= 3:
+        ok = same_src
+    ms = [_rate_mult(o, f) for o in ok]
     if len(ms) < 3:
         return shape
     by_rate = now + rate * rem * _wquantile(ms, [1.0] * len(ms))
