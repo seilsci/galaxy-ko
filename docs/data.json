@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-17T01:03:57+00:00",
+ "latest_update": "2026-12-17T01:15:06+00:00",
  "events": [
+  {
+   "id": 1797498000114,
+   "name_ko": "VLF Force 1 V10 Car Hunt Riot",
+   "name_zh": "VLF Force 1 V10 Car Hunt Riot",
+   "name_en": "VLF Force 1 V10 Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1797498000,
+   "total": 47954,
+   "created_at": "2026-12-17T01:15:06+00:00",
+   "updated_at": "2026-12-17T01:15:06+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 479
+    },
+    {
+     "pct": 5,
+     "rank": 2397
+    },
+    {
+     "pct": 25,
+     "rank": 11988
+    },
+    {
+     "pct": 50,
+     "rank": 23977
+    },
+    {
+     "pct": 75,
+     "rank": 35965
+    },
+    {
+     "pct": 100,
+     "rank": 47954
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 51000,
+    "err": 11,
+    "f": 0.93
+   }
+  },
   {
    "id": 1797811200733,
    "name_ko": "Weekly Competition",
@@ -316,49 +359,6 @@
     }
    ],
    "src": "discord"
-  },
-  {
-   "id": 1797498000114,
-   "name_ko": "VLF Force 1 V10 Car Hunt Riot",
-   "name_zh": "VLF Force 1 V10 Car Hunt Riot",
-   "name_en": "VLF Force 1 V10 Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1797498000,
-   "total": 42526,
-   "created_at": "2026-12-16T06:05:21+00:00",
-   "updated_at": "2026-12-16T06:05:21+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 425
-    },
-    {
-     "pct": 5,
-     "rank": 2126
-    },
-    {
-     "pct": 25,
-     "rank": 10631
-    },
-    {
-     "pct": 50,
-     "rank": 21263
-    },
-    {
-     "pct": 75,
-     "rank": 31894
-    },
-    {
-     "pct": 100,
-     "rank": 42526
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 51000,
-    "err": 21,
-    "f": 0.77
-   }
   },
   {
    "id": 1797325200433,
