@@ -379,6 +379,7 @@ def _shape_predict(pool, keys, now, f, ref_ts, half, use_names=True):
 
 
 RATE_WIN = 24 * 3600      # 최근 속도: 마지막 24시간(그 안에 점이 없으면 가장 가까운 앞 점부터)
+TAIL_CUT = 0.001          # 막판 배수를 배울 때 최댓값의 99.9%에 닿은 뒤(끝난 뒤 평평한 꼬리)는 자름(2026-12-17)
 RATE_W = 0.75             # 곡선 예측과 '최근 속도' 예측을 로그 눈금에서 섞을 때 속도 쪽 가중(2026-12-17 시간순 시험으로 정함)
 
 
@@ -391,7 +392,9 @@ def _rate_at(rows, t):
 
 
 def _rate_mult(o, f):
-    """지난 대회 o에서 진행률 f 이후 실제 증가 ÷ (그때 속도 × 남은 시간). 막판에 몰리면 1보다 큼."""
+    """지난 대회 o에서 진행률 f 이후 실제 증가 ÷ (그때 속도 × 남은 시간). 막판에 몰리면 1보다 큼.
+    o["cut"](끝난 뒤 같은 값이 이어지는 꼬리를 자른 기록)이 있으면 그것으로 계산(중국 서버 기록은 종료 뒤에도 찍혀 배수가 0 근처로 나왔음)."""
+    o = o.get("cut", o)
     t = o["t0"] + f * (o["t1"] - o["t0"])
     r, rem = _rate_at(o["rows"], t), o["t1"] - t
     if not r or r <= 0 or rem <= 0:
@@ -486,7 +489,10 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
                 continue
             finals.append((t_end, e["total"], keys))
             if len(rows) >= min_train_points and rows[-1][0] - rows[0][0] >= min_train_days * 86400:
-                train.append({"id": eid, "rows": rows, "t0": rows[0][0], "t1": rows[-1][0], "fin": rows[-1][1], "keys": keys})
+                mx = max(r[1] for r in rows)                 # 막판 배수용: 최댓값의 99.9%에 처음 닿은 때를 실제 종료로 보고 그 뒤 꼬리를 자름
+                cut = rows[:next(i for i, r in enumerate(rows) if r[1] >= mx * (1 - TAIL_CUT)) + 1]
+                train.append({"id": eid, "rows": rows, "t0": rows[0][0], "t1": rows[-1][0], "fin": rows[-1][1], "keys": keys,
+                              "cut": {"rows": cut, "t0": cut[0][0], "t1": cut[-1][0], "fin": cut[-1][1]}})
     train.sort(key=lambda o: o["t1"])
     finals.sort(key=lambda x: x[0])
 
