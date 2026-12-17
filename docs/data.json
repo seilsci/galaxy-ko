@@ -119,8 +119,8 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 390000,
-    "err": 15,
+    "total": 380000,
+    "err": 14,
     "f": 0.2
    }
   },
@@ -272,7 +272,7 @@
    ],
    "src": "discord",
    "forecast": {
-    "total": 56000,
+    "total": 55000,
     "err": 12,
     "f": 0.85
    }
