@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-17T07:21:53+00:00",
+ "latest_update": "2026-12-17T08:23:00+00:00",
  "events": [
+  {
+   "id": 1797498000114,
+   "name_ko": "VLF Force 1 V10 Car Hunt Riot",
+   "name_zh": "VLF Force 1 V10 Car Hunt Riot",
+   "name_en": "VLF Force 1 V10 Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1797498000,
+   "total": 49783,
+   "created_at": "2026-12-17T08:23:00+00:00",
+   "updated_at": "2026-12-17T08:23:00+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 497
+    },
+    {
+     "pct": 5,
+     "rank": 2489
+    },
+    {
+     "pct": 25,
+     "rank": 12445
+    },
+    {
+     "pct": 50,
+     "rank": 24891
+    },
+    {
+     "pct": 75,
+     "rank": 37337
+    },
+    {
+     "pct": 100,
+     "rank": 49783
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 50100,
+    "err": 3,
+    "f": 0.99
+   }
+  },
   {
    "id": 1799226000790,
    "name_ko": "Overclock Showcase",
@@ -85,49 +128,6 @@
     "total": 370000,
     "err": 14,
     "f": 0.19
-   }
-  },
-  {
-   "id": 1797498000114,
-   "name_ko": "VLF Force 1 V10 Car Hunt Riot",
-   "name_zh": "VLF Force 1 V10 Car Hunt Riot",
-   "name_en": "VLF Force 1 V10 Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1797498000,
-   "total": 49059,
-   "created_at": "2026-12-17T05:49:58+00:00",
-   "updated_at": "2026-12-17T05:49:58+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 490
-    },
-    {
-     "pct": 5,
-     "rank": 2452
-    },
-    {
-     "pct": 25,
-     "rank": 12264
-    },
-    {
-     "pct": 50,
-     "rank": 24529
-    },
-    {
-     "pct": 75,
-     "rank": 36794
-    },
-    {
-     "pct": 100,
-     "rank": 49059
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 50100,
-    "err": 6,
-    "f": 0.97
    }
   },
   {
