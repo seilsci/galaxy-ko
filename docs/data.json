@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-17T08:23:00+00:00",
+ "latest_update": "2026-12-17T08:30:57+00:00",
  "events": [
+  {
+   "id": 1797498000616,
+   "name_ko": "Burst of Speed Bugatti Bolide",
+   "name_zh": "Burst of Speed Bugatti Bolide",
+   "name_en": "Burst of Speed Bugatti Bolide",
+   "status": "active",
+   "ends_at": 1797498000,
+   "total": 4268,
+   "created_at": "2026-12-17T08:30:57+00:00",
+   "updated_at": "2026-12-17T08:30:57+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 42
+    },
+    {
+     "pct": 10,
+     "rank": 426
+    },
+    {
+     "pct": 25,
+     "rank": 1067
+    },
+    {
+     "pct": 50,
+     "rank": 2134
+    },
+    {
+     "pct": 75,
+     "rank": 3201
+    },
+    {
+     "pct": 100,
+     "rank": 4268
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 4310,
+    "err": 3,
+    "f": 0.99
+   }
+  },
   {
    "id": 1797498000114,
    "name_ko": "VLF Force 1 V10 Car Hunt Riot",
@@ -128,49 +171,6 @@
     "total": 370000,
     "err": 14,
     "f": 0.19
-   }
-  },
-  {
-   "id": 1797498000616,
-   "name_ko": "Burst of Speed Bugatti Bolide",
-   "name_zh": "Burst of Speed Bugatti Bolide",
-   "name_en": "Burst of Speed Bugatti Bolide",
-   "status": "active",
-   "ends_at": 1797498000,
-   "total": 4110,
-   "created_at": "2026-12-17T03:13:09+00:00",
-   "updated_at": "2026-12-17T03:13:09+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 41
-    },
-    {
-     "pct": 10,
-     "rank": 411
-    },
-    {
-     "pct": 25,
-     "rank": 1027
-    },
-    {
-     "pct": 50,
-     "rank": 2055
-    },
-    {
-     "pct": 75,
-     "rank": 3082
-    },
-    {
-     "pct": 100,
-     "rank": 4110
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 4390,
-    "err": 14,
-    "f": 0.95
    }
   },
   {
