@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-17T08:30:57+00:00",
+ "latest_update": "2026-12-17T10:30:57+00:00",
  "events": [
+  {
+   "id": 1797552000062,
+   "name_ko": "Elite Class A",
+   "name_zh": "Elite Class A",
+   "name_en": "Elite Class A",
+   "status": "active",
+   "ends_at": 1797552000,
+   "total": 52136,
+   "created_at": "2026-12-17T10:30:57+00:00",
+   "updated_at": "2026-12-17T10:30:57+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 521
+    },
+    {
+     "pct": 5,
+     "rank": 2606
+    },
+    {
+     "pct": 10,
+     "rank": 5213
+    },
+    {
+     "pct": 15,
+     "rank": 7820
+    },
+    {
+     "pct": 20,
+     "rank": 10427
+    },
+    {
+     "pct": 25,
+     "rank": 13034
+    },
+    {
+     "pct": 50,
+     "rank": 26068
+    },
+    {
+     "pct": 75,
+     "rank": 39102
+    },
+    {
+     "pct": 100,
+     "rank": 52136
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 58200,
+    "err": 5,
+    "f": 0.91
+   }
+  },
   {
    "id": 1797498000616,
    "name_ko": "Burst of Speed Bugatti Bolide",
@@ -220,61 +275,6 @@
     "total": 120000,
     "err": 12,
     "f": 0.0
-   }
-  },
-  {
-   "id": 1797552000062,
-   "name_ko": "Elite Class A",
-   "name_zh": "Elite Class A",
-   "name_en": "Elite Class A",
-   "status": "active",
-   "ends_at": 1797552000,
-   "total": 50332,
-   "created_at": "2026-12-17T00:28:01+00:00",
-   "updated_at": "2026-12-17T00:28:01+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 503
-    },
-    {
-     "pct": 5,
-     "rank": 2516
-    },
-    {
-     "pct": 10,
-     "rank": 5033
-    },
-    {
-     "pct": 15,
-     "rank": 7549
-    },
-    {
-     "pct": 20,
-     "rank": 10066
-    },
-    {
-     "pct": 25,
-     "rank": 12583
-    },
-    {
-     "pct": 50,
-     "rank": 25166
-    },
-    {
-     "pct": 75,
-     "rank": 37749
-    },
-    {
-     "pct": 100,
-     "rank": 50332
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 55000,
-    "err": 12,
-    "f": 0.85
    }
   },
   {
