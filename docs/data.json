@@ -6,7 +6,7 @@
    "name_ko": "Burst of Speed Bugatti Bolide",
    "name_zh": "Burst of Speed Bugatti Bolide",
    "name_en": "Burst of Speed Bugatti Bolide",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1797498000,
    "total": 4268,
    "created_at": "2026-12-17T08:30:57+00:00",
@@ -37,19 +37,14 @@
      "rank": 4268
     }
    ],
-   "src": "discord",
-   "forecast": {
-    "total": 4310,
-    "err": 3,
-    "f": 0.99
-   }
+   "src": "discord"
   },
   {
    "id": 1797498000114,
    "name_ko": "VLF Force 1 V10 Car Hunt Riot",
    "name_zh": "VLF Force 1 V10 Car Hunt Riot",
    "name_en": "VLF Force 1 V10 Car Hunt Riot",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1797498000,
    "total": 49783,
    "created_at": "2026-12-17T08:23:00+00:00",
@@ -80,12 +75,7 @@
      "rank": 49783
     }
    ],
-   "src": "discord",
-   "forecast": {
-    "total": 50100,
-    "err": 3,
-    "f": 0.99
-   }
+   "src": "discord"
   },
   {
    "id": 1799226000790,
