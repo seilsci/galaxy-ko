@@ -28,7 +28,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - 이 저장소: Actions 봇이 매시간 "데이터 갱신" 커밋 → push 전에 꼭 `git fetch origin main`, 겹치면 병합.
 
 ## 파일
-- crawl.py: 순위 → docs/data.json(대회 이름은 glossary.json·translation_cache.json으로 번역), 매번 history.py로 docs/history.json에 값이 바뀔 때만 점 추가(`{"v":1,"events":{id:[[epoch초,총인원,[순위],[퍼센트]?],...]}}`).
+- crawl.py: 순위 → docs/data.json(끝난 대회 마감 전 예상은 forecast_last.json에 고정, notes/03 맨 아래 · 대회 이름은 glossary.json·translation_cache.json으로 번역), 매번 history.py로 docs/history.json에 값이 바뀔 때만 점 추가(`{"v":1,"events":{id:[[epoch초,총인원,[순위],[퍼센트]?],...]}}`).
 - tools/backfill_history.py: 과거 커밋의 data.json에서 기록 복원.
 - docs/index.html: 화면(카드마다 시간대별 그래프 창, 자세히 notes/04).
 - tools/stamp_version.py: docs/index.html을 고치면 push 전에 실행(판 번호 GK_B·docs/version.txt → 열린 화면이 새 판으로 바뀜, notes/04).

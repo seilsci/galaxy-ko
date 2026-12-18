@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data.json docs/history.json docs/hist_live.json docs/hist_old.json translation_cache.json
+          git add docs/data.json docs/history.json docs/hist_live.json docs/hist_old.json translation_cache.json forecast_last.json
           if ! git diff --cached --quiet; then
             git commit -m "데이터 갱신"
             git pull --rebase -q origin main   # 그동안 화면에서 고친 수정(edits.json) 커밋이 올라왔을 수 있음

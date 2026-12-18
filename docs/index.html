@@ -88,6 +88,7 @@ window.__GK.d.catch(() => {});</script>
   .meta { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin: .3rem 0 0; font-size: .78rem; color: var(--muted); }
   .ends { margin: .2rem 0 0; font-size: .78rem; color: var(--muted); white-space: nowrap; }
   .fc { margin: .2rem 0 0; font-size: .78rem; color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .fcend { color: var(--muted); font-weight: 500; }
   .fcfew { margin: .1rem 0 0; font-size: .7rem; color: #b45309; }
   .meta strong { color: var(--ink); font-weight: 700; font-size: 1.05rem; }
 
@@ -319,6 +320,12 @@ function renderEvent(ev) {
   meta.append(people, el("span", "", kstShort(ev.updated_at)));
   head.append(meta);
   if (ev.forecast && live(ev)) head.append(el("p", "fc", "예상 마감 약 " + nf.format(ev.forecast.total) + "명 (±" + ev.forecast.err + "%)"));
+  const fl = !live(ev) && (ev.forecast_last || ev.forecast);   // 끝난 대회: 마감 전 마지막 예상(그래프 있는 대회만 crawl이 넣음) + 마지막 값과 차이
+  if (fl && tot && !tot.estimated) {
+    const d = (fl.total - tot.value) / tot.value * 100, p = el("p", "fc fcend", "마감 전 예상 " + nf.format(fl.total) + "명 (" + (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + "%)");
+    p.title = "끝나기 전 마지막으로 계산한 예상 마감 인원(진행률 " + Math.round((fl.f || 0) * 100) + "%)과 마지막 참가자 수의 차이";
+    head.append(p);
+  }
   if (ev.forecast && live(ev) && ev.forecast.few) { const few = el("p", "fcfew", "⚠ 표본 부족"); few.title = "비슷한 규모(3배 이내)의 지난 대회 기록이 3개 미만이라 큰 대회 자료로 계산한 예상이에요"; head.append(few); }
   if (ev.ends_at) head.append(el("p", "ends", (live(ev) ? "종료 예정 " : "종료 ") + kstShort(ev.ends_at * 1000) + " KST"));
   card.append(head);
@@ -830,7 +837,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 // 새 판 확인(2026-12-14, 가계부·항공권과 같음): docs/version.txt(tools/stamp_version.py가 씀)가 이 파일의 판(GK_B)과 다르면 옛 파일
 // (폰이 복원한 탭·브라우저 캐시)이므로 파일을 새로 받아 새로고침. 그래프 창이 열려 있거나 편집 모드면 건너뜀(다음에 다시 볼 때 확인),
 // 같은 판으로는 한 번만(무한 새로고침 없음), 30초 안 반복 확인은 건너뜀. 판 번호는 index.html을 고친 뒤 stamp_version.py로 바꿈
-const GK_B = "8c3dd0c6";
+const GK_B = "7240878a";
 let vck = 0;
 function verCheck() {
   if (location.protocol === "file:" || !/^[0-9a-f]{8}$/.test(GK_B) || Date.now() - vck < 30000) return;

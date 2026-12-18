@@ -42,7 +42,7 @@ def run_once(work, now, feed):
     import history
     crawl = importlib.reload(crawl)
     for name in ("SAME_PATH", "FINISHED_PATH", "BAD_PATH", "TIER_FIX_PATH", "END_PATH", "ALIAS_PATH",
-                 "EDITS_PATH", "GLOSSARY_PATH", "CACHE_PATH"):
+                 "EDITS_PATH", "GLOSSARY_PATH", "CACHE_PATH", "FC_LAST_PATH"):
         setattr(crawl, name, work / getattr(crawl, name).name)
     crawl.OUT_PATH = work / "docs" / "data.json"
     crawl.WEB_OLD = work / "docs" / "hist_old.json"

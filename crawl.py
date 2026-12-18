@@ -34,6 +34,7 @@ EDITS_PATH = ROOT / "edits.json"            # 화면(?w=7)에서 직접 고친 �
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
 OUT_PATH = ROOT / "docs" / "data.json"
+FC_LAST_PATH = ROOT / "forecast_last.json"   # 대회별 마지막 예상 마감(진행 중일 때 매번 덮어씀 → 끝나면 마감 전 마지막 값이 남음, 옛 대회는 tools/backfill_forecast.py)
 
 
 class SourceError(Exception):
@@ -551,15 +552,22 @@ def main():
         print(f"[종료 시각 점검] ⚠ {name}: {t:%m/%d %H:%M} KST — 보통 09:00/18:00 → 인게임에서 확인 필요(고치려면 end_overrides.json)")
     if not odd:
         print("[종료 시각 점검] 진행 중 대회 종료 시각이 모두 09:00/18:00")
-    # 마감 인원 예측: 진행 중이고 종료 시각이 있는 대회 전부가 대상(자료가 모자라면 건너뜀, 지난 대회에는 예측을 남기지 않음)
+    # 마감 인원 예측: 진행 중이고 종료 시각이 있는 대회 전부가 대상(자료가 모자라면 건너뜀)
+    # 끝난 대회는 마감 전 마지막 예상(forecast_last.json)을 forecast_last로 남김 — 그래프가 생기는(기록 2점↑) 대회만(2026-12-18 사용자 "예상마감을 끝난대회도 남겨줘", "그래프가 만들어진것만")
     for e in events:
-        e.pop("forecast", None)
+        e.pop("forecast", None); e.pop("forecast_last", None)
     fc = forecast_final(history, events, now_ts=now)
     live_n = sum(1 for e in events if e.get("status") == "active" and e.get("ends_at") and e["ends_at"] > now and not e.get("dup_of"))
+    last = load_json(FC_LAST_PATH, {})
     for e in events:
-        if str(e["id"]) in fc:
-            e["forecast"] = fc[str(e["id"])]
-    print(f"[마감 인원 예측] 진행 중 {live_n}개 중 {len(fc)}개 예측")
+        eid = str(e["id"])
+        if eid in fc:
+            e["forecast"] = fc[eid]
+            last[eid] = dict(fc[eid], at=now)
+        elif e.get("status") == "finished" and eid in last and len(history["events"].get(eid) or []) >= 2:
+            e["forecast_last"] = last[eid]
+    FC_LAST_PATH.write_text(json.dumps(last, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"[마감 인원 예측] 진행 중 {live_n}개 중 {len(fc)}개 예측, 끝난 대회 마감 전 예상 {sum(1 for e in events if 'forecast_last' in e)}개")
     save_history(history)
     print(f"시간대별 기록: 새 점 {added}개 추가")
     write_web_history(history, events, now)
