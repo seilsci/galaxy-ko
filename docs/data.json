@@ -288,7 +288,13 @@
      "rank": 54568
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1797541804,
+    "err": 3,
+    "f": 0.98,
+    "total": 55800
+   }
   },
   {
    "id": 1797498000616,
@@ -326,7 +332,14 @@
      "rank": 4268
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1797496257,
+    "err": 1,
+    "f": 0.99,
+    "few": true,
+    "total": 4320
+   }
   },
   {
    "id": 1797498000114,
@@ -364,7 +377,13 @@
      "rank": 49783
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1797495780,
+    "err": 1,
+    "f": 0.99,
+    "total": 50100
+   }
   },
   {
    "id": 1799226000790,
@@ -484,7 +503,13 @@
      "rank": 122182
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1797401229,
+    "err": 1,
+    "f": 0.99,
+    "total": 125000
+   }
   },
   {
    "id": 1797325200433,
@@ -538,7 +563,13 @@
      "rank": 139465
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1797322062,
+    "err": 1,
+    "f": 0.99,
+    "total": 142000
+   }
   },
   {
    "id": 1797238800774,
@@ -592,7 +623,13 @@
      "rank": 182616
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1797211246,
+    "err": 9,
+    "f": 0.95,
+    "total": 188000
+   }
   },
   {
    "id": 1797206400733,
@@ -646,7 +683,13 @@
      "rank": 115614
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1797196028,
+    "err": 4,
+    "f": 0.98,
+    "total": 118000
+   }
   },
   {
    "id": 1796947200556,
@@ -696,7 +739,13 @@
      "rank": 54593
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796936697,
+    "err": 3,
+    "f": 0.98,
+    "total": 55700
+   }
   },
   {
    "id": 1796893200362,
@@ -730,7 +779,13 @@
      "rank": 149069
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796892913,
+    "err": 3,
+    "f": 0.99,
+    "total": 149100
+   }
   },
   {
    "id": 1796893200437,
@@ -764,7 +819,13 @@
      "rank": 156733
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796892823,
+    "err": 3,
+    "f": 0.99,
+    "total": 157000
+   }
   },
   {
    "id": 1796893200816,
@@ -798,7 +859,13 @@
      "rank": 189878
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796892711,
+    "err": 3,
+    "f": 0.99,
+    "total": 190000
+   }
   },
   {
    "id": 1796806800790,
@@ -840,7 +907,13 @@
      "rank": 470523
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796892490,
+    "err": 4,
+    "f": 0.99,
+    "total": 472000
+   }
   },
   {
    "id": 1796896800451,
@@ -878,7 +951,13 @@
      "rank": 42658
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796881320,
+    "err": 3,
+    "f": 0.99,
+    "total": 44100
+   }
   },
   {
    "id": 1796720400846,
@@ -916,7 +995,13 @@
      "rank": 63844
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796713553,
+    "err": 3,
+    "f": 0.98,
+    "total": 65200
+   }
   },
   {
    "id": 1796601600733,
@@ -970,7 +1055,13 @@
      "rank": 114811
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796584626,
+    "err": 4,
+    "f": 0.96,
+    "total": 120000
+   }
   },
   {
    "id": 1796461200794,
@@ -1024,7 +1115,13 @@
      "rank": 159294
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796382958,
+    "err": 14,
+    "f": 0.73,
+    "total": 180000
+   }
   },
   {
    "id": 1796342400330,
@@ -1074,7 +1171,13 @@
      "rank": 80201
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1796340129,
+    "err": 1,
+    "f": 0.99,
+    "total": 80600
+   }
   },
   {
    "id": 1796029200567,
@@ -1128,7 +1231,13 @@
      "rank": 372129
     }
    ],
-   "src": "discord"
+   "src": "discord",
+   "forecast_last": {
+    "at": 1795996177,
+    "err": 1,
+    "f": 0.99,
+    "total": 388000
+   }
   },
   {
    "id": 298,
