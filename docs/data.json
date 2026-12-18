@@ -1,6 +1,104 @@
 {
- "latest_update": "2026-12-18T11:40:00+00:00",
+ "latest_update": "2026-12-18T11:41:55+00:00",
  "events": [
+  {
+   "id": 1798156800030,
+   "name_ko": "Elite Class S",
+   "name_zh": "Elite Class S",
+   "name_en": "Elite Class S",
+   "status": "active",
+   "ends_at": 1798156800,
+   "total": 6580,
+   "created_at": "2026-12-18T11:41:55+00:00",
+   "updated_at": "2026-12-18T11:41:55+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 65
+    },
+    {
+     "pct": 5,
+     "rank": 329
+    },
+    {
+     "pct": 10,
+     "rank": 658
+    },
+    {
+     "pct": 15,
+     "rank": 987
+    },
+    {
+     "pct": 20,
+     "rank": 1316
+    },
+    {
+     "pct": 25,
+     "rank": 1645
+    },
+    {
+     "pct": 50,
+     "rank": 3290
+    },
+    {
+     "pct": 75,
+     "rank": 4935
+    },
+    {
+     "pct": 100,
+     "rank": 6580
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 21000,
+    "err": 12,
+    "f": 0.0
+   }
+  },
+  {
+   "id": 1798016400701,
+   "name_ko": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "name_zh": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "name_en": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "status": "active",
+   "ends_at": 1798016400,
+   "total": 1261,
+   "created_at": "2026-12-18T11:41:04+00:00",
+   "updated_at": "2026-12-18T11:41:04+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 12
+    },
+    {
+     "pct": 5,
+     "rank": 63
+    },
+    {
+     "pct": 25,
+     "rank": 315
+    },
+    {
+     "pct": 50,
+     "rank": 630
+    },
+    {
+     "pct": 75,
+     "rank": 945
+    },
+    {
+     "pct": 100,
+     "rank": 1261
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 22000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
   {
    "id": 1798016400644,
    "name_ko": "GT by Citroën Car Hunt Riot",
