@@ -37,8 +37,8 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - 확인 도구(notes/07): push 전 `bash tools/check.sh`(문법·판 번호·crawl 모의 실행·화면 시험), 따로는 tools/mock_crawl.py(가짜 글은 make_feed.py)·screen_test.js·edit_test.js(편집 모드)·perf_test.js(속도·CLS), 진단은 tools/show_event.py·actions_log.sh(`run`이면 바로 갱신), 예측 시험은 tools/forecast_backtest.py. crawl.py를 진짜로 돌리지 않음.
 - docs/는 공개 폴더 → 기록은 맨 위 notes/. 새 페이지엔 화면 오류 상자.
 
-## 지금 (2026-12-17)
-- 진행 중인 일 없음. 마감 예측은 **Bugatti가 4,300명(실제 약 4,286)으로 나오는 지금 방식을 기준으로 유지**(사용자 "일단 놔둬줘", 자료가 쌓이면 나아짐). 방식·이유는 notes/03 맨 위 "지금 방식": 곡선 + 자기 최근 속도 섞기, 막판 배수는 규모 3배 이내·마감 직전엔 글로벌 대회에서, 비슷한 규모 표본이 3개 미만이면 화면에 "⚠ 표본 부족". 예측을 바꾸기 전·후엔 `python3 tools/forecast_backtest.py`. 그 밖의 최근 일은 notes/07 맨 아래.
+## 지금 (2026-12-18)
+- 진행 중인 일 없음. 마감 예측은 **Bugatti가 4,300명(실제 약 4,286)으로 나오는 지금 방식을 기준으로 유지**(사용자 "일단 놔둬줘", 자료가 쌓이면 나아짐) — 방식·이유는 notes/03 맨 위 "지금 방식", 바꾸기 전·후엔 `python3 tools/forecast_backtest.py`. 12/18: 하단 출처를 "원본: Galaxy & InfoAsphalt(링크)"로(notes/04). InfoAsphalt 웹(infoasphalt.uncutmakers.com)은 디스코드 #event-count와 같은 자료라 출처로 따로 받지 않음(notes/01). 그 밖의 최근 일은 notes/07 맨 아래.
 
 ## 기록 규칙 (토큰 아끼기, 6곳 공통)
 - 이 파일은 세션마다 통째로 읽힘 → 규칙·지금 상태·색인만(60줄 안). 한 일·이유·수치는 색인의 notes 맨 아래 `- 날짜(KST): 무엇(사용자 "말")`, 새 주제는 다음 번호 파일 + 색인 한 줄. '지금'은 쌓지 말고 바꿔 씀(현재 상태·가리키는 줄만).
