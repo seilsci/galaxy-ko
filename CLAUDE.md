@@ -35,7 +35,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - .github/workflows/update.yml: 매시 23분 + dispatch로 crawl.py, 바뀌면 "데이터 갱신" 커밋. glossary.json·edits.json push 때도 실행.
 - 고치는 표: bad_points.json(튀는 점)·tier_overrides.json(% 구간)·end_overrides.json(종료 시각, 사용자 값 우선)·edits.json(편집 모드 `?w=7` 이력)·event_aliases.json(잘못 들어온 글 합치기). 같은 이름 새 종료일 글은 merge_shifted_ends로 자동 합치기(notes/01).
 - 확인 도구(notes/07): push 전 `bash tools/check.sh`(문법·판 번호·crawl 모의 실행·화면 시험), 따로는 tools/mock_crawl.py(가짜 글은 make_feed.py)·screen_test.js·edit_test.js(편집 모드)·perf_test.js(속도·CLS), 진단은 tools/show_event.py·actions_log.sh(`run`이면 바로 갱신), 예측 시험은 tools/forecast_backtest.py. crawl.py를 진짜로 돌리지 않음.
-- docs/는 공개 폴더 → 기록은 맨 위 notes/. 새 페이지엔 화면 오류 상자.
+- docs/는 공개 폴더 → 기록은 맨 위 notes/.
 
 ## 지금 (2026-12-18)
 - 진행 중인 일 없음. 마감 예측은 **Bugatti가 4,300명(실제 약 4,286)으로 나오는 지금 방식을 기준으로 유지**(사용자 "일단 놔둬줘", 자료가 쌓이면 나아짐) — 방식·이유는 notes/03 맨 위 "지금 방식", 바꾸기 전·후엔 `python3 tools/forecast_backtest.py`. 12/18: 하단 출처를 "원본: Galaxy & InfoAsphalt(링크)"로(notes/04). InfoAsphalt 웹(infoasphalt.uncutmakers.com)은 디스코드 #event-count와 같은 자료라 출처로 따로 받지 않음(notes/01). 그 밖의 최근 일은 notes/07 맨 아래.
