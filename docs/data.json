@@ -1,6 +1,151 @@
 {
- "latest_update": "2026-12-19T00:17:49+00:00",
+ "latest_update": "2026-12-19T00:40:00+00:00",
  "events": [
+  {
+   "id": 1799226000790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "Overclock Showcase",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1799226000,
+   "total": 181771,
+   "created_at": "2026-12-19T00:40:00+00:00",
+   "updated_at": "2026-12-19T00:40:00+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 1817
+    },
+    {
+     "pct": 10,
+     "rank": 18177
+    },
+    {
+     "pct": 20,
+     "rank": 36354
+    },
+    {
+     "pct": 40,
+     "rank": 72708
+    },
+    {
+     "pct": 60,
+     "rank": 109062
+    },
+    {
+     "pct": 80,
+     "rank": 145416
+    },
+    {
+     "pct": 100,
+     "rank": 181771
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 390000,
+    "err": 14,
+    "f": 0.27
+   }
+  },
+  {
+   "id": 1799312400287,
+   "name_ko": "Legend Pass Showcase",
+   "name_zh": "Legend Pass Showcase",
+   "name_en": "Legend Pass Showcase",
+   "status": "active",
+   "ends_at": 1799312400,
+   "total": 229848,
+   "created_at": "2026-12-19T00:38:00+00:00",
+   "updated_at": "2026-12-19T00:38:00+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 2298
+    },
+    {
+     "pct": 5,
+     "rank": 11492
+    },
+    {
+     "pct": 25,
+     "rank": 57462
+    },
+    {
+     "pct": 50,
+     "rank": 114924
+    },
+    {
+     "pct": 100,
+     "rank": 229848
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 370000,
+    "err": 15,
+    "f": 0.26
+   }
+  },
+  {
+   "id": 1797811200733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1797811200,
+   "total": 99074,
+   "created_at": "2026-12-19T00:36:01+00:00",
+   "updated_at": "2026-12-19T00:36:01+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 9907
+    },
+    {
+     "pct": 20,
+     "rank": 19814
+    },
+    {
+     "pct": 30,
+     "rank": 29722
+    },
+    {
+     "pct": 40,
+     "rank": 39629
+    },
+    {
+     "pct": 50,
+     "rank": 49537
+    },
+    {
+     "pct": 60,
+     "rank": 59444
+    },
+    {
+     "pct": 70,
+     "rank": 69351
+    },
+    {
+     "pct": 80,
+     "rank": 79259
+    },
+    {
+     "pct": 90,
+     "rank": 89166
+    },
+    {
+     "pct": 100,
+     "rank": 99074
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 12,
+    "f": 0.5
+   }
+  },
   {
    "id": 1798016400644,
    "name_ko": "GT by Citroën Car Hunt Riot",
@@ -182,65 +327,6 @@
    }
   },
   {
-   "id": 1797811200733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1797811200,
-   "total": 91622,
-   "created_at": "2026-12-18T06:59:11+00:00",
-   "updated_at": "2026-12-18T06:59:11+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 9162
-    },
-    {
-     "pct": 20,
-     "rank": 18324
-    },
-    {
-     "pct": 30,
-     "rank": 27486
-    },
-    {
-     "pct": 40,
-     "rank": 36648
-    },
-    {
-     "pct": 50,
-     "rank": 45811
-    },
-    {
-     "pct": 60,
-     "rank": 54973
-    },
-    {
-     "pct": 70,
-     "rank": 64135
-    },
-    {
-     "pct": 80,
-     "rank": 73297
-    },
-    {
-     "pct": 90,
-     "rank": 82459
-    },
-    {
-     "pct": 100,
-     "rank": 91622
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 14,
-    "f": 0.32
-   }
-  },
-  {
    "id": 1797552000062,
    "name_ko": "Elite Class A",
    "name_zh": "Elite Class A",
@@ -383,92 +469,6 @@
     "err": 1,
     "f": 0.99,
     "total": 50100
-   }
-  },
-  {
-   "id": 1799226000790,
-   "name_ko": "Overclock Showcase",
-   "name_zh": "Overclock Showcase",
-   "name_en": "Overclock Showcase",
-   "status": "active",
-   "ends_at": 1799226000,
-   "total": 161647,
-   "created_at": "2026-12-17T07:21:53+00:00",
-   "updated_at": "2026-12-17T07:21:53+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 1616
-    },
-    {
-     "pct": 10,
-     "rank": 16164
-    },
-    {
-     "pct": 20,
-     "rank": 32329
-    },
-    {
-     "pct": 40,
-     "rank": 64658
-    },
-    {
-     "pct": 60,
-     "rank": 96988
-    },
-    {
-     "pct": 80,
-     "rank": 129317
-    },
-    {
-     "pct": 100,
-     "rank": 161647
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 380000,
-    "err": 14,
-    "f": 0.2
-   }
-  },
-  {
-   "id": 1799312400287,
-   "name_ko": "Legend Pass Showcase",
-   "name_zh": "Legend Pass Showcase",
-   "name_en": "Legend Pass Showcase",
-   "status": "active",
-   "ends_at": 1799312400,
-   "total": 203205,
-   "created_at": "2026-12-17T07:20:18+00:00",
-   "updated_at": "2026-12-17T07:20:18+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 2032
-    },
-    {
-     "pct": 5,
-     "rank": 10160
-    },
-    {
-     "pct": 25,
-     "rank": 50801
-    },
-    {
-     "pct": 50,
-     "rank": 101602
-    },
-    {
-     "pct": 100,
-     "rank": 203205
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 370000,
-    "err": 15,
-    "f": 0.19
    }
   },
   {
