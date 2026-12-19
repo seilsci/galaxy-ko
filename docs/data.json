@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-19T00:40:00+00:00",
+ "latest_update": "2026-12-19T03:40:04+00:00",
  "events": [
+  {
+   "id": 1798016400701,
+   "name_ko": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "name_zh": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "name_en": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "status": "active",
+   "ends_at": 1798016400,
+   "total": 7449,
+   "created_at": "2026-12-19T03:40:04+00:00",
+   "updated_at": "2026-12-19T03:40:04+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 74
+    },
+    {
+     "pct": 5,
+     "rank": 372
+    },
+    {
+     "pct": 25,
+     "rank": 1862
+    },
+    {
+     "pct": 50,
+     "rank": 3724
+    },
+    {
+     "pct": 75,
+     "rank": 5586
+    },
+    {
+     "pct": 100,
+     "rank": 7449
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 28000,
+    "err": 56,
+    "f": 0.14
+   }
+  },
   {
    "id": 1799226000790,
    "name_ko": "Overclock Showcase",
@@ -185,49 +228,6 @@
    "src": "discord",
    "forecast": {
     "total": 63000,
-    "err": 60,
-    "f": 0.11
-   }
-  },
-  {
-   "id": 1798016400701,
-   "name_ko": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "name_zh": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "name_en": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "status": "active",
-   "ends_at": 1798016400,
-   "total": 6664,
-   "created_at": "2026-12-19T00:16:15+00:00",
-   "updated_at": "2026-12-19T00:16:15+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 66
-    },
-    {
-     "pct": 5,
-     "rank": 333
-    },
-    {
-     "pct": 25,
-     "rank": 1666
-    },
-    {
-     "pct": 50,
-     "rank": 3332
-    },
-    {
-     "pct": 75,
-     "rank": 4998
-    },
-    {
-     "pct": 100,
-     "rank": 6664
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 30000,
     "err": 60,
     "f": 0.11
    }
