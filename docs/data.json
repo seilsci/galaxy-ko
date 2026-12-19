@@ -1,6 +1,53 @@
 {
- "latest_update": "2026-12-19T07:49:07+00:00",
+ "latest_update": "2026-12-19T07:50:56+00:00",
  "events": [
+  {
+   "id": 1799226000790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "Overclock Showcase",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1799226000,
+   "total": 184904,
+   "created_at": "2026-12-19T07:50:56+00:00",
+   "updated_at": "2026-12-19T07:50:56+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 1849
+    },
+    {
+     "pct": 10,
+     "rank": 18490
+    },
+    {
+     "pct": 20,
+     "rank": 36980
+    },
+    {
+     "pct": 40,
+     "rank": 73961
+    },
+    {
+     "pct": 60,
+     "rank": 110942
+    },
+    {
+     "pct": 80,
+     "rank": 147923
+    },
+    {
+     "pct": 100,
+     "rank": 184904
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 390000,
+    "err": 14,
+    "f": 0.28
+   }
+  },
   {
    "id": 1799312400287,
    "name_ko": "Legend Pass Showcase",
@@ -81,53 +128,6 @@
     "total": 28000,
     "err": 56,
     "f": 0.14
-   }
-  },
-  {
-   "id": 1799226000790,
-   "name_ko": "Overclock Showcase",
-   "name_zh": "Overclock Showcase",
-   "name_en": "Overclock Showcase",
-   "status": "active",
-   "ends_at": 1799226000,
-   "total": 181771,
-   "created_at": "2026-12-19T00:40:00+00:00",
-   "updated_at": "2026-12-19T00:40:00+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 1817
-    },
-    {
-     "pct": 10,
-     "rank": 18177
-    },
-    {
-     "pct": 20,
-     "rank": 36354
-    },
-    {
-     "pct": 40,
-     "rank": 72708
-    },
-    {
-     "pct": 60,
-     "rank": 109062
-    },
-    {
-     "pct": 80,
-     "rank": 145416
-    },
-    {
-     "pct": 100,
-     "rank": 181771
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 390000,
-    "err": 14,
-    "f": 0.27
    }
   },
   {
