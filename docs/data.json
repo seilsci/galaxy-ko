@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-19T23:09:25+00:00",
+ "latest_update": "2026-12-20T00:14:45+00:00",
  "events": [
+  {
+   "id": 1798156800030,
+   "name_ko": "Elite Class S",
+   "name_zh": "Elite Class S",
+   "name_en": "Elite Class S",
+   "status": "active",
+   "ends_at": 1798156800,
+   "total": 12722,
+   "created_at": "2026-12-20T00:14:45+00:00",
+   "updated_at": "2026-12-20T00:14:45+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 127
+    },
+    {
+     "pct": 5,
+     "rank": 636
+    },
+    {
+     "pct": 10,
+     "rank": 1272
+    },
+    {
+     "pct": 15,
+     "rank": 1908
+    },
+    {
+     "pct": 20,
+     "rank": 2544
+    },
+    {
+     "pct": 25,
+     "rank": 3180
+    },
+    {
+     "pct": 50,
+     "rank": 6361
+    },
+    {
+     "pct": 75,
+     "rank": 9541
+    },
+    {
+     "pct": 100,
+     "rank": 12722
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 20000,
+    "err": 14,
+    "f": 0.23
+   }
+  },
   {
    "id": 1798016400644,
    "name_ko": "GT by Citroën Car Hunt Riot",
@@ -42,61 +97,6 @@
     "total": 61000,
     "err": 26,
     "f": 0.3
-   }
-  },
-  {
-   "id": 1798156800030,
-   "name_ko": "Elite Class S",
-   "name_zh": "Elite Class S",
-   "name_en": "Elite Class S",
-   "status": "active",
-   "ends_at": 1798156800,
-   "total": 11249,
-   "created_at": "2026-12-19T11:20:59+00:00",
-   "updated_at": "2026-12-19T11:20:59+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 112
-    },
-    {
-     "pct": 5,
-     "rank": 562
-    },
-    {
-     "pct": 10,
-     "rank": 1124
-    },
-    {
-     "pct": 15,
-     "rank": 1687
-    },
-    {
-     "pct": 20,
-     "rank": 2249
-    },
-    {
-     "pct": 25,
-     "rank": 2812
-    },
-    {
-     "pct": 50,
-     "rank": 5624
-    },
-    {
-     "pct": 75,
-     "rank": 8436
-    },
-    {
-     "pct": 100,
-     "rank": 11249
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 18000,
-    "err": 15,
-    "f": 0.15
    }
   },
   {
