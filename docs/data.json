@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-20T21:23:23+00:00",
+ "latest_update": "2026-12-20T22:43:09+00:00",
  "events": [
+  {
+   "id": 1797811200733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1797811200,
+   "total": 124112,
+   "created_at": "2026-12-20T22:43:09+00:00",
+   "updated_at": "2026-12-20T22:43:09+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 12411
+    },
+    {
+     "pct": 20,
+     "rank": 24822
+    },
+    {
+     "pct": 30,
+     "rank": 37233
+    },
+    {
+     "pct": 40,
+     "rank": 49644
+    },
+    {
+     "pct": 50,
+     "rank": 62056
+    },
+    {
+     "pct": 60,
+     "rank": 74467
+    },
+    {
+     "pct": 70,
+     "rank": 86878
+    },
+    {
+     "pct": 80,
+     "rank": 99289
+    },
+    {
+     "pct": 90,
+     "rank": 111700
+    },
+    {
+     "pct": 100,
+     "rank": 124112
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 124200,
+    "err": 4,
+    "f": 0.99
+   }
+  },
   {
    "id": 1798362000638,
    "name_ko": "GEN4 Formula E Tour",
@@ -136,65 +195,6 @@
     "total": 21000,
     "err": 14,
     "f": 0.3
-   }
-  },
-  {
-   "id": 1797811200733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1797811200,
-   "total": 115814,
-   "created_at": "2026-12-20T10:04:21+00:00",
-   "updated_at": "2026-12-20T10:04:21+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 11581
-    },
-    {
-     "pct": 20,
-     "rank": 23162
-    },
-    {
-     "pct": 30,
-     "rank": 34744
-    },
-    {
-     "pct": 40,
-     "rank": 46325
-    },
-    {
-     "pct": 50,
-     "rank": 57907
-    },
-    {
-     "pct": 60,
-     "rank": 69488
-    },
-    {
-     "pct": 70,
-     "rank": 81069
-    },
-    {
-     "pct": 80,
-     "rank": 92651
-    },
-    {
-     "pct": 90,
-     "rank": 104232
-    },
-    {
-     "pct": 100,
-     "rank": 115814
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 8,
-    "f": 0.85
    }
   },
   {
