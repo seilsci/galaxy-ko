@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-21T21:44:16+00:00",
+ "latest_update": "2026-12-21T22:19:02+00:00",
  "events": [
+  {
+   "id": 1798016400442,
+   "name_ko": "December Solstice",
+   "name_zh": "December Solstice",
+   "name_en": "December Solstice",
+   "status": "active",
+   "ends_at": 1798016400,
+   "total": 100770,
+   "created_at": "2026-12-21T22:19:02+00:00",
+   "updated_at": "2026-12-21T22:19:02+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 10077
+    },
+    {
+     "pct": 20,
+     "rank": 20154
+    },
+    {
+     "pct": 30,
+     "rank": 30231
+    },
+    {
+     "pct": 40,
+     "rank": 40308
+    },
+    {
+     "pct": 50,
+     "rank": 50385
+    },
+    {
+     "pct": 60,
+     "rank": 60462
+    },
+    {
+     "pct": 70,
+     "rank": 70539
+    },
+    {
+     "pct": 80,
+     "rank": 80616
+    },
+    {
+     "pct": 90,
+     "rank": 90693
+    },
+    {
+     "pct": 100,
+     "rank": 100770
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 220000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
   {
    "id": 1799226000790,
    "name_ko": "Overclock Showcase",
