@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-20T22:43:09+00:00",
+ "latest_update": "2026-12-21T00:26:59+00:00",
  "events": [
+  {
+   "id": 1798156800030,
+   "name_ko": "Elite Class S",
+   "name_zh": "Elite Class S",
+   "name_en": "Elite Class S",
+   "status": "active",
+   "ends_at": 1798156800,
+   "total": 14432,
+   "created_at": "2026-12-21T00:26:59+00:00",
+   "updated_at": "2026-12-21T00:26:59+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 144
+    },
+    {
+     "pct": 5,
+     "rank": 721
+    },
+    {
+     "pct": 10,
+     "rank": 1443
+    },
+    {
+     "pct": 15,
+     "rank": 2164
+    },
+    {
+     "pct": 20,
+     "rank": 2886
+    },
+    {
+     "pct": 25,
+     "rank": 3608
+    },
+    {
+     "pct": 50,
+     "rank": 7216
+    },
+    {
+     "pct": 75,
+     "rank": 10824
+    },
+    {
+     "pct": 100,
+     "rank": 14432
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 21000,
+    "err": 13,
+    "f": 0.39
+   }
+  },
   {
    "id": 1797811200733,
    "name_ko": "Weekly Competition",
@@ -141,61 +196,6 @@
     "total": 24000,
     "err": 22,
     "f": 0.43
-   }
-  },
-  {
-   "id": 1798156800030,
-   "name_ko": "Elite Class S",
-   "name_zh": "Elite Class S",
-   "name_en": "Elite Class S",
-   "status": "active",
-   "ends_at": 1798156800,
-   "total": 13566,
-   "created_at": "2026-12-20T11:09:07+00:00",
-   "updated_at": "2026-12-20T11:09:07+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 135
-    },
-    {
-     "pct": 5,
-     "rank": 678
-    },
-    {
-     "pct": 10,
-     "rank": 1356
-    },
-    {
-     "pct": 15,
-     "rank": 2034
-    },
-    {
-     "pct": 20,
-     "rank": 2713
-    },
-    {
-     "pct": 25,
-     "rank": 3391
-    },
-    {
-     "pct": 50,
-     "rank": 6783
-    },
-    {
-     "pct": 75,
-     "rank": 10174
-    },
-    {
-     "pct": 100,
-     "rank": 13566
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 21000,
-    "err": 14,
-    "f": 0.3
    }
   },
   {
