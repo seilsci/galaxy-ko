@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-21T22:19:02+00:00",
+ "latest_update": "2026-12-21T23:43:00+00:00",
  "events": [
+  {
+   "id": 1798016400701,
+   "name_ko": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "name_zh": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "name_en": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "status": "active",
+   "ends_at": 1798016400,
+   "total": 15587,
+   "created_at": "2026-12-21T23:43:00+00:00",
+   "updated_at": "2026-12-21T23:43:00+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 155
+    },
+    {
+     "pct": 5,
+     "rank": 779
+    },
+    {
+     "pct": 25,
+     "rank": 3896
+    },
+    {
+     "pct": 50,
+     "rank": 7793
+    },
+    {
+     "pct": 75,
+     "rank": 11690
+    },
+    {
+     "pct": 100,
+     "rank": 15587
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 20000,
+    "err": 17,
+    "f": 0.72
+   }
+  },
   {
    "id": 1798016400442,
    "name_ko": "December Solstice",
@@ -400,49 +443,6 @@
     "err": 4,
     "f": 0.99,
     "total": 124200
-   }
-  },
-  {
-   "id": 1798016400701,
-   "name_ko": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "name_zh": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "name_en": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "status": "active",
-   "ends_at": 1798016400,
-   "total": 12877,
-   "created_at": "2026-12-20T13:50:22+00:00",
-   "updated_at": "2026-12-20T13:50:22+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 128
-    },
-    {
-     "pct": 5,
-     "rank": 643
-    },
-    {
-     "pct": 25,
-     "rank": 3219
-    },
-    {
-     "pct": 50,
-     "rank": 6438
-    },
-    {
-     "pct": 75,
-     "rank": 9657
-    },
-    {
-     "pct": 100,
-     "rank": 12877
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 24000,
-    "err": 22,
-    "f": 0.43
    }
   },
   {
