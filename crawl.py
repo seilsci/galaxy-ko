@@ -233,7 +233,10 @@ def load_supabase_events(glossary, cache):
         except SourceError as e:
             why = str(e)
     if rows is None:
-        cands = [k for k in site_keys() if k != key]
+        found = site_keys()
+        cands = [k for k in found if k != key]
+        if found and not cands:   # 2026-12-21 확인: 원본 사이트 화면도 꺼진 예전 키 그대로 → 원본 사이트 자신도 자료를 못 받음, 사이트 주인이 새 키로 바꾸면 여기서 저절로 찾음
+            return None, "원본 사이트도 같은 꺼진 예전 키를 씀(사이트 자체가 멈춤, 11/29~) → 사이트 주인이 새 키로 바꾸면 자동으로 다시 받음"
         for i, k in enumerate(cands, 1):
             try:
                 rows = fetch_all(k)
@@ -242,7 +245,7 @@ def load_supabase_events(glossary, cache):
             except SourceError:
                 continue
         else:
-            return None, why + f" / 원본 사이트 화면에서 찾은 키 {len(cands)}개도 안 됨(원본 사이트도 멈춘 상태일 수 있음)"
+            return None, why.split("\n")[0][:80] + f" / 원본 사이트 화면에서 찾은 키 {len(cands)}개도 안 됨(원본 사이트도 멈춘 상태일 수 있음)"
     if not rows:
         return None, "받아온 데이터 없음"
     return [build_event(r, glossary, cache) for r in rows], ""
