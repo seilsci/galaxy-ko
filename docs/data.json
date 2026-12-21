@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-21T16:36:14+00:00",
+ "latest_update": "2026-12-21T21:40:21+00:00",
  "events": [
+  {
+   "id": 1798416000733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1798416000,
+   "total": 42324,
+   "created_at": "2026-12-21T21:40:21+00:00",
+   "updated_at": "2026-12-21T21:40:21+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 4232
+    },
+    {
+     "pct": 20,
+     "rank": 8464
+    },
+    {
+     "pct": 30,
+     "rank": 12697
+    },
+    {
+     "pct": 40,
+     "rank": 16929
+    },
+    {
+     "pct": 50,
+     "rank": 21162
+    },
+    {
+     "pct": 60,
+     "rank": 25394
+    },
+    {
+     "pct": 70,
+     "rank": 29626
+    },
+    {
+     "pct": 80,
+     "rank": 33859
+    },
+    {
+     "pct": 90,
+     "rank": 38091
+    },
+    {
+     "pct": 100,
+     "rank": 42324
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 12,
+    "f": 0.0
+   }
+  },
   {
    "id": 1798362000638,
    "name_ko": "GEN4 Formula E Tour",
