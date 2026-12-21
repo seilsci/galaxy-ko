@@ -11,6 +11,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -196,15 +197,52 @@ def merge_events(old_events, new_events):
     )
 
 
-def load_supabase_events(glossary, cache):
-    """원본(Supabase) 출처. 키가 없거나 거절되면 (None, 이유)."""
-    key = os.environ.get("SUPABASE_ANON_KEY")
-    if not key:
-        return None, "SUPABASE_ANON_KEY 없음"
+SITE_URL = "https://xeyj7va4zfx8.space.minimax.io/"   # 원본 사이트 화면(키를 여기서 찾음)
+SITE_KEY = re.compile(r"sb_publishable_[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")
+
+
+def site_keys():
+    """원본 사이트 화면 코드(html·js)에 들어 있는 공개 키 후보(새 sb_publishable_ 먼저). 못 받으면 []."""
+    def get(url):
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.read().decode("utf-8", "replace")
     try:
-        rows = fetch_all(key)
-    except SourceError as e:
-        return None, str(e)
+        html = get(SITE_URL)
+    except Exception as e:
+        print(f"[원본 사이트] 화면을 못 받음({type(e).__name__}) → 키 찾기 건너뜀")
+        return []
+    texts = [html]
+    for src in re.findall(r"""<script[^>]+src=["']([^"']+\.js)["']""", html)[:10]:
+        try:
+            texts.append(get(urllib.parse.urljoin(SITE_URL, src)))
+        except Exception:
+            pass
+    keys = list(dict.fromkeys(k for t in texts for k in SITE_KEY.findall(t)))
+    return sorted(keys, key=lambda k: not k.startswith("sb_publishable_"))
+
+
+def load_supabase_events(glossary, cache):
+    """원본(Supabase) 출처. Secrets 키 → 거절되거나 없으면 원본 사이트 화면 코드에서 찾은 키로 다시(2026-12-21 사용자 "원본 사이트 401 키 거절도 고쳐줘"). 다 안 되면 (None, 이유)."""
+    key = os.environ.get("SUPABASE_ANON_KEY")
+    why = "SUPABASE_ANON_KEY 없음"
+    rows = None
+    if key:
+        try:
+            rows = fetch_all(key)
+        except SourceError as e:
+            why = str(e)
+    if rows is None:
+        cands = [k for k in site_keys() if k != key]
+        for i, k in enumerate(cands, 1):
+            try:
+                rows = fetch_all(k)
+                print(f"[원본 사이트] Secrets 키 대신 원본 사이트 화면의 키({'새 키' if k.startswith('sb_') else '예전 키'})로 받음 → Secrets SUPABASE_ANON_KEY를 이 키로 바꾸면 한 번에 받음")
+                break
+            except SourceError:
+                continue
+        else:
+            return None, why + f" / 원본 사이트 화면에서 찾은 키 {len(cands)}개도 안 됨(원본 사이트도 멈춘 상태일 수 있음)"
     if not rows:
         return None, "받아온 데이터 없음"
     return [build_event(r, glossary, cache) for r in rows], ""
