@@ -12,6 +12,11 @@ on:
 permissions:
   contents: write
 
+# 한 번에 하나씩만(2026-12-21): 외부 5분 호출과 매시 실행이 겹치면 생성 파일(forecast_last.json 등)이 서로 부딪혀 "Run failed" 메일이 옴
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -37,6 +42,7 @@ jobs:
           git add docs/data.json docs/history.json docs/hist_live.json docs/hist_old.json translation_cache.json forecast_last.json
           if ! git diff --cached --quiet; then
             git commit -m "데이터 갱신"
-            git pull --rebase -q origin main   # 그동안 화면에서 고친 수정(edits.json) 커밋이 올라왔을 수 있음
+            # 그동안 화면에서 고친 수정(edits.json) 커밋이 올라왔을 수 있음. 생성 파일끼리 부딪히면 이번 실행 값으로(-X theirs = 다시 얹는 이 커밋 쪽)
+            git pull --rebase -X theirs -q origin main
             git push
           fi
