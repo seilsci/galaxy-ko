@@ -1,0 +1,99 @@
+// 자료를 못 받거나 깨졌을 때의 순위컷 화면(2026-12-22 사용자 "빈 값, 두 곳에서 동시에 저장, 중간에 끊김, 외부 사이트가 응답하지 않을 때")
+//   목록: 끊김·오류 상태·HTML·잘린 JSON이 와도 지난 자료나 까닭+다시 불러오기 단추가 보이고, 깨진 답이 기기에 남지 않는지
+//   편집 모드(?w=7): 저장이 끊기거나 답만 못 받거나 다른 곳과 겹쳐도 수정 이력에 한 번씩만 들어가는지, 빈 값·0·음수를 안 받는지
+// 언제: docs/index.html의 받기·기기 저장·편집 저장을 고친 뒤(tools/check.sh가 돌림). 평소 화면은 screen_test.js, 편집 순서는 edit_test.js
+// 쓰는 법: node tools/page_fail.js   (가짜 대회 4개를 임시 폴더에 만들어 작은 http 서버로 엶. 바깥 주소·GitHub에는 아무것도 안 감)
+// 통과 기준: 마지막 줄 '모두 통과', 종료 코드 0
+const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto'), { openPage, web, wait, eq, stepOf, runAll } = require('./test/page');
+const NOW = '2026-12-20T12:00:00+09:00', T = Date.parse(NOW) / 1000, H = 3600, iso = h => new Date((T + h * H) * 1000).toISOString();
+const ev = (id, name, total, o) => Object.assign({ id, src: 'discord', name_ko: name, name_en: name, name_zh: null, status: 'active', total, created_at: iso(-90), updated_at: iso(-1), ends_at: T + 50 * H, tiers: [{ pct: 10, rank: total / 10 }, { pct: 100, rank: total }] }, o);
+const EVENTS = [ev(1, '진행 컵', 1000), ev(2, '기록 없는 컵', 500, { ends_at: null }), ev(3, '옛 컵', 3000, { status: 'finished', ends_at: T - 300 * H, updated_at: iso(-300) }), ev(4, '어제 끝난 컵', 2000, { ends_at: T - 20 * H, updated_at: iso(-20) })];
+const line = (total, h) => [[T + (h - 5) * H, total - 100, [(total - 100) / 10, total - 100], [10, 100]], [T + h * H, total, [total / 10, total]]];
+// 자료 폴더 하나. change = {data: 글, live: 글, old: 글}로 바꿔 쓸 수 있음
+async function site(events, more) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gk_pf_')), put = (f, t) => fs.writeFileSync(path.join(dir, f), t), old = JSON.stringify({ v: 1, events: { 3: line(3000, -300) } });
+  for (const f of ['index.html', 'version.txt']) fs.copyFileSync(path.join(__dirname, '..', 'docs', f), path.join(dir, f));
+  put('data.json', JSON.stringify({ latest_update: iso(-1), events: events || EVENTS, merged: [] })); put('hist_old.json', old);
+  put('hist_live.json', JSON.stringify({ v: 1, old: crypto.createHash('sha1').update(old).digest('hex').slice(0, 10), events: Object.assign({ 1: line(1000, -1), 4: line(2000, -20) }, more) }));
+  const w = await web(dir), hits = {}, bad = w.bad; w.put = put; w.end = () => { w.close(); fs.rmSync(dir, { recursive: true, force: true }); }; return w;
+}
+const BAD = { '서버 오류(503)': 503, 끊김: 0, 'HTML 쪽': '<html>오류</html>', '잘린 JSON': '{"events":[{"id":1', '빈 글': '', null: 'null', '목록 없는 답': '{}' };
+const names = p => p.$$eval('#list article.event h2', a => a.map(e => e.textContent)), graphs = p => p.$$eval('#list button.trend', a => a.length), cards = (p, n) => wait(p, n => document.querySelectorAll('#list article.event').length === n, n, 9000);
+// 다시 시도 사이의 1.5초를 0.05초로(시험만 빠르게)
+const FAST = "const s0=window.setTimeout;window.setTimeout=(f,t,...a)=>s0(f,t===1500?50:t,...a);", open = (w, o) => openPage({}, Object.assign({ url: w.url, now: NOW, flow: true, block: true, init: FAST }, o)).then(P => { P.p.setDefaultTimeout(5000); return P; });
+const clear = p => p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }), box = p => p.$eval('#list', e => e.innerText);
+const ACTIVE = ['진행 컵', '기록 없는 컵'], fin = p => p.click('[data-tab="finished"]');
+
+async function list(log) {
+  const w = await site(), P = await open(w), { p } = P, step = stepOf(log, P), again = () => p.reload();
+  await step('목록: 처음 열면 진행 중·지난 대회와 그래프 단추', async () => {
+    if (!await cards(p, 2)) return '카드가 안 나옴'; eq(await names(p), ACTIVE, '진행 중(끝난 시각이 지난 것은 뺌)'); if (!await wait(p, () => document.querySelectorAll('#list button.trend').length === 1)) return '그래프 단추 ' + await graphs(p) + '개';
+    eq(await p.$$eval('.tabs .count', a => a.map(e => e.textContent)), ['2', '2'], '탭의 수'); await fin(p); eq([await names(p), await graphs(p)], [['어제 끝난 컵', '옛 컵'], 2], '지난 대회');
+  });
+  for (const k in BAD) await step('목록: 처음 여는 기기에서 ' + k + ' → 까닭과 다시 불러오기 단추, 누르면 열림', async () => {
+    await clear(p); w.bad = { 'data.json': BAD[k] }; await again(); if (!await wait(p, () => document.querySelector('#list .empty button'), null, 9000)) return '단추가 없음: ' + (await box(p)).slice(0, 60);
+    if (!/원인: ./.test(await box(p))) return '까닭이 없음'; w.bad = {}; await p.click('#list .empty button'); if (!await cards(p, 2)) return '눌러도 안 나옴'; eq(await names(p), ACTIVE, '카드');
+  });
+  w.end(); await P.b.close();
+}
+async function saved(log) {   // 전에 열어 본 기기(지난 자료가 남아 있음)
+  const w = await site(), P = await open(w), { p } = P, step = stepOf(log, P), again = () => p.reload();
+  for (const k in BAD) await step('목록: 전에 열었던 기기에서 ' + k + ' → 지난 화면 그대로, 다음에 끊겨도 보임', async () => {
+    w.bad = {}; await again(); await cards(p, 2); w.bad = { 'data.json': BAD[k] }; await again(); if (!await cards(p, 2)) return '지난 화면이 안 나옴'; await p.waitForTimeout(300); eq(await names(p), ACTIVE, '카드');
+    w.bad = { 'data.json': 404 }; await again(); if (!await cards(p, 2)) return '깨진 답이 기기에 남아 다음에 안 보임';
+  });
+  w.end(); await P.b.close();
+}
+async function hist(log) {
+  const w = await site(), P = await open(w), { p } = P, step = stepOf(log, P), again = () => p.reload();
+  await step('목록: 기록 파일을 못 받아도 목록은 나오고, 돌아오면 그래프', async () => {
+    for (const f of ['hist_live.json', 'hist_old.json']) for (const k in BAD) {
+      await clear(p); w.bad = { [f]: BAD[k] }; await again(); if (!await cards(p, 2)) return f + ' ' + k + ': 목록이 안 나옴'; await p.waitForTimeout(200); eq(await names(p), ACTIVE, f + ' ' + k);
+      w.bad = {}; await again(); await cards(p, 2); await fin(p); if (!await wait(p, () => document.querySelectorAll('#list button.trend').length === 2, null, 4000)) return f + ' ' + k + ' 뒤 돌아와도 지난 대회 그래프 단추 ' + await graphs(p) + '개';
+    }
+  });
+  await step('목록: 기기에 남은 자료가 깨져 있어도 열림', async () => {
+    for (const t of ['{깨짐', 'null', '[]', '{}', '{"events":null}', '{"events":[null]}']) {
+      await p.evaluate(t => { for (const k of ['gk_data', 'gk_live', 'gk_old']) localStorage.setItem(k, t); localStorage.setItem('gk_old_v', 'x'); sessionStorage.setItem('gk_ym', t); }, t); await again(); if (!await cards(p, 2)) return t + ': 안 나옴 ' + (await box(p)).slice(0, 50);
+      await p.evaluate(t => localStorage.setItem('gk_data', t), t); w.bad = { 'data.json': 404 }; await again(); if (!await wait(p, () => document.querySelector('#list .empty button'))) return t + ' + 끊김: 단추가 없음 ' + (await box(p)).slice(0, 50); w.bad = {};
+    }
+  });
+  await step('목록: 5분 뒤 돌아오면 새로 받고, 그래프 창이 열려 있으면 닫은 뒤', async () => {
+    w.bad = {}; await clear(p); await again(); await cards(p, 2); await wait(p, () => document.querySelector('#list button.trend')); const back = m => p.clock.setSystemTime(new Date(Date.parse(NOW) + m * 6e4)).then(() => p.evaluate(() => window.dispatchEvent(new Event('focus'))));
+    w.put('data.json', JSON.stringify({ latest_update: iso(0), events: EVENTS.concat(ev(9, '새 컵', 100)), merged: [] })); await back(3); await p.waitForTimeout(250); eq((await names(p)).length, 2, '3분 뒤'); await p.click('#list button.trend'); await back(9); await p.waitForTimeout(250);
+    eq((await names(p)).length, 2, '그래프 창이 열린 동안'); await p.click('#tm-close'); if (!await cards(p, 3)) return '닫아도 새로 안 받음'; w.bad = { 'data.json': 404 }; await back(20); await p.waitForTimeout(250); eq((await names(p)).length, 3, '새로 받다 실패하면 보던 화면');
+  });
+  w.end(); await P.b.close();
+}
+
+async function edit(log) {
+  const w = await site(), P = await open(w, { query: '?w=7', init: FAST + "localStorage.setItem('gh_token','fake')" }), { p } = P, step = stepOf(log, P);
+  const gh = { log: [], v: 1, how: '', other: null }, b64 = s => Buffer.from(s).toString('base64'); p.on('dialog', d => d.accept());
+  await p.route(u => u.hostname === 'api.github.com', async r => {   // 가짜 GitHub: 판 번호(sha)가 맞아야 저장
+    const q = r.request(), save = q.method() === 'PUT', how = gh.how, send = (status, json) => r.fulfill({ status, json, headers: { 'access-control-allow-origin': '*' } });
+    if (how === '전부 끊김' || save && how === '저장만 끊김') return r.abort('failed'); if (typeof how === 'number' && (save || how === 401)) return send(how, {});
+    if (!save) return send(200, { sha: 's' + gh.v, content: b64(JSON.stringify({ v: 1, log: gh.log })) });
+    if (gh.other) { gh.log = gh.log.concat(gh.other); gh.other = null; gh.v++; } const b = JSON.parse(q.postData()); if (b.sha !== 's' + gh.v) return send(409, {});
+    gh.log = JSON.parse(Buffer.from(b.content, 'base64').toString()).log; gh.v++; if (how === '답만 못 받음') { gh.how = ''; return r.abort('failed'); } send(200, { content: { sha: 's' + gh.v } });
+  });
+  const msg = () => p.$eval('#ed', e => (e.querySelector('.ed-msg') || {}).textContent || ''), done = () => wait(p, () => { const m = document.querySelector('.ed-msg'); return m && !/저장 중/.test(m.textContent); }), wipe = () => p.evaluate(() => edSay(''));
+  const row = (n, t) => p.locator('.ed-sec').nth(n).locator('.ed-row button', { hasText: t }).first(), form = async v => { await row(1, '수정').click(); await p.locator('.ed-form input[type=number]').first().fill(v); await wipeForm(); }, wipeForm = () => p.locator('.ed-form button', { hasText: '순위 자동' }).click(), go = () => p.locator('.ed-form button.ed-go').click();
+  await step('편집: 창 열기', async () => { if (!await cards(p, 2) || !await wait(p, () => document.querySelector('#list button.trend'))) return '목록이 안 나옴'; await p.click('#list button.trend'); if (!await wait(p, () => document.querySelectorAll('.ed-row').length === 2)) return '기록 점이 안 보임'; });
+  for (const v of ['', '0', '-5', '0.4']) await step('편집: 참가자 수 "' + v + '"은 안 받음', async () => { await wipe(); await row(1, '수정').click(); await p.locator('.ed-form input[type=number]').first().fill(v); await go(); if (!await done()) return '알림이 없음'; eq([/양수로/.test(await msg()), gh.log.length], [true, 0], '[알림, 이력]'); });
+  for (const [how, re] of [['전부 끊김', /⚠/], ['저장만 끊김', /⚠/], [500, /500/], [403, /쓰기 권한/], [401, /토큰이 맞지/]]) await step('편집: 저장이 ' + how + ' → 까닭이 보이고 이력은 그대로, 다시 누르면 한 번', async () => {
+    const n = gh.log.length; gh.how = how; await wipe(); await form(String(1100 + n)); await go(); if (!await done()) return '저장 중에서 안 끝남'; const m = await msg(); eq([re.test(m), gh.log.length], [true, n], '[알림 ' + m + ', 이력]'); gh.how = ''; eq(await p.locator('.ed-form input[type=number]').first().inputValue(), String(1100 + n), '실패 뒤 적던 값'); await wipe(); await go(); if (!await done()) return '다시 눌러도 안 끝남';
+    eq([gh.log.length, gh.log[gh.log.length - 1].to.total], [n + 1, 1100 + n], '이력');
+  });
+  await step('편집: 저장은 됐는데 답만 못 받음 → 한 번만 들어감', async () => { const n = gh.log.length; gh.how = '답만 못 받음'; await wipe(); await form('1300'); await go(); if (!await done()) return '안 끝남'; if (/⚠/.test(await msg())) { await wipe(); await go(); await done(); } eq(gh.log.length, n + 1, '이력'); });
+  await step('편집: 저장을 빨리 두 번 눌러도 한 번, 되돌리기도', async () => {
+    const n = gh.log.length, twice = l => l.evaluate(b => { b.click(); b.click(); }); await wipe(); await form('1350'); await twice(p.locator('.ed-form button.ed-go')); if (!await done()) return '안 끝남'; await p.waitForTimeout(150); eq(gh.log.length, n + 1, '이력');
+    await wipe(); await twice(row(2, '되돌리기')); if (!await done()) return '안 끝남'; await p.waitForTimeout(150); eq(gh.log.length, n + 2, '되돌린 뒤 이력');
+  });
+  await step('편집: 되돌리기의 답만 못 받음 → 되돌린 채로 있음', async () => { const n = gh.log.length; gh.how = '답만 못 받음'; await wipe(); await row(2, '되돌리기').click(); if (!await done()) return '안 끝남'; if (/⚠/.test(await msg())) { await wipe(); await row(2, '되돌리기').click(); await done(); }
+    const of = gh.log[gh.log.length - 1].of; eq([gh.log.length, gh.log.filter(e => e.op === 'revert' && e.of === of).length], [n + 1, 1], '[이력, 그 수정의 되돌리기 수]'); });
+  await step('편집: 다른 곳에서 먼저 저장했으면 둘 다 남고 번호가 안 겹침', async () => { const n = gh.log.length; gh.other = [{ n: n + 1, at: 1, op: 'event', id: 3, to: { name_ko: '다른 곳' }, prev: { name_ko: '옛 컵' } }]; await wipe(); await form('1400'); await go(); if (!await done()) return '안 끝남'; if (/⚠/.test(await msg())) return await msg();
+    eq([gh.log.length, gh.log.map(e => e.n), gh.log[n].to.name_ko, gh.log[n + 1].to.total], [n + 2, gh.log.map((e, i) => i + 1), '다른 곳', 1400], '이력'); });
+  await step('편집: 토큰이 없으면 저장하지 않고 알림', async () => { const n = gh.log.length; await p.evaluate(() => localStorage.setItem('gh_token', '')); await wipe(); await form('1500'); await go(); await done(); eq([/토큰 설정/.test(await msg()), gh.log.length], [true, n], '[알림, 이력]'); });
+  w.end(); await P.b.close();
+}
+runAll([list, saved, hist, edit]);

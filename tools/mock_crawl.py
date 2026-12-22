@@ -36,8 +36,8 @@ def no_net(*a, **k):
     raise RuntimeError("모의 실행: 네트워크 사용 금지")
 
 
-def run_once(work, now, feed):
-    """임시 폴더 work 안에서 crawl.main()을 한 번 돌리고 data.json·history.json 내용을 돌려준다."""
+def point_to(work, now):
+    """crawl.py를 새로 불러 읽고 쓰는 곳을 모두 임시 폴더 work로, 시각을 now로 바꿔 돌려준다(source_test.py도 씀)."""
     import crawl
     import history
     crawl = importlib.reload(crawl)
@@ -51,11 +51,17 @@ def run_once(work, now, feed):
     crawl.load_history = lambda: history.load_history(hpath)
     crawl.save_history = lambda h: history.save_history(h, hpath)
     crawl.time = type("T", (), {"time": staticmethod(lambda: now)})
+    return crawl
+
+
+def run_once(work, now, feed):
+    """임시 폴더 work 안에서 crawl.main()을 한 번 돌리고 data.json·history.json 내용을 돌려준다."""
+    crawl = point_to(work, now)
     crawl.load_supabase_events = lambda g, c: (None, "모의 실행(원본 사이트 없음)")
     crawl.load_discord_events = lambda g, c, n: (copy.deepcopy(feed), "", copy.deepcopy(feed))
     crawl.main()
     return (json.loads((work / "docs" / "data.json").read_text(encoding="utf-8")),
-            json.loads(hpath.read_text(encoding="utf-8")))
+            json.loads((work / "docs" / "history.json").read_text(encoding="utf-8")))
 
 
 def prepare(dst):
