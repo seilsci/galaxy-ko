@@ -1,6 +1,108 @@
 {
- "latest_update": "2026-12-22T10:50:19+00:00",
+ "latest_update": "2026-12-22T11:32:00+00:00",
  "events": [
+  {
+   "id": 1799312400510,
+   "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_zh": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_en": "Teenage Mutant Ninja Turtles Spotlight",
+   "status": "active",
+   "ends_at": 1799312400,
+   "total": 7993,
+   "created_at": "2026-12-22T11:32:00+00:00",
+   "updated_at": "2026-12-22T11:32:00+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 79
+    },
+    {
+     "pct": 10,
+     "rank": 799
+    },
+    {
+     "pct": 25,
+     "rank": 1998
+    },
+    {
+     "pct": 50,
+     "rank": 3996
+    },
+    {
+     "pct": 75,
+     "rank": 5994
+    },
+    {
+     "pct": 100,
+     "rank": 7993
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 160000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
+  {
+   "id": 1798416000733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1798416000,
+   "total": 53293,
+   "created_at": "2026-12-22T11:30:59+00:00",
+   "updated_at": "2026-12-22T11:30:59+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 5329
+    },
+    {
+     "pct": 20,
+     "rank": 10658
+    },
+    {
+     "pct": 30,
+     "rank": 15987
+    },
+    {
+     "pct": 40,
+     "rank": 21317
+    },
+    {
+     "pct": 50,
+     "rank": 26646
+    },
+    {
+     "pct": 60,
+     "rank": 31975
+    },
+    {
+     "pct": 70,
+     "rank": 37305
+    },
+    {
+     "pct": 80,
+     "rank": 42634
+    },
+    {
+     "pct": 90,
+     "rank": 47963
+    },
+    {
+     "pct": 100,
+     "rank": 53293
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 15,
+    "f": 0.09
+   }
+  },
   {
    "id": 1798362000638,
    "name_ko": "GEN4 Formula E Tour",
@@ -179,65 +281,6 @@
     "total": 21000,
     "err": 13,
     "f": 0.78
-   }
-  },
-  {
-   "id": 1798416000733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1798416000,
-   "total": 44697,
-   "created_at": "2026-12-22T00:14:18+00:00",
-   "updated_at": "2026-12-22T00:14:18+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 4469
-    },
-    {
-     "pct": 20,
-     "rank": 8939
-    },
-    {
-     "pct": 30,
-     "rank": 13409
-    },
-    {
-     "pct": 40,
-     "rank": 17878
-    },
-    {
-     "pct": 50,
-     "rank": 22348
-    },
-    {
-     "pct": 60,
-     "rank": 26818
-    },
-    {
-     "pct": 70,
-     "rank": 31287
-    },
-    {
-     "pct": 80,
-     "rank": 35757
-    },
-    {
-     "pct": 90,
-     "rank": 40227
-    },
-    {
-     "pct": 100,
-     "rank": 44697
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 14,
-    "f": 0.02
    }
   },
   {
