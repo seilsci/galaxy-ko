@@ -1,5 +1,6 @@
 // 자료를 못 받거나 깨졌을 때의 순위컷 화면(2026-12-22 사용자 "빈 값, 두 곳에서 동시에 저장, 중간에 끊김, 외부 사이트가 응답하지 않을 때")
 //   목록: 끊김·오류 상태·HTML·잘린 JSON이 와도 지난 자료나 까닭+다시 불러오기 단추가 보이고, 깨진 답이 기기에 남지 않는지
+//   예상 마감: 오차 40%를 넘으면 숫자 대신 '표본 부족'만
 //   편집 모드(?w=7): 저장이 끊기거나 답만 못 받거나 다른 곳과 겹쳐도 수정 이력에 한 번씩만 들어가는지, 빈 값·0·음수를 안 받는지
 // 언제: docs/index.html의 받기·기기 저장·편집 저장을 고친 뒤(tools/check.sh가 돌림). 평소 화면은 screen_test.js, 편집 순서는 edit_test.js
 // 쓰는 법: node tools/page_fail.js   (가짜 대회 4개를 임시 폴더에 만들어 작은 http 서버로 엶. 바깥 주소·GitHub에는 아무것도 안 감)
@@ -81,6 +82,17 @@ async function hist(log) {
   });
   w.end(); await P.b.close();
 }
+async function fore(log) {   // 예상 마감 줄: 진행 중이면 오차 40%까지 숫자, 넘으면 '표본 부족'만(2026-12-23 사용자 "오차가 40퍼 넘으면 그냥 숫자쓰지말고 표본부족")
+  const num = e => '예상 마감 약 12,345명 (±' + e + '%)', few = '⚠ 표본 부족', none = '예상 마감 ' + few, CASES = [['작은 오차', 12, 0, [num(12)]], ['비교 대회 적음', 12, 1, [num(12), few]], ['딱 40', 40, 0, [num(40)]], ['41', 41, 0, [none]], ['아주 큼', 165, 1, [none]], ['예상 없음', 0, 0, []]];
+  const fc = (err, few) => ({ total: 12345, err, f: 0.3, few: !!few }), end = o => Object.assign({ status: 'finished', ends_at: T - 300 * H, updated_at: iso(-300) }, o);
+  const events = CASES.map(([n, err, few], i) => ev(i + 1, n, 1000, err ? { forecast: fc(err, few) } : {})).concat(ev(8, '끝난 컵 1', 10000, end({ forecast_last: fc(165) })), ev(9, '끝난 컵 2', 10000, end({ forecast: fc(165, 1) })));
+  const w = await site(events), P = await open(w), { p } = P, step = stepOf(log, P), seen = () => p.$$eval('#list article.event', a => a.map(e => [e.querySelector('h2').textContent, [...e.querySelectorAll('.fc, .fcfew')].map(x => x.textContent)]).sort());
+  await step('예상 마감: 오차가 40%를 넘으면 숫자 없이 표본 부족만, 끝난 대회는 그대로', async () => {
+    if (!await cards(p, CASES.length)) return '카드가 안 나옴'; eq(await seen(), CASES.map(c => [c[0], c[3]]).sort(), '진행 중');
+    await fin(p); if (!await cards(p, 2)) return '지난 대회가 안 나옴'; eq(await seen(), ['끝난 컵 1', '끝난 컵 2'].map(n => [n, ['마감 전 예상 12,345명 (+23.4%)']]), '끝난 대회');
+  });
+  w.end(); await P.b.close();
+}
 
 async function edit(log) {
   const w = await site(), P = await open(w, { query: '?w=7', init: FAST + "localStorage.setItem('gh_token','fake')" }), { p } = P, step = stepOf(log, P);
@@ -112,4 +124,4 @@ async function edit(log) {
   await step('편집: 토큰이 없으면 저장하지 않고 알림', async () => { const n = gh.log.length; await p.evaluate(() => localStorage.setItem('gh_token', '')); await wipe(); await form('1500'); await go(); await done(); eq([/토큰 설정/.test(await msg()), gh.log.length], [true, n], '[알림, 이력]'); });
   w.end(); await P.b.close();
 }
-runAll([list, saved, hist, edit]);
+runAll([list, saved, hist, fore, edit]);

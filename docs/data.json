@@ -1,6 +1,249 @@
 {
- "latest_update": "2026-12-22T15:36:17+00:00",
+ "latest_update": "2026-12-22T23:43:14+00:00",
  "events": [
+  {
+   "id": 1798362000638,
+   "name_ko": "GEN4 Formula E Tour",
+   "name_zh": "GEN4 Formula E Tour",
+   "name_en": "GEN4 Formula E Tour",
+   "status": "active",
+   "ends_at": 1798362000,
+   "total": 145266,
+   "created_at": "2026-12-22T23:43:14+00:00",
+   "updated_at": "2026-12-22T23:43:14+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 14526
+    },
+    {
+     "pct": 30,
+     "rank": 43579
+    },
+    {
+     "pct": 50,
+     "rank": 72633
+    },
+    {
+     "pct": 75,
+     "rank": 108949
+    },
+    {
+     "pct": 100,
+     "rank": 145266
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 180000,
+    "err": 15,
+    "f": 0.72
+   }
+  },
+  {
+   "id": 1798016400442,
+   "name_ko": "December Solstice",
+   "name_zh": "December Solstice",
+   "name_en": "December Solstice",
+   "status": "active",
+   "ends_at": 1798016400,
+   "total": 123823,
+   "created_at": "2026-12-22T23:40:53+00:00",
+   "updated_at": "2026-12-22T23:40:53+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 12382
+    },
+    {
+     "pct": 20,
+     "rank": 24764
+    },
+    {
+     "pct": 30,
+     "rank": 37146
+    },
+    {
+     "pct": 40,
+     "rank": 49529
+    },
+    {
+     "pct": 50,
+     "rank": 61911
+    },
+    {
+     "pct": 60,
+     "rank": 74293
+    },
+    {
+     "pct": 70,
+     "rank": 86676
+    },
+    {
+     "pct": 80,
+     "rank": 99058
+    },
+    {
+     "pct": 90,
+     "rank": 111440
+    },
+    {
+     "pct": 100,
+     "rank": 123823
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 140000,
+    "err": 13,
+    "f": 0.73
+   }
+  },
+  {
+   "id": 1799226000790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "Overclock Showcase",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1799226000,
+   "total": 227615,
+   "created_at": "2026-12-22T23:38:53+00:00",
+   "updated_at": "2026-12-22T23:38:53+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 2276
+    },
+    {
+     "pct": 10,
+     "rank": 22761
+    },
+    {
+     "pct": 20,
+     "rank": 45523
+    },
+    {
+     "pct": 40,
+     "rank": 91046
+    },
+    {
+     "pct": 60,
+     "rank": 136569
+    },
+    {
+     "pct": 80,
+     "rank": 182092
+    },
+    {
+     "pct": 100,
+     "rank": 227615
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 390000,
+    "err": 11,
+    "f": 0.43
+   }
+  },
+  {
+   "id": 1799312400287,
+   "name_ko": "Legend Pass Showcase",
+   "name_zh": "Legend Pass Showcase",
+   "name_en": "Legend Pass Showcase",
+   "status": "active",
+   "ends_at": 1799312400,
+   "total": 295504,
+   "created_at": "2026-12-22T23:36:55+00:00",
+   "updated_at": "2026-12-22T23:36:55+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 2955
+    },
+    {
+     "pct": 5,
+     "rank": 14775
+    },
+    {
+     "pct": 25,
+     "rank": 73876
+    },
+    {
+     "pct": 50,
+     "rank": 147752
+    },
+    {
+     "pct": 100,
+     "rank": 295504
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 380000,
+    "err": 11,
+    "f": 0.41
+   }
+  },
+  {
+   "id": 1798416000733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1798416000,
+   "total": 63580,
+   "created_at": "2026-12-22T23:34:59+00:00",
+   "updated_at": "2026-12-22T23:34:59+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 6358
+    },
+    {
+     "pct": 20,
+     "rank": 12716
+    },
+    {
+     "pct": 30,
+     "rank": 19074
+    },
+    {
+     "pct": 40,
+     "rank": 25432
+    },
+    {
+     "pct": 50,
+     "rank": 31790
+    },
+    {
+     "pct": 60,
+     "rank": 38148
+    },
+    {
+     "pct": 70,
+     "rank": 44506
+    },
+    {
+     "pct": 80,
+     "rank": 50864
+    },
+    {
+     "pct": 90,
+     "rank": 57222
+    },
+    {
+     "pct": 100,
+     "rank": 63580
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 15,
+    "f": 0.18
+   }
+  },
   {
    "id": 1799312400510,
    "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
@@ -43,104 +286,6 @@
     "few": true,
     "err": 49,
     "f": 0.01
-   }
-  },
-  {
-   "id": 1798416000733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1798416000,
-   "total": 53293,
-   "created_at": "2026-12-22T11:30:59+00:00",
-   "updated_at": "2026-12-22T11:30:59+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 5329
-    },
-    {
-     "pct": 20,
-     "rank": 10658
-    },
-    {
-     "pct": 30,
-     "rank": 15987
-    },
-    {
-     "pct": 40,
-     "rank": 21317
-    },
-    {
-     "pct": 50,
-     "rank": 26646
-    },
-    {
-     "pct": 60,
-     "rank": 31975
-    },
-    {
-     "pct": 70,
-     "rank": 37305
-    },
-    {
-     "pct": 80,
-     "rank": 42634
-    },
-    {
-     "pct": 90,
-     "rank": 47963
-    },
-    {
-     "pct": 100,
-     "rank": 53293
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 15,
-    "f": 0.09
-   }
-  },
-  {
-   "id": 1798362000638,
-   "name_ko": "GEN4 Formula E Tour",
-   "name_zh": "GEN4 Formula E Tour",
-   "name_en": "GEN4 Formula E Tour",
-   "status": "active",
-   "ends_at": 1798362000,
-   "total": 141086,
-   "created_at": "2026-12-22T10:50:19+00:00",
-   "updated_at": "2026-12-22T10:50:19+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 14108
-    },
-    {
-     "pct": 30,
-     "rank": 42325
-    },
-    {
-     "pct": 50,
-     "rank": 70543
-    },
-    {
-     "pct": 75,
-     "rank": 105814
-    },
-    {
-     "pct": 100,
-     "rank": 141086
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 170000,
-    "err": 18,
-    "f": 0.69
    }
   },
   {
@@ -286,151 +431,6 @@
     "err": 3,
     "f": 0.98,
     "total": 16500
-   }
-  },
-  {
-   "id": 1798016400442,
-   "name_ko": "December Solstice",
-   "name_zh": "December Solstice",
-   "name_en": "December Solstice",
-   "status": "active",
-   "ends_at": 1798016400,
-   "total": 100770,
-   "created_at": "2026-12-21T22:19:02+00:00",
-   "updated_at": "2026-12-21T22:19:02+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 10077
-    },
-    {
-     "pct": 20,
-     "rank": 20154
-    },
-    {
-     "pct": 30,
-     "rank": 30231
-    },
-    {
-     "pct": 40,
-     "rank": 40308
-    },
-    {
-     "pct": 50,
-     "rank": 50385
-    },
-    {
-     "pct": 60,
-     "rank": 60462
-    },
-    {
-     "pct": 70,
-     "rank": 70539
-    },
-    {
-     "pct": 80,
-     "rank": 80616
-    },
-    {
-     "pct": 90,
-     "rank": 90693
-    },
-    {
-     "pct": 100,
-     "rank": 100770
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 220000,
-    "err": 165,
-    "f": 0.0
-   }
-  },
-  {
-   "id": 1799226000790,
-   "name_ko": "Overclock Showcase",
-   "name_zh": "Overclock Showcase",
-   "name_en": "Overclock Showcase",
-   "status": "active",
-   "ends_at": 1799226000,
-   "total": 216991,
-   "created_at": "2026-12-21T21:44:16+00:00",
-   "updated_at": "2026-12-21T21:44:16+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 2169
-    },
-    {
-     "pct": 10,
-     "rank": 21699
-    },
-    {
-     "pct": 20,
-     "rank": 43398
-    },
-    {
-     "pct": 40,
-     "rank": 86796
-    },
-    {
-     "pct": 60,
-     "rank": 130194
-    },
-    {
-     "pct": 80,
-     "rank": 173592
-    },
-    {
-     "pct": 100,
-     "rank": 216991
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 400000,
-    "err": 14,
-    "f": 0.38
-   }
-  },
-  {
-   "id": 1799312400287,
-   "name_ko": "Legend Pass Showcase",
-   "name_zh": "Legend Pass Showcase",
-   "name_en": "Legend Pass Showcase",
-   "status": "active",
-   "ends_at": 1799312400,
-   "total": 279835,
-   "created_at": "2026-12-21T21:42:20+00:00",
-   "updated_at": "2026-12-21T21:42:20+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 2798
-    },
-    {
-     "pct": 5,
-     "rank": 13991
-    },
-    {
-     "pct": 25,
-     "rank": 69958
-    },
-    {
-     "pct": 50,
-     "rank": 139917
-    },
-    {
-     "pct": 100,
-     "rank": 279835
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 380000,
-    "err": 14,
-    "f": 0.37
    }
   },
   {

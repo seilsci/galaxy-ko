@@ -101,6 +101,7 @@ window.__GK.d.catch(() => {});</script>
   .fc { margin: .2rem 0 0; font-size: .78rem; color: var(--ink); font-weight: 600; white-space: nowrap; }
   .fcend { color: var(--muted); font-weight: 500; }
   .fcfew { margin: .1rem 0 0; font-size: .7rem; color: #b45309; }
+  .fcno { color: #b45309; }
   .meta strong { color: var(--ink); font-weight: 700; font-size: 1.05rem; }
 
   .ladder { list-style: none; margin: 0; padding: .35rem .85rem .6rem; }
@@ -312,6 +313,7 @@ function live(e) {
   return e.status === "active" && !(e.ends_at && e.ends_at * 1000 <= Date.now());
 }
 
+const FEW_ERR = 40;   // 진행 중 대회의 예상 마감 ±가 이 %를 넘으면 숫자를 안 보임(2026-12-23 사용자 "오차가 40퍼 넘으면 그냥 숫자쓰지말고 표본부족 써달라는 의미야")
 function renderEvent(ev) {
   const card = el("article", "event");
   const head = el("div", "event-head");
@@ -336,14 +338,16 @@ function renderEvent(ev) {
   people.append(el("strong", "num", tot ? pgNum(tot.value) : "-"), tot ? "명" : "");
   meta.append(people, el("span", "", kstShort(ev.updated_at)));
   head.append(meta);
-  if (ev.forecast && live(ev)) head.append(el("p", "fc", "예상 마감 약 " + pgNum(ev.forecast.total) + "명 (±" + ev.forecast.err + "%)"));
+  const fcNo = ev.forecast && live(ev) && ev.forecast.err > FEW_ERR;   // 오차가 너무 크면 숫자 없이 '표본 부족'만
+  if (fcNo) { const p = el("p", "fc", "예상 마감 "); p.append(el("span", "fcno", "⚠ 표본 부족")); p.title = "지금까지의 기록으로는 오차가 " + FEW_ERR + "%를 넘어 예상 인원을 보여 주지 않아요. 기록이 쌓이면 나와요"; head.append(p); }
+  else if (ev.forecast && live(ev)) head.append(el("p", "fc", "예상 마감 약 " + pgNum(ev.forecast.total) + "명 (±" + ev.forecast.err + "%)"));
   const fl = !live(ev) && (ev.forecast_last || ev.forecast);   // 끝난 대회: 마감 전 마지막 예상(그래프 있는 대회만 crawl이 넣음) + 마지막 값과 차이
   if (fl && tot && !tot.estimated) {
     const d = (fl.total - tot.value) / tot.value * 100, p = el("p", "fc fcend", "마감 전 예상 " + pgNum(fl.total) + "명 (" + (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + "%)");
     p.title = "끝나기 전 마지막으로 계산한 예상 마감 인원(진행률 " + Math.round((fl.f || 0) * 100) + "%)과 마지막 참가자 수의 차이";
     head.append(p);
   }
-  if (ev.forecast && live(ev) && ev.forecast.few) { const few = el("p", "fcfew", "⚠ 표본 부족"); few.title = "비슷한 규모(3배 이내)의 지난 대회 기록이 3개 미만이라 큰 대회 자료로 계산한 예상이에요"; head.append(few); }
+  if (ev.forecast && live(ev) && ev.forecast.few && !fcNo) { const few = el("p", "fcfew", "⚠ 표본 부족"); few.title = "비슷한 규모(3배 이내)의 지난 대회 기록이 3개 미만이라 큰 대회 자료로 계산한 예상이에요"; head.append(few); }
   if (ev.ends_at) head.append(el("p", "ends", (live(ev) ? "종료 예정 " : "종료 ") + kstShort(ev.ends_at * 1000) + " KST"));
   card.append(head);
 
@@ -871,7 +875,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 }
 // 새 판 확인(2026-12-14) = 공통 pgVer(맨 위 @common): 옆의 version.txt가 이 파일의 판(PB, tools/pages/page_ver.py가 넣음)과 다르면 옛 파일(폰이 복원한 탭·브라우저 캐시)이므로
 // 한 번만 새로 받아 새로고침. 쓰는 중(그래프 창이 열림·입력 칸에 씀)이면 끝난 뒤 바로(2026-12-19 사용자 "가계부에 했던거"). index.html을 고친 뒤 page_ver.py
-var PB='00a3720d';
+var PB='0d2f6ccb';
 function verCheck() { pgVer({ ver: PB, key: "gkBuild", busy: inUse }); }
 function inUse() { return !document.getElementById("tm").hidden || pgTyping(); }   // 그래프 창(편집 패널 포함)이 열렸거나 입력 칸에 쓰는 중
 // 탭으로 돌아오거나 창을 다시 볼 때 5분 넘게 지났으면 다시 받음(뒤로 가기로 복원된 화면은 바로 다시 받음). 그래프 창이 열려 있으면
