@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script>/*@common err,try,ver — 공통 화면 코드(원본 household-ledger tools/pages/common.js). 여기서 고치지 않음: page_ver.py·build.py가 채움 */
+<meta charset="utf-8"><script>/*@common err,try,ver,num — 공통 화면 코드(원본 household-ledger tools/pages/common.js). 여기서 고치지 않음: page_ver.py·build.py가 채움 */
 /* 화면 오류 상자: 화면 코드가 고장 났거나 화면 파일을 못 받았을 때만 맨 위에 원인을 보여 줌 */window.addEventListener("error",function(ev){var g=ev.target,f=g&&g.tagName==="SCRIPT"&&!g.onerror&&g.src.indexOf(location.origin+"/")===0?g.src.split("?")[0].split("/").pop():"",m=f||String(ev.message||"");if(!m||m==="Script error.")return;var t=f?"화면 파일을 못 받았어요: "+f:"화면 오류: "+m+(ev.lineno?" (줄 "+ev.lineno+")":"");function show(){if(document.getElementById("scrErr"))return;var d=document.createElement("div");d.id="scrErr";d.style.cssText="position:relative;z-index:99999;font:13px/1.5 sans-serif;padding:10px 14px;margin:8px;border-radius:10px;background:#fde8e8;color:#b42318;word-break:break-all";d.appendChild(document.createTextNode(t));d.appendChild(document.createElement("br"));d.appendChild(document.createTextNode((f?"새로고침해 보고, 그래도 같으면 ":"")+"이 글을 캡처해서 보내 주세요."));document.body.insertBefore(d,document.body.firstChild);}if(document.body)show();else document.addEventListener("DOMContentLoaded",show);},true);
 function pgTry(job,max,stop){var i=0;function one(){i++;return job(i).catch(function(e){if(i>=(max||3)||stop&&stop(e))throw e;return new Promise(function(z){setTimeout(z,1500);}).then(one);});}return one();}
 function pgSoon(busy,go){if(pgSoon.w)return;var t=function(){if(busy&&busy())return;clearInterval(pgSoon.w);go();};pgSoon.w=setInterval(t,1500);t();}
@@ -12,6 +12,7 @@ function pgVer(o){if(location.protocol==='file:'||!/^[0-9a-f]{8}$/.test(o.ver)||
     if(!/^[0-9a-f]{8}$/.test(t)||t===o.ver)return;
     try{if(sessionStorage.getItem(o.key)===t)return;sessionStorage.setItem(o.key,t);}catch(e){return;}
     if(o.before)o.before();pgSoon(o.busy,pgFresh);}).catch(function(){});}
+function pgNum(n){n=+n;return Number.isInteger(n)?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','):n.toLocaleString()}
 /*@common-end*/</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -273,15 +274,21 @@ function inYm(e) {
   const y = evYm(e);
   return !!y && y[0] === state.yr && (!state.mo || y[1] === state.mo);
 }
-const nf = new Intl.NumberFormat("ko-KR");
-const collator = new Intl.Collator("ko", { numeric: true, sensitivity: "base" });
-const kstFull = iso => new Date(iso).toLocaleString("ko-KR", {
-  timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
-});
+// 이름순(대소문자 안 가림, 숫자는 크기대로). 정렬 도구는 만드는 데만 27ms(폰 속도, 2026-12-23) → 처음 다른 글자가 둘 다 영어면 바로 정하고 그 밖에만 만듦
+let collator = null;
+function byName(a, b) {
+  const x = String(a).toLowerCase(), y = String(b).toLowerCase(), abc = c => c >= "a" && c <= "z";
+  let i = 0; while (i < x.length && x[i] === y[i]) i++;
+  if (abc(x[i]) && abc(y[i])) return x[i] < y[i] ? -1 : 1;
+  return (collator = collator || new Intl.Collator("ko", { numeric: true, sensitivity: "base" })).compare(a, b);
+}
+// 한국 시각 글자(월·일 시:분). 시간대를 준 toLocaleString은 부를 때마다 시간대 자료를 다시 읽어 느림 → 9시간을 더해 바로 읽음(2026-12-23, 글자는 3,951개 견줘 같음)
+const kstTxt = (t, m, d) => {
+  const x = new Date(new Date(t).getTime() + 324e5), p = n => String(n).padStart(2, "0");
+  return isNaN(x) ? "Invalid Date" : (x.getUTCMonth() + 1) + m + x.getUTCDate() + d + p(x.getUTCHours()) + ":" + p(x.getUTCMinutes());
+};
+const kstFull = t => kstTxt(t, "월 ", "일 "), kstShort = t => kstTxt(t, ". ", ". ");
 const SHOW_ZH = false;   // 중국어 원문 표시(원본 사이트가 다시 살아나면 true)
-const kstShort = iso => new Date(iso).toLocaleString("ko-KR", {
-  timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false
-});
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -325,13 +332,13 @@ function renderEvent(ev) {
   const meta = el("p", "meta");
   const tot = getTotal(ev);
   const people = el("span", "", tot && tot.estimated ? "참가자 약 " : "참가자 ");
-  people.append(el("strong", "num", tot ? nf.format(tot.value) : "-"), tot ? "명" : "");
+  people.append(el("strong", "num", tot ? pgNum(tot.value) : "-"), tot ? "명" : "");
   meta.append(people, el("span", "", kstShort(ev.updated_at)));
   head.append(meta);
-  if (ev.forecast && live(ev)) head.append(el("p", "fc", "예상 마감 약 " + nf.format(ev.forecast.total) + "명 (±" + ev.forecast.err + "%)"));
+  if (ev.forecast && live(ev)) head.append(el("p", "fc", "예상 마감 약 " + pgNum(ev.forecast.total) + "명 (±" + ev.forecast.err + "%)"));
   const fl = !live(ev) && (ev.forecast_last || ev.forecast);   // 끝난 대회: 마감 전 마지막 예상(그래프 있는 대회만 crawl이 넣음) + 마지막 값과 차이
   if (fl && tot && !tot.estimated) {
-    const d = (fl.total - tot.value) / tot.value * 100, p = el("p", "fc fcend", "마감 전 예상 " + nf.format(fl.total) + "명 (" + (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + "%)");
+    const d = (fl.total - tot.value) / tot.value * 100, p = el("p", "fc fcend", "마감 전 예상 " + pgNum(fl.total) + "명 (" + (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + "%)");
     p.title = "끝나기 전 마지막으로 계산한 예상 마감 인원(진행률 " + Math.round((fl.f || 0) * 100) + "%)과 마지막 참가자 수의 차이";
     head.append(p);
   }
@@ -346,7 +353,7 @@ function renderEvent(ev) {
     const fill = document.createElement("i");
     fill.style.width = Math.min(t.pct, 100) + "%";
     bar.append(fill);
-    const rank = el("span", "rank num", nf.format(t.rank));
+    const rank = el("span", "rank num", pgNum(t.rank));
     rank.append(el("small", "", "위"));
     li.append(el("span", "pct", "상위 " + t.pct + "%"), bar, rank);
     ladder.append(li);
@@ -387,7 +394,7 @@ function render() {
     .filter(inYm)
     .filter(matches)
     .sort(state.tab === "active"
-      ? (a, b) => (a.ends_at || Infinity) - (b.ends_at || Infinity) || collator.compare(a.name_ko, b.name_ko)   // 종료 시각이 빠른 순, 같으면 이름순(종료 시각 없는 카드는 맨 뒤)
+      ? (a, b) => (a.ends_at || Infinity) - (b.ends_at || Infinity) || byName(a.name_ko, b.name_ko)   // 종료 시각이 빠른 순, 같으면 이름순(종료 시각 없는 카드는 맨 뒤)
       : (a, b) => new Date(b.updated_at) - new Date(a.updated_at) || b.id - a.id);
   if (!all.length) {
     list.append(el("p", "empty", q ? "검색 결과가 없습니다. 다른 이름으로 찾아보세요." : "표시할 대회가 없습니다."));
@@ -423,7 +430,6 @@ function loadHist() {
 const TREND = { ev: null, rows: [], pcts: [], on: new Set(), range: 0, log: false, opener: null, hi: null };
 const PALETTE = ["#d8392b", "#e8870e", "#b79500", "#1d7f49", "#1e88c8", "#6b4fd8", "#9b3a9d", "#555e69"];
 const RANGES = [["전체", 0], ["7일", 7 * 864e5], ["3일", 3 * 864e5], ["24시간", 864e5]];
-const hhmm = t => new Date(t).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
 
 function buildRows(ev) {
   const pts = (HIST && HIST.events[String(ev.id)]) || [];
@@ -539,7 +545,7 @@ function drawTrend() {
   // 세로 눈금(순위)
   (logS ? logTicks(ylo, yhi) : niceTicks(ylo, yhi, 5)).forEach(v => {
     const y = Y(v); g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(L + pw, y); g.stroke();
-    g.fillStyle = muted; g.textAlign = "right"; g.fillText(nf.format(v), L - 6, y);
+    g.fillStyle = muted; g.textAlign = "right"; g.fillText(pgNum(v), L - 6, y);
   });
   // 가로 눈금(시각)
   const tk = timeTicks(t0, t1, pw); g.textAlign = "center"; g.textBaseline = "top";
@@ -566,7 +572,7 @@ function drawTrend() {
     g.strokeStyle = muted; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(x, T); g.lineTo(x, T + ph); g.stroke(); g.setLineDash([]);
     vis.forEach(p => { const v = r.r[p]; if (!(v > 0)) return; g.fillStyle = PALETTE[TREND.pcts.indexOf(p) % PALETTE.length]; g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.arc(x, Y(v), 4, 0, 6.2832); g.fill(); g.stroke(); });
   }
-  note.textContent = "기록 " + allRows.filter(r => !r.ext).length + "개 · " + hhmm(allRows[0].t) + " ~ " + hhmm(tEnd) + " (한국 시간) · 값이 바뀐 시점마다 기록돼요";
+  note.textContent = "기록 " + allRows.filter(r => !r.ext).length + "개 · " + kstShort(allRows[0].t) + " ~ " + kstShort(tEnd) + " (한국 시간) · 값이 바뀐 시점마다 기록돼요";
   cv._g = { rows, vis, X, L, pw, T, ph, t0, t1 };
   showInfo(rows, vis);
 }
@@ -574,15 +580,15 @@ function drawTrend() {
 function showInfo(rows, vis) {                 // 그래프 위 정보칸: 짚은 시점(없으면 가장 최근 값)의 순위를 보여 줌 — 그래프를 가리지 않음
   const box = document.getElementById("tm-info"); box.hidden = false;
   const picked = TREND.hi != null && rows[TREND.hi], r = picked || rows[rows.length - 1];
-  const head = el("div", "tm-ih"), left = el("b", "", hhmm(r.t));
+  const head = el("div", "tm-ih"), left = el("b", "", kstShort(r.t));
   left.append(el("small", "", picked ? "선택한 시점" : "가장 최근"));
-  head.append(left, el("span", "", r.total ? "참가자 " + nf.format(r.total) + "명" : ""));
+  head.append(left, el("span", "", r.total ? "참가자 " + pgNum(r.total) + "명" : ""));
   const grid = el("div", "tm-ig");
   vis.forEach(p => {
     if (!(r.r[p] > 0)) return;
     const row = document.createElement("div"), dot = document.createElement("i");
     dot.style.background = PALETTE[TREND.pcts.indexOf(p) % PALETTE.length];
-    row.append(dot, el("em", "", "상위 " + p + "%"), el("b", "", nf.format(r.r[p]) + "위")); grid.append(row);
+    row.append(dot, el("em", "", "상위 " + p + "%"), el("b", "", pgNum(r.r[p]) + "위")); grid.append(row);
   });
   box.replaceChildren(head, grid);
 }
@@ -612,7 +618,7 @@ const ghTok = () => { try { return localStorage.getItem("gh_token") || ""; } cat
 const ghHead = () => ({ Authorization: "Bearer " + ghTok(), Accept: "application/vnd.github+json" });
 const kstLocal = ts => new Date((ts + 9 * 3600) * 1000).toISOString().slice(0, 16);
 const fromKstLocal = v => Math.floor(Date.parse(v + ":00+09:00") / 1000);
-const kstLabel = ts => { const d = new Date((ts + 9 * 3600) * 1000); return (d.getUTCMonth() + 1) + ". " + d.getUTCDate() + ". " + String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0"); };
+const kstLabel = ts => kstShort(ts * 1000);
 const cutRank = (total, pct) => pct >= 100 ? total : Math.max(1, Math.floor(total * pct / 100 + 1e-9));
 
 async function ghLoad() {
@@ -694,7 +700,7 @@ async function edRun(fn, okMsg) {
   ED.msg = okMsg || "저장됐어요. 사이트 전체에는 약 2~3분 뒤(자동 갱신) 반영돼요."; ED.form = null; edApply(); edRender();
 }
 function edDesc(e) {
-  if (e.op === "set") return (e.prev ? "점 수정 " : "점 추가 ") + kstLabel(e.ts) + " · 참가자 " + nf.format(e.to.total);
+  if (e.op === "set") return (e.prev ? "점 수정 " : "점 추가 ") + kstLabel(e.ts) + " · 참가자 " + pgNum(e.to.total);
   if (e.op === "del") return "점 삭제 " + kstLabel(e.ts);
   if (e.op === "event") return "대회 정보 " + Object.keys(e.to).map(f => f === "name_ko" ? "이름 “" + e.to[f] + "”" : "종료 " + kstLabel(e.to[f])).join(", ");
   return e.op;
@@ -732,7 +738,7 @@ function edRender() {
   if (ED.form) sec2.append(edForm(ED.form, id, rows));
   const list = el("div", "ed-list");
   rows.slice(0, ED.more).forEach(r => {
-    const li = el("div", "ed-row"); li.append(el("span", "", kstLabel(r.ts)), el("span", "", "참가자 " + nf.format(r.total)));
+    const li = el("div", "ed-row"); li.append(el("span", "", kstLabel(r.ts)), el("span", "", "참가자 " + pgNum(r.total)));
     li.append(edBtn("수정", () => { ED.form = { mode: "edit", old: r, ts: r.ts, total: r.total, pcts: r.pcts.slice(), ranks: r.ranks.slice() }; edRender(); }),
       edBtn("삭제", () => { if (!window.confirm(kstLabel(r.ts) + " 기록을 삭제할까요? (수정 기록에서 되돌릴 수 있어요)")) return;
         edRun(() => ghSave(() => [{ op: "del", id: ev.id, ts: r.ts, prev: { total: r.total, tiers: toTiers(r) } }], "기록 점 삭제: " + ev.name_ko)); }));
@@ -791,7 +797,7 @@ function oldHist(ver) {                            // 과거 기록 글자: 기�
   if (LS.get("gk_old_v") === ver && LS.get("gk_old")) return Promise.resolve(LS.get("gk_old"));
   const pre = window.__GK && window.__GK.o;
   if (window.__GK) window.__GK.o = null;           // 미리 받은 것은 한 번만 씀
-  const save = t => { LS.set("gk_old", t); LS.set("gk_old_v", ver); return t; };
+  const save = t => { try { localStorage.setItem("gk_old", t); localStorage.setItem("gk_old_v", ver); } catch (e) {} return t; };   // 저장이 꽉 차 글자를 못 넣으면 지문도 안 바꿈(옛 글자에 새 지문이 붙지 않게)
   const canSha = !!(window.crypto && crypto.subtle);
   const fetchV = () => fetch("hist_old.json?v=" + ver).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(t => { JSON.parse(t); return canSha ? sha10(t).then(h => (h === ver ? save(t) : t)) : save(t); });   // 깨진 답·지문이 다른 옛 판은 기기에 남기지 않음(남으면 지문이 바뀔 때까지 그래프가 안 나옴, 2026-12-22)
@@ -799,10 +805,11 @@ function oldHist(ver) {                            // 과거 기록 글자: 기�
   return pre.then(t => (t ? sha10(t).then(h => (h === ver ? save(t) : null)) : null)).catch(() => null).then(t => t || fetchV());
 }
 function histOf(liveText) {                        // → {key, live, old} 또는 null. 옛 방식(hist_live.json 없음)이면 {key, full: history.json 전체}
+  if (curHObj && curHObj.ok && liveText === curHObj.live) return Promise.resolve(curHObj);   // 보던 것과 같은 글자면 다시 풀지 않음(ok = 과거 기록이 그 지문의 것)
   if (!liveText) return fetch("history.json", { cache: "no-store" }).then(r => (r.ok ? r.text() : null)).catch(() => null)
     .then(t => (t ? { key: "full:" + t.length + ":" + t.slice(-64), full: t } : null));
   const lv = JSON.parse(liveText);
-  return oldHist(lv.old).then(o => ({ key: liveText + "|" + lv.old, live: liveText, old: o })).catch(() => null);
+  return oldHist(lv.old).then(o => ({ key: liveText + "|" + lv.old, live: liveText, old: o, ok: LS.get("gk_old_v") === lv.old })).catch(() => null);
 }
 function parseHist(h) {
   if (!h) return null;
@@ -836,16 +843,17 @@ function loadAll(first) {                          // 데이터·기록을 새�
   const ph = pl.then(histOf).catch(() => null);
   if (first) {                                     // 지난 자료가 있으면 먼저 그림
     const oD = LS.get("gk_data"), oL = LS.get("gk_live"), oV = LS.get("gk_old_v"), oO = LS.get("gk_old");
-    const oh = oL && oO && oV ? { key: oL + "|" + oV, live: oL, old: oO } : null;
+    const oh = oL && oO && oV ? { key: oL + "|" + oV, live: oL, old: oO, ok: oL.slice(0, 60).includes('"old":"' + oV + '"') } : null;
     if (oD) { try { applyData(oD, oh); curHObj = oh; } catch (e) { curD = curH = null; state.events = []; } }
   }
   return pd.then(dText => {
-      if (dText !== curD) dataOf(dText);           // 깨진 답이면 여기서 멈춤: 기기에 남은 지난 자료를 덮지 않음(2026-12-22)
+      const isNew = dText !== curD;
+      if (isNew) dataOf(dText);                    // 깨진 답이면 여기서 멈춤: 기기에 남은 지난 자료를 덮지 않음(2026-12-22)
       loadedAt = Date.now();
-      LS.set("gk_data", dText);
+      if (isNew) LS.set("gk_data", dText);         // 보던 것과 같으면 기기에 다시 쓰지 않음(기록도 같음)
       if (!curD) applyData(dText, curHObj);        // 처음 보는 기기: 목록부터 바로 그림(그래프 버튼은 기록이 오면 생김)
       return ph.then(h => {
-        if (h && h.live) LS.set("gk_live", h.live);
+        if (h && h.live && h !== curHObj) LS.set("gk_live", h.live);
         if (h) curHObj = h;
         applyData(dText, h || curHObj);
       });
@@ -862,7 +870,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 }
 // 새 판 확인(2026-12-14) = 공통 pgVer(맨 위 @common): 옆의 version.txt가 이 파일의 판(PB, tools/pages/page_ver.py가 넣음)과 다르면 옛 파일(폰이 복원한 탭·브라우저 캐시)이므로
 // 한 번만 새로 받아 새로고침. 쓰는 중(그래프 창이 열림·입력 칸에 씀)이면 끝난 뒤 바로(2026-12-19 사용자 "가계부에 했던거"). index.html을 고친 뒤 page_ver.py
-var PB='067e702e';
+var PB='e1492487';
 function verCheck() { pgVer({ ver: PB, key: "gkBuild", busy: inUse }); }
 function inUse() {                                 // 그래프 창(편집 패널 포함)이 열렸거나 입력 칸에 쓰는 중
   const a = document.activeElement;

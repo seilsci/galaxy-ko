@@ -9,13 +9,13 @@ const NOW = '2026-12-20T12:00:00+09:00', T = Date.parse(NOW) / 1000, H = 3600, i
 const ev = (id, name, total, o) => Object.assign({ id, src: 'discord', name_ko: name, name_en: name, name_zh: null, status: 'active', total, created_at: iso(-90), updated_at: iso(-1), ends_at: T + 50 * H, tiers: [{ pct: 10, rank: total / 10 }, { pct: 100, rank: total }] }, o);
 const EVENTS = [ev(1, '진행 컵', 1000), ev(2, '기록 없는 컵', 500, { ends_at: null }), ev(3, '옛 컵', 3000, { status: 'finished', ends_at: T - 300 * H, updated_at: iso(-300) }), ev(4, '어제 끝난 컵', 2000, { ends_at: T - 20 * H, updated_at: iso(-20) })];
 const line = (total, h) => [[T + (h - 5) * H, total - 100, [(total - 100) / 10, total - 100], [10, 100]], [T + h * H, total, [total / 10, total]]];
-// 자료 폴더 하나. change = {data: 글, live: 글, old: 글}로 바꿔 쓸 수 있음
+// 자료 폴더 하나. put(파일, 글) = 바꿔 쓰기, live({번호: 기록}) = 진행 중 기록에 더한 것으로 바꾸기
 async function site(events, more) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gk_pf_')), put = (f, t) => fs.writeFileSync(path.join(dir, f), t), old = JSON.stringify({ v: 1, events: { 3: line(3000, -300) } });
   for (const f of ['index.html', 'version.txt']) fs.copyFileSync(path.join(__dirname, '..', 'docs', f), path.join(dir, f));
   put('data.json', JSON.stringify({ latest_update: iso(-1), events: events || EVENTS, merged: [] })); put('hist_old.json', old);
-  put('hist_live.json', JSON.stringify({ v: 1, old: crypto.createHash('sha1').update(old).digest('hex').slice(0, 10), events: Object.assign({ 1: line(1000, -1), 4: line(2000, -20) }, more) }));
-  const w = await web(dir), hits = {}, bad = w.bad; w.put = put; w.end = () => { w.close(); fs.rmSync(dir, { recursive: true, force: true }); }; return w;
+  const live = add => put('hist_live.json', JSON.stringify({ v: 1, old: crypto.createHash('sha1').update(old).digest('hex').slice(0, 10), events: Object.assign({ 1: line(1000, -1), 4: line(2000, -20) }, more, add) })); live();
+  const w = await web(dir); w.put = put; w.live = live; w.end = () => { w.close(); fs.rmSync(dir, { recursive: true, force: true }); }; return w;
 }
 const BAD = { '서버 오류(503)': 503, 끊김: 0, 'HTML 쪽': '<html>오류</html>', '잘린 JSON': '{"events":[{"id":1', '빈 글': '', null: 'null', '목록 없는 답': '{}' };
 const names = p => p.$$eval('#list article.event h2', a => a.map(e => e.textContent)), graphs = p => p.$$eval('#list button.trend', a => a.length), cards = (p, n) => wait(p, n => document.querySelectorAll('#list article.event').length === n, n, 9000);
@@ -57,6 +57,22 @@ async function hist(log) {
       await p.evaluate(t => { for (const k of ['gk_data', 'gk_live', 'gk_old']) localStorage.setItem(k, t); localStorage.setItem('gk_old_v', 'x'); sessionStorage.setItem('gk_ym', t); }, t); await again(); if (!await cards(p, 2)) return t + ': 안 나옴 ' + (await box(p)).slice(0, 50);
       await p.evaluate(t => localStorage.setItem('gk_data', t), t); w.bad = { 'data.json': 404 }; await again(); if (!await wait(p, () => document.querySelector('#list .empty button'))) return t + ' + 끊김: 단추가 없음 ' + (await box(p)).slice(0, 50); w.bad = {};
     }
+  });
+  await step('목록: 보던 것과 같은 자료면 기기에 다시 안 쓰고, 바뀐 것만 씀', async () => {
+    w.bad = {}; await clear(p); await again(); await cards(p, 2); await wait(p, () => localStorage.getItem('gk_old_v') && localStorage.getItem('gk_live'));
+    const wrote = async () => { await p.evaluate(() => { if (window.__set) return window.__set = []; window.__set = []; const f = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { window.__set.push(k); return f.call(this, k, v); }; }); await p.evaluate(() => { loadAll(); return new Promise(z => setTimeout(z, 400)); }); return p.evaluate(() => window.__set.sort()); };
+    eq(await wrote(), [], '같은 자료'); w.live({ 9: line(100, -1) }); await again(); await cards(p, 2); await wait(p, () => /"9":/.test(localStorage.getItem('gk_live'))); w.live(); eq(await wrote(), ['gk_live'], '기록만 바뀜');
+    w.put('data.json', JSON.stringify({ latest_update: iso(0), events: EVENTS, merged: [] })); eq(await wrote(), ['gk_data'], '목록만 바뀜');
+  });
+  await step('목록: 기기에 남은 과거 기록이 지금 지문의 것이 아니면 새로 받음, 저장이 꽉 차면 지문도 안 바꿈', async () => {
+    await p.evaluate(() => { localStorage.setItem('gk_old', '{"v":1,"events":{}}'); localStorage.setItem('gk_old_v', '0123456789'); }); await again(); await cards(p, 2); await fin(p); if (!await wait(p, () => document.querySelectorAll('#list button.trend').length === 2)) return '옛 과거 기록을 그대로 씀';
+    const now = await p.evaluate(() => localStorage.getItem('gk_old_v')); await p.evaluate(() => { localStorage.setItem('gk_old', '{"v":1,"events":{}}'); localStorage.setItem('gk_old_v', '0123456789'); });
+    const full = await p.evaluate(v => { const f = Storage.prototype.setItem; Storage.prototype.setItem = function (k, x) { if (k === 'gk_old') throw new Error('꽉 참'); return f.call(this, k, x); }; return oldHist(v).then(t => [t.length > 30, localStorage.getItem('gk_old_v')]); }, now); eq(full, [true, '0123456789'], '저장이 꽉 찬 기기[받은 글, 지문]');
+  });
+  await step('목록: 이름순·한국 시각·쉼표 글자가 브라우저가 만드는 것과 같음', async () => {
+    const names = [...new Set(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'docs', 'data.json'), 'utf8')).events.map(e => e.name_ko))].slice(0, 160).concat(['가 컵', '각 컵', '가z', '나 컵', '컵 2', '컵 10', '컵 a', 'Zebra', 'apple', 'Apple 2', 'apple 10', 'Citroën', 'Citroen', '', ' ', '12', '3']);
+    eq(await p.evaluate(a => { const c = new Intl.Collator('ko', { numeric: true, sensitivity: 'base' }), bad = []; for (const x of a) for (const y of a) if (Math.sign(byName(x, y)) !== Math.sign(c.compare(x, y))) bad.push(x + ' / ' + y); return bad.slice(0, 5); }, names), [], '이름순이 다른 짝');
+    eq(await p.evaluate(() => { const o = { timeZone: 'Asia/Seoul', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }, bad = [], t0 = Date.UTC(2025, 11, 30); for (let i = 0; i < 400; i++) { const t = t0 + i * 86399e3 + i * 61e3, d = new Date(t).toISOString(); for (const [f, m] of [[kstFull, 'long'], [kstShort, 'numeric']]) { const x = new Date(t).toLocaleString('ko-KR', Object.assign({ month: m }, o)); if (f(t) !== x || f(d) !== x) bad.push(x + ' / ' + f(t)); } } for (const n of [0, 7, 999, 1000, 12345, 1234567, 1e9, -1234, 0.5, 1234.56]) { const x = new Intl.NumberFormat('ko-KR').format(n); if (pgNum(n) !== x) bad.push(x + ' / ' + pgNum(n)); } return bad.slice(0, 5).concat(kstShort('없음'), kstShort(undefined), kstLabel(1766200000) === kstShort(1766200000e3)); }), ['Invalid Date', 'Invalid Date', true], '한국 시각·쉼표');
   });
   await step('목록: 5분 뒤 돌아오면 새로 받고, 그래프 창이 열려 있으면 닫은 뒤', async () => {
     w.bad = {}; await clear(p); await again(); await cards(p, 2); await wait(p, () => document.querySelector('#list button.trend')); const back = m => p.clock.setSystemTime(new Date(Date.parse(NOW) + m * 6e4)).then(() => p.evaluate(() => window.dispatchEvent(new Event('focus'))));
