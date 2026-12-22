@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-22T15:36:17+00:00",
+ "latest_update": "2026-12-22T23:34:59+00:00",
  "events": [
+  {
+   "id": 1798416000733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1798416000,
+   "total": 63580,
+   "created_at": "2026-12-22T23:34:59+00:00",
+   "updated_at": "2026-12-22T23:34:59+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 6358
+    },
+    {
+     "pct": 20,
+     "rank": 12716
+    },
+    {
+     "pct": 30,
+     "rank": 19074
+    },
+    {
+     "pct": 40,
+     "rank": 25432
+    },
+    {
+     "pct": 50,
+     "rank": 31790
+    },
+    {
+     "pct": 60,
+     "rank": 38148
+    },
+    {
+     "pct": 70,
+     "rank": 44506
+    },
+    {
+     "pct": 80,
+     "rank": 50864
+    },
+    {
+     "pct": 90,
+     "rank": 57222
+    },
+    {
+     "pct": 100,
+     "rank": 63580
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 15,
+    "f": 0.18
+   }
+  },
   {
    "id": 1799312400510,
    "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
@@ -43,65 +102,6 @@
     "few": true,
     "err": 49,
     "f": 0.01
-   }
-  },
-  {
-   "id": 1798416000733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1798416000,
-   "total": 53293,
-   "created_at": "2026-12-22T11:30:59+00:00",
-   "updated_at": "2026-12-22T11:30:59+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 5329
-    },
-    {
-     "pct": 20,
-     "rank": 10658
-    },
-    {
-     "pct": 30,
-     "rank": 15987
-    },
-    {
-     "pct": 40,
-     "rank": 21317
-    },
-    {
-     "pct": 50,
-     "rank": 26646
-    },
-    {
-     "pct": 60,
-     "rank": 31975
-    },
-    {
-     "pct": 70,
-     "rank": 37305
-    },
-    {
-     "pct": 80,
-     "rank": 42634
-    },
-    {
-     "pct": 90,
-     "rank": 47963
-    },
-    {
-     "pct": 100,
-     "rank": 53293
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 15,
-    "f": 0.09
    }
   },
   {
