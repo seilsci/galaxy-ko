@@ -17,8 +17,8 @@ from history import to_epoch
 
 API = "https://discord.com/api/v10"
 UA = "DiscordBot (https://github.com/seilsci/galaxy-ko, 1.0)"
-TIER = re.compile(r"TOP\s*(\d+(?:\.\d+)?)\s*%\D{0,8}?Rank\s*([\d,]+)", re.I)
-PLAYERS = re.compile(r"Players\s*:?\s*([\d,]+)", re.I)
+TIER = re.compile(r"TOP\s*(\d+(?:\.\d+)?)\s*%\D{0,8}?Rank\s*(\d[\d,]*)", re.I)
+PLAYERS = re.compile(r"Players\s*:?\s*(\d[\d,]*)", re.I)
 STAMP = re.compile(r"<t:(\d{9,11})(?::[a-zA-Z])?>")
 
 

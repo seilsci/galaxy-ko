@@ -5,6 +5,7 @@
 기존 data.json에 있던 대회는 출처에서 사라져도 지우지 않고 보존한다(병합). 한쪽 출처가 실패해도 다른 쪽으로 계속하고, 둘 다 실패하면 덮어쓰지 않는다.
 """
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -15,7 +16,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, merge_histories, save_history, drop_points, clean_monotone, edit_states, apply_point_edits, expand, floor_tiers, normalize_ranks, spike_margins, UP_SPIKE, SLOPE_TOL, forecast_final
+from history import add_snapshot, load_history, load_saved, to_epoch, merge_histories, save_history, drop_points, clean_monotone, edit_states, apply_point_edits, expand, floor_tiers, normalize_ranks, spike_margins, UP_SPIKE, SLOPE_TOL, forecast_final
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -67,6 +68,10 @@ def fetch_all(key):
             body = e.read().decode("utf-8", "replace")[:200]
             raise SourceError(f"원본 서버가 키를 거절했습니다(HTTP {e.code}): {body}\n"
                      "→ 원본 사이트가 예전(legacy) API 키를 끈 경우입니다. 새 키(sb_publishable_…)를 저장소 Secrets의 SUPABASE_ANON_KEY에 넣으세요.")
+        except (OSError, ValueError, http.client.HTTPException) as e:      # 연결 끊김·시간 넘김·JSON이 아닌 오류 쪽
+            raise SourceError(f"원본 서버에서 받지 못함({type(e).__name__})") from None
+        if not isinstance(batch, list):
+            raise SourceError("원본 서버의 답이 대회 목록이 아님")
         rows += batch
         if len(batch) < PAGE:
             return rows
@@ -167,16 +172,19 @@ def resolve_total(total, tiers):
 
 
 def build_event(row, glossary, cache):
+    """원본 사이트의 한 줄 → 대회. 번호가 없거나 모양이 다르면 예외(부르는 쪽이 그 줄만 건너뜀), 숫자·날짜가 아닌 값은 없는 것으로 친다."""
     zh = (row.get("event_name") or "").strip()
     tiers = parse_tiers(row.get("tier_ranks"))
+    total = row.get("total_participants")
+    when = lambda k: row.get(k) if to_epoch(row.get(k)) else None
     return {
-        "id": row["id"],
+        "id": int(row["id"]),
         "name_ko": translate_name(zh, glossary, cache),
         "name_zh": zh,
         "status": row.get("status"),
-        "total": resolve_total(row.get("total_participants"), tiers),
-        "created_at": row.get("created_at"),
-        "updated_at": row.get("updated_at"),
+        "total": resolve_total(total if isinstance(total, (int, float)) else None, tiers),
+        "created_at": when("created_at"),
+        "updated_at": when("updated_at"),
         "tiers": tiers,
     }
 
@@ -246,9 +254,13 @@ def load_supabase_events(glossary, cache):
                 continue
         else:
             return None, why.split("\n")[0][:80] + f" / 원본 사이트 화면에서 찾은 키 {len(cands)}개도 안 됨(원본 사이트도 멈춘 상태일 수 있음)"
-    if not rows:
-        return None, "받아온 데이터 없음"
-    return [build_event(r, glossary, cache) for r in rows], ""
+    events = []
+    for r in rows:
+        try:
+            events.append(build_event(r, glossary, cache))
+        except (AttributeError, KeyError, TypeError, ValueError) as e:     # 모양이 다른 줄 하나가 전체 갱신을 막지 않게
+            print(f"[원본 사이트] 읽지 못한 줄 건너뜀({type(e).__name__})", file=sys.stderr)
+    return (events, "") if events else (None, "받아온 데이터 없음")
 
 
 def load_discord_events(glossary, cache, now):
@@ -477,7 +489,7 @@ def force_finished(events, names):
 def main():
     glossary = load_json(GLOSSARY_PATH, {})
     cache = load_json(CACHE_PATH, {})
-    old = load_json(OUT_PATH, {})
+    old = load_saved(OUT_PATH, {"events": []})
     now = int(time.time())
 
     sb_events, sb_err = load_supabase_events(glossary, cache)

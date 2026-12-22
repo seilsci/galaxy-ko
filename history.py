@@ -12,15 +12,21 @@ from pathlib import Path
 HISTORY_PATH = Path(__file__).resolve().parent / "docs" / "history.json"
 
 
+def load_saved(path, empty):
+    """지난번에 저장한 자료(data.json·history.json). 파일이 없으면 처음이라 empty, 있는데 못 읽으면 멈춤 — 빈 것으로 보고 이어 가면 지난 대회·기록이 모두 사라짐."""
+    if not path.exists():
+        return empty
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        data = None
+    if not isinstance(data, dict) or not isinstance(data.get("events"), type(empty["events"])):
+        raise SystemExit(f"{path.name}이 깨져 있어 덮어쓰지 않고 멈춤(git에서 앞 판으로 되돌린 뒤 다시 실행)")
+    return data
+
+
 def load_history(path=HISTORY_PATH):
-    if path.exists():
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            if isinstance(data, dict) and isinstance(data.get("events"), dict):
-                return data
-        except json.JSONDecodeError:
-            pass
-    return {"v": 1, "events": {}}
+    return load_saved(path, {"v": 1, "events": {}})
 
 
 def to_epoch(iso):

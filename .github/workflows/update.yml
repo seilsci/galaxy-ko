@@ -20,6 +20,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10   # 보통 20초. 바깥 사이트가 답을 안 줘도 다음 실행을 막지 않게
     steps:
       - uses: actions/checkout@v5
 
