@@ -1,5 +1,5 @@
 {
- "latest_update": "2026-12-22T11:32:00+00:00",
+ "latest_update": "2026-12-22T15:36:17+00:00",
  "events": [
   {
    "id": 1799312400510,
@@ -8,40 +8,41 @@
    "name_en": "Teenage Mutant Ninja Turtles Spotlight",
    "status": "active",
    "ends_at": 1799312400,
-   "total": 7993,
-   "created_at": "2026-12-22T11:32:00+00:00",
-   "updated_at": "2026-12-22T11:32:00+00:00",
+   "total": 8000,
+   "created_at": "2026-12-22T15:36:17+00:00",
+   "updated_at": "2026-12-22T15:36:17+00:00",
    "tiers": [
     {
-     "pct": 1,
-     "rank": 79
+     "pct": 5,
+     "rank": 400
     },
     {
      "pct": 10,
-     "rank": 799
+     "rank": 800
     },
     {
      "pct": 25,
-     "rank": 1998
+     "rank": 2000
     },
     {
      "pct": 50,
-     "rank": 3996
+     "rank": 4000
     },
     {
      "pct": 75,
-     "rank": 5994
+     "rank": 6000
     },
     {
      "pct": 100,
-     "rank": 7993
+     "rank": 8000
     }
    ],
    "src": "discord",
    "forecast": {
-    "total": 160000,
-    "err": 165,
-    "f": 0.0
+    "total": 14000,
+    "few": true,
+    "err": 49,
+    "f": 0.01
    }
   },
   {
