@@ -337,6 +337,13 @@ def make():
     go("하루 뒤: 화면에서 고친 것·숫자가 뚝 떨어진 것", 25)
     news(30, 97)
     go("나흘 뒤", 97)
+    # 끝난 대회의 종료 시각을 고치면 마감 전 예상도 새 종료 시각으로 다시 셈하고(그 뒤 기록은 안 봄), 셈할 기록이 모자라면 안 보임. 그대로면 다시 셈하지 않음(2026-12-23, Duet PR #15)
+    over = json.loads((w.dir / "end_overrides.json").read_text(encoding="utf-8"))
+    w.put("end_overrides", over + [{"id": eid("Weekly Race", end(1)), "ends_at": end(1) - 33 * H}, {"id": eid("Moved", end(2)), "ends_at": FIX - 9 * H}, {"id": eid("Shift Cup", end(3, 18)), "ends_at": FIX - 5 * H}])   # 기록 시각과 똑같은 종료 시각 · 기록 1개 · 딱 2개
+    go("끝난 대회의 종료 시각을 고침", 98)
+    go("고친 뒤 한 번 더", 99)
+    w.put("end_overrides", over)
+    go("고친 것을 되돌림", 100)
     shutil.rmtree(w.dir, ignore_errors=True)
     return json.loads(json.dumps(out, ensure_ascii=False))
 

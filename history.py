@@ -571,3 +571,16 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
                     **({"few": True} if peers < 3 else {}),     # 규모 3배 이내 지난 대회가 3개 미만 → 화면에 '표본 부족'(큰 대회 자료로 계산한 값, 2026-12-17)
                     "err": max(1, round(_wquantile(errs, ws, 0.75) * 100)), "f": round(f, 2)}
     return out
+
+
+def forecast_before_end(history, events, e):
+    """끝난 대회 e의 '마감 전 예상'을 지금 종료 시각(ends_at) 기준으로 계산한다: 종료 전 마지막 기록까지만 보고 그 시점에서 forecast_final을 부름(최종 인원은 안 씀, 기록·카드를 바꾸지 않음).
+    crawl.py(종료 시각이 바뀐 대회)와 tools/backfill_forecast.py(값이 없는 대회)가 같이 씀. 반환: {total, err, f, at, end, few?}, 종료 전 기록이 2점 미만이면 None."""
+    eid, end = str(e["id"]), e["ends_at"]
+    rows = [r for r in history["events"].get(eid) or [] if r[0] < end]
+    if len([r for r in expand(rows) if r[1]]) < 2:
+        return None
+    at = rows[-1][0]
+    evs = [dict(x, status="active", total=None, updated_at=None) if str(x["id"]) == eid else x for x in events]
+    fc = forecast_final(dict(history, events=dict(history["events"], **{eid: rows})), evs, now_ts=at + 1).get(eid)
+    return dict(fc, at=at, end=end) if fc else None

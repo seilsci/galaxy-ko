@@ -1,5 +1,5 @@
 {
- "latest_update": "2026-12-22T11:32:00+00:00",
+ "latest_update": "2026-12-22T15:36:17+00:00",
  "events": [
   {
    "id": 1799312400510,
@@ -8,40 +8,41 @@
    "name_en": "Teenage Mutant Ninja Turtles Spotlight",
    "status": "active",
    "ends_at": 1799312400,
-   "total": 7993,
-   "created_at": "2026-12-22T11:32:00+00:00",
-   "updated_at": "2026-12-22T11:32:00+00:00",
+   "total": 8000,
+   "created_at": "2026-12-22T15:36:17+00:00",
+   "updated_at": "2026-12-22T15:36:17+00:00",
    "tiers": [
     {
-     "pct": 1,
-     "rank": 79
+     "pct": 5,
+     "rank": 400
     },
     {
      "pct": 10,
-     "rank": 799
+     "rank": 800
     },
     {
      "pct": 25,
-     "rank": 1998
+     "rank": 2000
     },
     {
      "pct": 50,
-     "rank": 3996
+     "rank": 4000
     },
     {
      "pct": 75,
-     "rank": 5994
+     "rank": 6000
     },
     {
      "pct": 100,
-     "rank": 7993
+     "rank": 8000
     }
    ],
    "src": "discord",
    "forecast": {
-    "total": 160000,
-    "err": 165,
-    "f": 0.0
+    "total": 14000,
+    "few": true,
+    "err": 49,
+    "f": 0.01
    }
   },
   {
@@ -202,8 +203,8 @@
    "name_ko": "GT by Citroën Car Hunt Riot",
    "name_zh": "GT by Citroën Car Hunt Riot",
    "name_en": "GT by Citroën Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1798016400,
+   "status": "finished",
+   "ends_at": 1797930000,
    "total": 40722,
    "created_at": "2026-12-22T07:53:55+00:00",
    "updated_at": "2026-12-22T07:53:55+00:00",
@@ -234,10 +235,12 @@
     }
    ],
    "src": "discord",
-   "forecast": {
-    "total": 48000,
-    "err": 15,
-    "f": 0.79
+   "forecast_last": {
+    "at": 1797926035,
+    "end": 1797930000,
+    "err": 1,
+    "f": 0.99,
+    "total": 41100
    }
   },
   {
@@ -245,8 +248,8 @@
    "name_ko": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
    "name_zh": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
    "name_en": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "status": "active",
-   "ends_at": 1798016400,
+   "status": "finished",
+   "ends_at": 1797930000,
    "total": 16178,
    "created_at": "2026-12-22T07:15:17+00:00",
    "updated_at": "2026-12-22T07:15:17+00:00",
@@ -277,10 +280,12 @@
     }
    ],
    "src": "discord",
-   "forecast": {
-    "total": 21000,
-    "err": 13,
-    "f": 0.78
+   "forecast_last": {
+    "at": 1797923717,
+    "end": 1797930000,
+    "err": 3,
+    "f": 0.98,
+    "total": 16500
    }
   },
   {
@@ -483,6 +488,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1797810917,
+    "end": 1797811200,
     "err": 4,
     "f": 0.99,
     "total": 124200
@@ -539,6 +545,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1797541804,
+    "end": 1797552000,
     "err": 3,
     "f": 0.98,
     "total": 55800
@@ -583,6 +590,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1797496257,
+    "end": 1797498000,
     "err": 1,
     "f": 0.99,
     "few": true,
@@ -628,6 +636,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1797495780,
+    "end": 1797498000,
     "err": 1,
     "f": 0.99,
     "total": 50100
@@ -668,6 +677,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1797401229,
+    "end": 1797411600,
     "err": 1,
     "f": 0.99,
     "total": 125000
@@ -728,6 +738,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1797322062,
+    "end": 1797325200,
     "err": 1,
     "f": 0.99,
     "total": 142000
@@ -788,6 +799,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1797211246,
+    "end": 1797238800,
     "err": 9,
     "f": 0.95,
     "total": 188000
@@ -848,6 +860,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1797196028,
+    "end": 1797206400,
     "err": 4,
     "f": 0.98,
     "total": 118000
@@ -904,6 +917,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796936697,
+    "end": 1796947200,
     "err": 3,
     "f": 0.98,
     "total": 55700
@@ -944,6 +958,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796892913,
+    "end": 1796893200,
     "err": 3,
     "f": 0.99,
     "total": 149100
@@ -984,6 +999,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796892823,
+    "end": 1796893200,
     "err": 3,
     "f": 0.99,
     "total": 157000
@@ -1024,6 +1040,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796892711,
+    "end": 1796893200,
     "err": 3,
     "f": 0.99,
     "total": 190000
@@ -1072,6 +1089,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796892490,
+    "end": 1796893200,
     "err": 4,
     "f": 0.99,
     "total": 472000
@@ -1116,6 +1134,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796881320,
+    "end": 1796893200,
     "err": 3,
     "f": 0.99,
     "total": 44100
@@ -1160,6 +1179,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796713553,
+    "end": 1796720400,
     "err": 3,
     "f": 0.98,
     "total": 65200
@@ -1220,6 +1240,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796584626,
+    "end": 1796601600,
     "err": 4,
     "f": 0.96,
     "total": 120000
@@ -1280,6 +1301,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796382958,
+    "end": 1796461200,
     "err": 14,
     "f": 0.73,
     "total": 180000
@@ -1336,6 +1358,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1796340129,
+    "end": 1796342400,
     "err": 1,
     "f": 0.99,
     "total": 80600
@@ -1396,6 +1419,7 @@
    "src": "discord",
    "forecast_last": {
     "at": 1795996177,
+    "end": 1796029200,
     "err": 1,
     "f": 0.99,
     "total": 388000

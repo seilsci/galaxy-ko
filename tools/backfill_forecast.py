@@ -8,7 +8,7 @@
   python3 tools/backfill_forecast.py          # 빈 대회를 계산해 보여 줌(파일은 안 바꿈)
   python3 tools/backfill_forecast.py --write  # 위 결과를 forecast_last.json에 넣음
 계산: 지금 예측 방식 + 지금 가진 자료 전부(그 대회보다 나중에 끝난 대회도 학습에 씀). 그 대회 기록만 종료 시각 전 마지막 점까지로 잘라
-      그 시점에서 forecast_final을 부름(tools/forecast_backtest.py의 재현과 같은 방법).
+      그 시점에서 forecast_final을 부름(history.forecast_before_end, 종료 시각이 바뀐 대회를 crawl.py가 다시 계산할 때도 같은 함수).
 대상: 기록이 2점 이상(화면에 그래프가 생기는 대회)이고 종료 시각이 있는 끝난 대회.
 통과 기준: 대상마다 값이 나오고, 이미 있던 값은 하나도 안 바뀜.
 """
@@ -20,19 +20,6 @@ sys.path.insert(0, str(ROOT))
 import history as h  # noqa: E402
 
 PATH = ROOT / "forecast_last.json"
-
-
-def predict(H, events, e):
-    """끝난 대회 e를 종료 전 마지막 기록 시점에서 지금 자료로 예측 → {total, err, f, at, few?} 또는 None."""
-    eid = str(e["id"])
-    rows = [r for r in H["events"].get(eid) or [] if r[0] < e["ends_at"]]
-    if len([r for r in h.expand(rows) if r[1]]) < 2:
-        return None
-    tc = rows[-1][0]
-    ev = [dict(x, status="active", total=None, updated_at=None) if str(x["id"]) == eid else x for x in events]
-    H2 = dict(H, events=dict(H["events"], **{eid: rows}))
-    fc = h.forecast_final(H2, ev, now_ts=tc + 1).get(eid)
-    return dict(fc, at=tc) if fc else None
 
 
 def main():
@@ -47,7 +34,7 @@ def main():
         eid = str(e["id"])
         if e.get("dup_of") or e.get("status") != "finished" or not e.get("ends_at") or eid in cur:
             continue
-        fc = predict(H, D["events"], e)
+        fc = h.forecast_before_end(H, D["events"], e)
         if not fc:
             continue
         gap = (fc["total"] - e["total"]) / e["total"] * 100 if e.get("total") else 0

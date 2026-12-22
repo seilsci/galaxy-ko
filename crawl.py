@@ -16,7 +16,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from history import add_snapshot, load_history, load_saved, to_epoch, merge_histories, save_history, drop_points, clean_monotone, edit_states, apply_point_edits, expand, floor_tiers, normalize_ranks, spike_margins, UP_SPIKE, SLOPE_TOL, forecast_final
+from history import add_snapshot, load_history, load_saved, to_epoch, merge_histories, save_history, drop_points, clean_monotone, edit_states, apply_point_edits, expand, floor_tiers, normalize_ranks, spike_margins, UP_SPIKE, SLOPE_TOL, forecast_final, forecast_before_end
 import discord_source
 
 ROOT = Path(__file__).resolve().parent
@@ -36,7 +36,7 @@ EDITS_PATH = ROOT / "edits.json"            # 화면(?w=7)에서 직접 고친 �
 GLOSSARY_PATH = ROOT / "glossary.json"
 CACHE_PATH = ROOT / "translation_cache.json"
 OUT_PATH = ROOT / "docs" / "data.json"
-FC_LAST_PATH = ROOT / "forecast_last.json"   # 대회별 마지막 예상 마감(진행 중일 때 매번 덮어씀 → 끝나면 마감 전 마지막 값이 남음, 옛 대회는 tools/backfill_forecast.py)
+FC_LAST_PATH = ROOT / "forecast_last.json"   # 대회별 마지막 예상 마감(진행 중일 때 매번 덮어씀 → 끝나면 마감 전 마지막 값이 남음, 종료 시각이 바뀌면 다시 계산, 옛 대회는 tools/backfill_forecast.py)
 
 
 class SourceError(Exception):
@@ -616,9 +616,19 @@ def main():
         eid = str(e["id"])
         if eid in fc:
             e["forecast"] = fc[eid]
-            last[eid] = dict(fc[eid], at=now)
+            last[eid] = dict(fc[eid], at=now, end=e["ends_at"])      # end = 이 예상을 계산할 때의 종료 시각
         elif e.get("status") == "finished" and eid in last and len(history["events"].get(eid) or []) >= 2:
-            e["forecast_last"] = last[eid]
+            # 끝난 대회 값은 고정하되, 종료 시각이 바뀌었으면(end_overrides.json·화면 ?w=7) 새 종료 시각으로 한 번 다시 계산(2026-12-23 사용자 "예상값을 바꾼값에 맞춰줘 앞으로도 그렇게 따라가서 바뀌게 해줘")
+            v, end = last[eid], e.get("ends_at")
+            if end and "end" not in v and v["at"] < end:          # end를 적기 전에 고정된 값: 종료 전에 계산한 것이면 지금 종료 시각 기준으로 봄
+                v["end"] = end
+            if end and v.get("end") != end:
+                new = forecast_before_end(history, events, e)
+                print(f"[마감 인원 예측] 종료 시각이 바뀌어 마감 전 예상 다시 계산: {e.get('name_ko')} {v['total']:,} → {format(new['total'], ',') if new else '계산 못 함(종료 전 기록 부족) → 표시 안 함'}")
+                if not new:
+                    continue
+                v = last[eid] = new
+            e["forecast_last"] = v
     FC_LAST_PATH.write_text(json.dumps(last, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(f"[마감 인원 예측] 진행 중 {live_n}개 중 {len(fc)}개 예측, 끝난 대회 마감 전 예상 {sum(1 for e in events if 'forecast_last' in e)}개")
     save_history(history)
