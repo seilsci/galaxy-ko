@@ -1,6 +1,104 @@
 {
- "latest_update": "2026-12-22T23:38:53+00:00",
+ "latest_update": "2026-12-22T23:43:14+00:00",
  "events": [
+  {
+   "id": 1798362000638,
+   "name_ko": "GEN4 Formula E Tour",
+   "name_zh": "GEN4 Formula E Tour",
+   "name_en": "GEN4 Formula E Tour",
+   "status": "active",
+   "ends_at": 1798362000,
+   "total": 145266,
+   "created_at": "2026-12-22T23:43:14+00:00",
+   "updated_at": "2026-12-22T23:43:14+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 14526
+    },
+    {
+     "pct": 30,
+     "rank": 43579
+    },
+    {
+     "pct": 50,
+     "rank": 72633
+    },
+    {
+     "pct": 75,
+     "rank": 108949
+    },
+    {
+     "pct": 100,
+     "rank": 145266
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 180000,
+    "err": 15,
+    "f": 0.72
+   }
+  },
+  {
+   "id": 1798016400442,
+   "name_ko": "December Solstice",
+   "name_zh": "December Solstice",
+   "name_en": "December Solstice",
+   "status": "active",
+   "ends_at": 1798016400,
+   "total": 123823,
+   "created_at": "2026-12-22T23:40:53+00:00",
+   "updated_at": "2026-12-22T23:40:53+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 12382
+    },
+    {
+     "pct": 20,
+     "rank": 24764
+    },
+    {
+     "pct": 30,
+     "rank": 37146
+    },
+    {
+     "pct": 40,
+     "rank": 49529
+    },
+    {
+     "pct": 50,
+     "rank": 61911
+    },
+    {
+     "pct": 60,
+     "rank": 74293
+    },
+    {
+     "pct": 70,
+     "rank": 86676
+    },
+    {
+     "pct": 80,
+     "rank": 99058
+    },
+    {
+     "pct": 90,
+     "rank": 111440
+    },
+    {
+     "pct": 100,
+     "rank": 123823
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 140000,
+    "err": 13,
+    "f": 0.73
+   }
+  },
   {
    "id": 1799226000790,
    "name_ko": "Overclock Showcase",
@@ -191,45 +289,6 @@
    }
   },
   {
-   "id": 1798362000638,
-   "name_ko": "GEN4 Formula E Tour",
-   "name_zh": "GEN4 Formula E Tour",
-   "name_en": "GEN4 Formula E Tour",
-   "status": "active",
-   "ends_at": 1798362000,
-   "total": 141086,
-   "created_at": "2026-12-22T10:50:19+00:00",
-   "updated_at": "2026-12-22T10:50:19+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 14108
-    },
-    {
-     "pct": 30,
-     "rank": 42325
-    },
-    {
-     "pct": 50,
-     "rank": 70543
-    },
-    {
-     "pct": 75,
-     "rank": 105814
-    },
-    {
-     "pct": 100,
-     "rank": 141086
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 170000,
-    "err": 18,
-    "f": 0.69
-   }
-  },
-  {
    "id": 1798156800030,
    "name_ko": "Elite Class S",
    "name_zh": "Elite Class S",
@@ -372,65 +431,6 @@
     "err": 3,
     "f": 0.98,
     "total": 16500
-   }
-  },
-  {
-   "id": 1798016400442,
-   "name_ko": "December Solstice",
-   "name_zh": "December Solstice",
-   "name_en": "December Solstice",
-   "status": "active",
-   "ends_at": 1798016400,
-   "total": 100770,
-   "created_at": "2026-12-21T22:19:02+00:00",
-   "updated_at": "2026-12-21T22:19:02+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 10077
-    },
-    {
-     "pct": 20,
-     "rank": 20154
-    },
-    {
-     "pct": 30,
-     "rank": 30231
-    },
-    {
-     "pct": 40,
-     "rank": 40308
-    },
-    {
-     "pct": 50,
-     "rank": 50385
-    },
-    {
-     "pct": 60,
-     "rank": 60462
-    },
-    {
-     "pct": 70,
-     "rank": 70539
-    },
-    {
-     "pct": 80,
-     "rank": 80616
-    },
-    {
-     "pct": 90,
-     "rank": 90693
-    },
-    {
-     "pct": 100,
-     "rank": 100770
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 220000,
-    "err": 165,
-    "f": 0.0
    }
   },
   {
