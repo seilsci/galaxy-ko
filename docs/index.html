@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><script>/*@common err,try,ver — 공통 화면 코드(원본 household-ledger tools/pages/common.js). 여기서 고치지 않음: page_ver.py·build.py가 채움 */
-/* 화면 오류 상자: 화면 코드가 고장 났을 때만 맨 위에 원인을 보여 줌 */window.addEventListener("error",function(ev){var m=String(ev.message||"");if(!m||m==="Script error.")return;var t="화면 오류: "+m+(ev.lineno?" (줄 "+ev.lineno+")":"");function show(){if(document.getElementById("scrErr"))return;var d=document.createElement("div");d.id="scrErr";d.style.cssText="position:relative;z-index:99999;font:13px/1.5 sans-serif;padding:10px 14px;margin:8px;border-radius:10px;background:#fde8e8;color:#b42318;word-break:break-all";d.appendChild(document.createTextNode(t));d.appendChild(document.createElement("br"));d.appendChild(document.createTextNode("이 글을 캡처해서 보내 주세요."));document.body.insertBefore(d,document.body.firstChild);}if(document.body)show();else document.addEventListener("DOMContentLoaded",show);});
+/* 화면 오류 상자: 화면 코드가 고장 났거나 화면 파일을 못 받았을 때만 맨 위에 원인을 보여 줌 */window.addEventListener("error",function(ev){var g=ev.target,f=g&&g.tagName==="SCRIPT"&&!g.onerror&&g.src.indexOf(location.origin+"/")===0?g.src.split("?")[0].split("/").pop():"",m=f||String(ev.message||"");if(!m||m==="Script error.")return;var t=f?"화면 파일을 못 받았어요: "+f:"화면 오류: "+m+(ev.lineno?" (줄 "+ev.lineno+")":"");function show(){if(document.getElementById("scrErr"))return;var d=document.createElement("div");d.id="scrErr";d.style.cssText="position:relative;z-index:99999;font:13px/1.5 sans-serif;padding:10px 14px;margin:8px;border-radius:10px;background:#fde8e8;color:#b42318;word-break:break-all";d.appendChild(document.createTextNode(t));d.appendChild(document.createElement("br"));d.appendChild(document.createTextNode((f?"새로고침해 보고, 그래도 같으면 ":"")+"이 글을 캡처해서 보내 주세요."));document.body.insertBefore(d,document.body.firstChild);}if(document.body)show();else document.addEventListener("DOMContentLoaded",show);},true);
 function pgTry(job,max,stop){var i=0;function one(){i++;return job(i).catch(function(e){if(i>=(max||3)||stop&&stop(e))throw e;return new Promise(function(z){setTimeout(z,1500);}).then(one);});}return one();}
 function pgSoon(busy,go){if(pgSoon.w)return;var t=function(){if(busy&&busy())return;clearInterval(pgSoon.w);go();};pgSoon.w=setInterval(t,1500);t();}
 function pgFresh(){var u=[location.href];document.querySelectorAll('script[src],link[rel=stylesheet]').forEach(function(e){var s=e.src||e.href;if(s&&s.indexOf(location.origin)===0)u.push(s);});
@@ -624,21 +624,26 @@ async function ghLoad() {
   ED.sha = j.sha;
   ED.log = (JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, "")), c => c.charCodeAt(0)))).log) || [];
 }
-async function ghSave(make, message) {            // make() → 새 수정 항목 배열. 다른 수정과 겹치면 최신을 다시 받아 재시도
+async function ghSave(make, message) {            // make() → 새 수정 항목 배열. 다른 수정과 겹치거나 답을 못 받으면 최신을 다시 받아 재시도
   if (!ghTok()) throw new Error("먼저 '토큰 설정'을 눌러 주세요.");
+  const at = Math.floor(Date.now() / 1000), key = e => JSON.stringify(Object.assign({}, e, { n: 0 }));
+  let sent = null, cut = null;                     // 답을 못 받은 저장(그 항목들, 까닭)
   for (let k = 0; k < 3; k++) {
     await ghLoad();
-    const n0 = ED.log.reduce((m, e) => Math.max(m, e.n || 0), 0), at = Math.floor(Date.now() / 1000);
+    if (sent && sent.every(a => ED.log.some(e => key(e) === key(a)))) return;   // 저장은 됐고 답만 못 받았음: 또 넣으면 되돌리기가 두 번 = 취소됨(2026-12-22)
+    const n0 = ED.log.reduce((m, e) => Math.max(m, e.n || 0), 0);
     const add = make().map((e, i) => Object.assign({ n: n0 + 1 + i, at }, e));
     const bytes = new TextEncoder().encode(JSON.stringify({ v: 1, log: ED.log.concat(add) }, null, 1) + "\n");
     let bin = ""; bytes.forEach(b => { bin += String.fromCharCode(b); });
-    const r = await fetch(GH.api, { method: "PUT", headers: ghHead(), body: JSON.stringify({ message, content: btoa(bin), sha: ED.sha || undefined, branch: GH.branch }) });
+    let r;
+    try { r = await fetch(GH.api, { method: "PUT", headers: ghHead(), body: JSON.stringify({ message, content: btoa(bin), sha: ED.sha || undefined, branch: GH.branch }) }); }
+    catch (e) { sent = add; cut = e; continue; }
     if (r.ok) { ED.log = ED.log.concat(add); ED.sha = (await r.json()).content.sha; return; }
     if (r.status === 401) throw new Error("토큰이 맞지 않아요. 다시 설정해 주세요.");
     if (r.status === 403 || r.status === 404) throw new Error("쓰기 권한이 없어요. 토큰에 이 저장소의 Contents 읽기/쓰기 권한이 있어야 해요.");
     if (r.status !== 409 && r.status !== 422) throw new Error("저장 실패 (" + r.status + ")");
   }
-  throw new Error("다른 수정과 겹쳤어요. 다시 시도해 주세요.");
+  throw cut || new Error("다른 수정과 겹쳤어요. 다시 시도해 주세요.");
 }
 
 // 수정 이력 → 지금 상태 (history.py edit_states 와 같은 규칙: 되돌림은 수정을 취소, 되돌림을 되돌리면 다시 적용)
@@ -679,11 +684,14 @@ function edApply() {                                // 지금 수정 이력을 �
 
 function edInput(type, val, w) { const i = document.createElement("input"); i.type = type; i.value = val ?? ""; if (w) i.style.width = w; return i; }
 function edBtn(label, fn, cls) { const b = el("button", cls || "", label); b.type = "button"; b.addEventListener("click", fn); return b; }
+function edSay(m) { ED.msg = m; const p = document.querySelector("#ed .ed-msg"); p.textContent = m; p.hidden = !m; }   // 알림 글만 바꿈(다시 그리면 적던 값이 사라짐)
 async function edRun(fn, okMsg) {
-  ED.msg = "저장 중…"; edRender();
-  try { await fn(); ED.msg = okMsg || "저장됐어요. 사이트 전체에는 약 2~3분 뒤(자동 갱신) 반영돼요."; ED.form = null; edApply(); }
-  catch (e) { ED.msg = "⚠ " + e.message; }
-  edRender();
+  if (ED.busy) return;                             // 저장 중에 또 누르면 같은 수정이 두 번(되돌리기는 두 번이면 취소됨)
+  ED.busy = true; edSay("저장 중…");
+  try { await fn(); }
+  catch (e) { edSay("⚠ " + e.message); return; }
+  finally { ED.busy = false; }
+  ED.msg = okMsg || "저장됐어요. 사이트 전체에는 약 2~3분 뒤(자동 갱신) 반영돼요."; ED.form = null; edApply(); edRender();
 }
 function edDesc(e) {
   if (e.op === "set") return (e.prev ? "점 수정 " : "점 추가 ") + kstLabel(e.ts) + " · 참가자 " + nf.format(e.to.total);
@@ -703,7 +711,7 @@ function edRender() {
   const help = document.createElement("details"); help.className = "ed-help";
   help.append(el("summary", "", "토큰 만드는 법"), el("p", "", "GitHub → Settings → Developer settings → Fine-grained tokens → 저장소를 seilsci/galaxy-ko 하나만 고르고, Repository permissions 의 Contents 를 Read and write 로 만들어요. 토큰은 저장소·코드에 넣지 않아요."));
   parts.push(help);
-  if (ED.msg) parts.push(el("p", "ed-msg", ED.msg));
+  const say = el("p", "ed-msg", ED.msg); say.hidden = !ED.msg; parts.push(say);
 
   // 대회 정보
   const nm = edInput("text", ev.name_ko), en = edInput("datetime-local", ev.ends_at ? kstLocal(ev.ends_at) : "");
@@ -713,7 +721,7 @@ function edRender() {
     const to = {}, prev = {};
     if (nm.value.trim() && nm.value.trim() !== ev.name_ko) { to.name_ko = nm.value.trim(); prev.name_ko = ev.name_ko; }
     if (en.value && fromKstLocal(en.value) !== ev.ends_at) { to.ends_at = fromKstLocal(en.value); prev.ends_at = ev.ends_at || null; }
-    if (!Object.keys(to).length) { ED.msg = "바뀐 내용이 없어요."; edRender(); return; }
+    if (!Object.keys(to).length) { edSay("바뀐 내용이 없어요."); return; }
     edRun(() => ghSave(() => [{ op: "event", id: ev.id, to, prev }], "대회 정보 수정: " + ev.name_ko));
   }, "ed-go"));
   parts.push(sec1);
@@ -756,7 +764,7 @@ function edForm(f, id, rows) {
   wrap.append(edBtn("순위 자동 계산(내림)", () => { const t = +nI.value; if (!(t > 0)) return; f.pcts.forEach((p, i) => { rI[i].value = cutRank(t, p); }); }),
     edBtn("저장", () => {
       const ts = f.mode === "edit" && tI.value === kstLocal(f.old.ts) ? f.old.ts : fromKstLocal(tI.value), total = Math.round(+nI.value), ranks = rI.map(x => Math.round(+x.value));
-      if (!isFinite(ts) || !(total > 0) || ranks.some(x => !(x > 0))) { ED.msg = "⚠ 시각·참가자 수·순위를 모두 양수로 입력해 주세요."; edRender(); return; }
+      if (!isFinite(ts) || !(total > 0) || ranks.some(x => !(x > 0))) { edSay("⚠ 시각·참가자 수·순위를 모두 양수로 입력해 주세요."); return; }
       const to = { total, tiers: f.pcts.map((p, i) => ({ pct: p, rank: ranks[i] })) }, ent = [];
       const at = rows.find(r => r.ts === ts), prevAt = at ? { total: at.total, tiers: toTiers(at) } : null;
       if (f.mode === "edit" && f.old.ts !== ts) ent.push({ op: "del", id: ev.id, ts: f.old.ts, prev: { total: f.old.total, tiers: toTiers(f.old) } });
@@ -784,8 +792,10 @@ function oldHist(ver) {                            // 과거 기록 글자: 기�
   const pre = window.__GK && window.__GK.o;
   if (window.__GK) window.__GK.o = null;           // 미리 받은 것은 한 번만 씀
   const save = t => { LS.set("gk_old", t); LS.set("gk_old_v", ver); return t; };
-  const fetchV = () => fetch("hist_old.json?v=" + ver).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(save);
-  if (!pre || !(window.crypto && crypto.subtle)) return fetchV();
+  const canSha = !!(window.crypto && crypto.subtle);
+  const fetchV = () => fetch("hist_old.json?v=" + ver).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => { JSON.parse(t); return canSha ? sha10(t).then(h => (h === ver ? save(t) : t)) : save(t); });   // 깨진 답·지문이 다른 옛 판은 기기에 남기지 않음(남으면 지문이 바뀔 때까지 그래프가 안 나옴, 2026-12-22)
+  if (!pre || !canSha) return fetchV();
   return pre.then(t => (t ? sha10(t).then(h => (h === ver ? save(t) : null)) : null)).catch(() => null).then(t => t || fetchV());
 }
 function histOf(liveText) {                        // → {key, live, old} 또는 null. 옛 방식(hist_live.json 없음)이면 {key, full: history.json 전체}
@@ -802,10 +812,15 @@ function parseHist(h) {
     return { v: 1, events: Object.assign({}, od.events, lv.events) };
   } catch (e) { return null; }
 }
+function dataOf(t) {                               // data.json 글자 → 자료. 깨졌거나 목록이 없으면 오류
+  const d = JSON.parse(t);
+  if (!d || !Array.isArray(d.events)) throw new Error("자료 모양이 다름");
+  return d;
+}
 function applyData(dText, h) {                     // 받은 자료로 화면을 그림. 바뀐 게 없으면 아무것도 안 함
   const hk = h ? h.key : null;
   if (dText === curD && hk === curH) return;
-  const data = JSON.parse(dText);
+  const data = dataOf(dText);
   state.events = data.events;
   state.latest = data.latest_update;
   document.getElementById("updated").textContent = "데이터 기준 " + kstFull(data.latest_update);
@@ -822,9 +837,10 @@ function loadAll(first) {                          // 데이터·기록을 새�
   if (first) {                                     // 지난 자료가 있으면 먼저 그림
     const oD = LS.get("gk_data"), oL = LS.get("gk_live"), oV = LS.get("gk_old_v"), oO = LS.get("gk_old");
     const oh = oL && oO && oV ? { key: oL + "|" + oV, live: oL, old: oO } : null;
-    if (oD) { try { applyData(oD, oh); curHObj = oh; } catch (e) { curD = curH = null; } }
+    if (oD) { try { applyData(oD, oh); curHObj = oh; } catch (e) { curD = curH = null; state.events = []; } }
   }
   return pd.then(dText => {
+      if (dText !== curD) dataOf(dText);           // 깨진 답이면 여기서 멈춤: 기기에 남은 지난 자료를 덮지 않음(2026-12-22)
       loadedAt = Date.now();
       LS.set("gk_data", dText);
       if (!curD) applyData(dText, curHObj);        // 처음 보는 기기: 목록부터 바로 그림(그래프 버튼은 기록이 오면 생김)
@@ -846,7 +862,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 }
 // 새 판 확인(2026-12-14) = 공통 pgVer(맨 위 @common): 옆의 version.txt가 이 파일의 판(PB, tools/pages/page_ver.py가 넣음)과 다르면 옛 파일(폰이 복원한 탭·브라우저 캐시)이므로
 // 한 번만 새로 받아 새로고침. 쓰는 중(그래프 창이 열림·입력 칸에 씀)이면 끝난 뒤 바로(2026-12-19 사용자 "가계부에 했던거"). index.html을 고친 뒤 page_ver.py
-var PB='1201bee9';
+var PB='067e702e';
 function verCheck() { pgVer({ ver: PB, key: "gkBuild", busy: inUse }); }
 function inUse() {                                 // 그래프 창(편집 패널 포함)이 열렸거나 입력 칸에 쓰는 중
   const a = document.activeElement;
