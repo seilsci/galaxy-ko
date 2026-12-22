@@ -105,8 +105,8 @@ def main():
         rows = []
         for e in d1["events"]:
             o = old.get(e["id"])
-            f_new = (e.get("forecast") or {}).get("total")
-            f_old = ((o or {}).get("forecast") or {}).get("total")
+            f_new = (e.get("forecast") or e.get("forecast_last") or {}).get("total")      # 끝난 대회는 마감 전 예상
+            f_old = ((o or {}).get("forecast") or (o or {}).get("forecast_last") or {}).get("total")
             if o is None or o.get("total") != e.get("total") or o.get("status") != e.get("status") or f_new != f_old:
                 rows.append((e.get("name_ko", "")[:28], (o or {}).get("status", "새 카드"), e.get("status"),
                              (o or {}).get("total"), e.get("total"), f_old, f_new))
