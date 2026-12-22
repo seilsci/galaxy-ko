@@ -1,6 +1,131 @@
 {
- "latest_update": "2026-12-22T00:14:18+00:00",
+ "latest_update": "2026-12-22T07:17:10+00:00",
  "events": [
+  {
+   "id": 1798016400644,
+   "name_ko": "GT by Citroën Car Hunt Riot",
+   "name_zh": "GT by Citroën Car Hunt Riot",
+   "name_en": "GT by Citroën Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1798016400,
+   "total": 40546,
+   "created_at": "2026-12-22T07:17:10+00:00",
+   "updated_at": "2026-12-22T07:17:10+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 405
+    },
+    {
+     "pct": 5,
+     "rank": 2027
+    },
+    {
+     "pct": 25,
+     "rank": 10136
+    },
+    {
+     "pct": 50,
+     "rank": 20273
+    },
+    {
+     "pct": 75,
+     "rank": 30409
+    },
+    {
+     "pct": 100,
+     "rank": 40546
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 48000,
+    "err": 13,
+    "f": 0.78
+   }
+  },
+  {
+   "id": 1798016400701,
+   "name_ko": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "name_zh": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "name_en": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
+   "status": "active",
+   "ends_at": 1798016400,
+   "total": 16178,
+   "created_at": "2026-12-22T07:15:17+00:00",
+   "updated_at": "2026-12-22T07:15:17+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 161
+    },
+    {
+     "pct": 5,
+     "rank": 808
+    },
+    {
+     "pct": 25,
+     "rank": 4044
+    },
+    {
+     "pct": 50,
+     "rank": 8089
+    },
+    {
+     "pct": 75,
+     "rank": 12133
+    },
+    {
+     "pct": 100,
+     "rank": 16178
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 21000,
+    "err": 13,
+    "f": 0.78
+   }
+  },
+  {
+   "id": 1798362000638,
+   "name_ko": "GEN4 Formula E Tour",
+   "name_zh": "GEN4 Formula E Tour",
+   "name_en": "GEN4 Formula E Tour",
+   "status": "active",
+   "ends_at": 1798362000,
+   "total": 140209,
+   "created_at": "2026-12-22T07:13:01+00:00",
+   "updated_at": "2026-12-22T07:13:01+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 14020
+    },
+    {
+     "pct": 30,
+     "rank": 42062
+    },
+    {
+     "pct": 50,
+     "rank": 70104
+    },
+    {
+     "pct": 75,
+     "rank": 105156
+    },
+    {
+     "pct": 100,
+     "rank": 140209
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 180000,
+    "err": 20,
+    "f": 0.68
+   }
+  },
   {
    "id": 1798416000733,
    "name_ko": "Weekly Competition",
@@ -61,49 +186,6 @@
    }
   },
   {
-   "id": 1798016400644,
-   "name_ko": "GT by Citroën Car Hunt Riot",
-   "name_zh": "GT by Citroën Car Hunt Riot",
-   "name_en": "GT by Citroën Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1798016400,
-   "total": 39233,
-   "created_at": "2026-12-22T00:10:05+00:00",
-   "updated_at": "2026-12-22T00:10:05+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 392
-    },
-    {
-     "pct": 5,
-     "rank": 1961
-    },
-    {
-     "pct": 25,
-     "rank": 9808
-    },
-    {
-     "pct": 50,
-     "rank": 19616
-    },
-    {
-     "pct": 75,
-     "rank": 29424
-    },
-    {
-     "pct": 100,
-     "rank": 39233
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 49000,
-    "err": 15,
-    "f": 0.72
-   }
-  },
-  {
    "id": 1798156800030,
    "name_ko": "Elite Class S",
    "name_zh": "Elite Class S",
@@ -156,49 +238,6 @@
     "total": 22000,
     "err": 11,
     "f": 0.54
-   }
-  },
-  {
-   "id": 1798016400701,
-   "name_ko": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "name_zh": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "name_en": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
-   "status": "active",
-   "ends_at": 1798016400,
-   "total": 15587,
-   "created_at": "2026-12-21T23:43:00+00:00",
-   "updated_at": "2026-12-21T23:43:00+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 155
-    },
-    {
-     "pct": 5,
-     "rank": 779
-    },
-    {
-     "pct": 25,
-     "rank": 3896
-    },
-    {
-     "pct": 50,
-     "rank": 7793
-    },
-    {
-     "pct": 75,
-     "rank": 11690
-    },
-    {
-     "pct": 100,
-     "rank": 15587
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 20000,
-    "err": 17,
-    "f": 0.72
    }
   },
   {
@@ -344,45 +383,6 @@
     "total": 380000,
     "err": 14,
     "f": 0.37
-   }
-  },
-  {
-   "id": 1798362000638,
-   "name_ko": "GEN4 Formula E Tour",
-   "name_zh": "GEN4 Formula E Tour",
-   "name_en": "GEN4 Formula E Tour",
-   "status": "active",
-   "ends_at": 1798362000,
-   "total": 136218,
-   "created_at": "2026-12-21T16:36:14+00:00",
-   "updated_at": "2026-12-21T16:36:14+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 13621
-    },
-    {
-     "pct": 30,
-     "rank": 40865
-    },
-    {
-     "pct": 50,
-     "rank": 68109
-    },
-    {
-     "pct": 75,
-     "rank": 102163
-    },
-    {
-     "pct": 100,
-     "rank": 136218
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 190000,
-    "err": 21,
-    "f": 0.64
    }
   },
   {
