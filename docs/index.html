@@ -4,6 +4,7 @@
 <meta charset="utf-8"><script>/*@common err,try,ver,num — 공통 화면 코드(원본 household-ledger tools/pages/common.js). 여기서 고치지 않음: page_ver.py·build.py가 채움 */
 /* 화면 오류 상자: 화면 코드가 고장 났거나 화면 파일을 못 받았을 때만 맨 위에 원인을 보여 줌 */window.addEventListener("error",function(ev){var g=ev.target,f=g&&g.tagName==="SCRIPT"&&!g.onerror&&g.src.indexOf(location.origin+"/")===0?g.src.split("?")[0].split("/").pop():"",m=f||String(ev.message||"");if(!m||m==="Script error.")return;var t=f?"화면 파일을 못 받았어요: "+f:"화면 오류: "+m+(ev.lineno?" (줄 "+ev.lineno+")":"");function show(){if(document.getElementById("scrErr"))return;var d=document.createElement("div");d.id="scrErr";d.style.cssText="position:relative;z-index:99999;font:13px/1.5 sans-serif;padding:10px 14px;margin:8px;border-radius:10px;background:#fde8e8;color:#b42318;word-break:break-all";d.appendChild(document.createTextNode(t));d.appendChild(document.createElement("br"));d.appendChild(document.createTextNode((f?"새로고침해 보고, 그래도 같으면 ":"")+"이 글을 캡처해서 보내 주세요."));document.body.insertBefore(d,document.body.firstChild);}if(document.body)show();else document.addEventListener("DOMContentLoaded",show);},true);
 function pgTry(job,max,stop){var i=0;function one(){i++;return job(i).catch(function(e){if(i>=(max||3)||stop&&stop(e))throw e;return new Promise(function(z){setTimeout(z,1500);}).then(one);});}return one();}
+function pgTyping(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));}   // 칸에 적는 중(쪽마다의 busy에 넣음)
 function pgSoon(busy,go){if(pgSoon.w)return;var t=function(){if(busy&&busy())return;clearInterval(pgSoon.w);go();};pgSoon.w=setInterval(t,1500);t();}
 function pgFresh(){var u=[location.href];document.querySelectorAll('script[src],link[rel=stylesheet]').forEach(function(e){var s=e.src||e.href;if(s&&s.indexOf(location.origin)===0)u.push(s);});
   Promise.all(u.map(function(x){return fetch(x,{cache:'reload'}).catch(function(){});})).then(function(){location.reload();});}
@@ -870,12 +871,9 @@ function loadAll(first) {                          // 데이터·기록을 새�
 }
 // 새 판 확인(2026-12-14) = 공통 pgVer(맨 위 @common): 옆의 version.txt가 이 파일의 판(PB, tools/pages/page_ver.py가 넣음)과 다르면 옛 파일(폰이 복원한 탭·브라우저 캐시)이므로
 // 한 번만 새로 받아 새로고침. 쓰는 중(그래프 창이 열림·입력 칸에 씀)이면 끝난 뒤 바로(2026-12-19 사용자 "가계부에 했던거"). index.html을 고친 뒤 page_ver.py
-var PB='e1492487';
+var PB='00a3720d';
 function verCheck() { pgVer({ ver: PB, key: "gkBuild", busy: inUse }); }
-function inUse() {                                 // 그래프 창(편집 패널 포함)이 열렸거나 입력 칸에 쓰는 중
-  const a = document.activeElement;
-  return !document.getElementById("tm").hidden || !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
-}
+function inUse() { return !document.getElementById("tm").hidden || pgTyping(); }   // 그래프 창(편집 패널 포함)이 열렸거나 입력 칸에 쓰는 중
 // 탭으로 돌아오거나 창을 다시 볼 때 5분 넘게 지났으면 다시 받음(뒤로 가기로 복원된 화면은 바로 다시 받음). 그래프 창이 열려 있으면
 // 닫자마자 받음(2026-12-19 사용자 "가계부에 했던거", 예전엔 다음에 다시 볼 때까지 건너뜀). 새 판 확인은 그때마다
 let staleWait = false;
