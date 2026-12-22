@@ -1,5 +1,5 @@
 // 화면 시험(2026-12-16): docs/index.html을 작은 http 서버로 열어 화면 오류 0·카드·탭·그래프 창·편집 모드(?w=7)를 확인한다.
-// 언제: docs/index.html을 고친 뒤 push 전에(tools/stamp_version.py 전후 아무 때나). 바깥 주소(글꼴·통계·GitHub API)는 막고 시험함.
+// 언제: docs/index.html을 고친 뒤 push 전에(tools/pages/page_ver.py 뒤). 바깥 주소(글꼴·통계·GitHub API)는 막고 시험함.
 // 사용: node tools/screen_test.js            → 저장소 docs/ 로 시험
 //       node tools/screen_test.js /tmp/mock/docs  → 다른 폴더(예: tools/mock_crawl.py --keep 결과)로 시험
 // 결과: 단계마다 ✓/✗, 그림 /tmp/gk_list.png·/tmp/gk_trend.png·/tmp/gk_edit.png, 끝 줄 "화면 시험 OK"(실패면 종료 코드 1).

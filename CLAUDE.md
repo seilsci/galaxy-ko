@@ -31,7 +31,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - crawl.py: 순위 → docs/data.json(끝난 대회 마감 전 예상은 forecast_last.json에 고정, notes/03 맨 아래 · 대회 이름은 glossary.json·translation_cache.json으로 번역), 매번 history.py로 docs/history.json에 값이 바뀔 때만 점 추가(`{"v":1,"events":{id:[[epoch초,총인원,[순위],[퍼센트]?],...]}}`).
 - tools/backfill_history.py: 과거 커밋의 data.json에서 기록 복원.
 - docs/index.html: 화면(카드마다 시간대별 그래프 창, 자세히 notes/04).
-- tools/stamp_version.py: docs/index.html을 고치면 push 전에 실행(판 번호 GK_B·docs/version.txt → 열린 화면이 새 판으로 바뀜, notes/04).
+- tools/pages/page_ver.py: docs/index.html을 고치면 push 전에 `python3 tools/pages/page_ver.py docs/index.html`(맨 앞 @common 자리에 공통 화면 코드 common.js + 판 번호 PB·docs/version.txt → 열린 화면이 새 판으로 바뀜, notes/04). 두 파일의 원본은 household-ledger(여기서 고치지 않음).
 - .github/workflows/update.yml: 매시 23분 + dispatch로 crawl.py, 바뀌면 "데이터 갱신" 커밋. glossary.json·edits.json push 때도 실행.
 - 고치는 표: bad_points.json(튀는 점)·tier_overrides.json(% 구간)·end_overrides.json(종료 시각, 사용자 값 우선)·edits.json(편집 모드 `?w=7` 이력)·event_aliases.json(잘못 들어온 글 합치기). 같은 이름 새 종료일 글은 merge_shifted_ends로 자동 합치기(notes/01).
 - 확인 도구(notes/07): push 전 `bash tools/check.sh`(문법·판 번호·crawl 모의 실행·화면 시험), 따로는 tools/mock_crawl.py(가짜 글은 make_feed.py)·screen_test.js·edit_test.js(편집 모드)·perf_test.js(속도·CLS), 진단은 tools/show_event.py·actions_log.sh(`run`이면 바로 갱신), 예측 시험은 tools/forecast_backtest.py. crawl.py를 진짜로 돌리지 않음.

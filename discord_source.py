@@ -13,20 +13,13 @@ import urllib.request
 import zlib
 from datetime import datetime, timezone
 
+from history import to_epoch
+
 API = "https://discord.com/api/v10"
 UA = "DiscordBot (https://github.com/seilsci/galaxy-ko, 1.0)"
 TIER = re.compile(r"TOP\s*(\d+(?:\.\d+)?)\s*%\D{0,8}?Rank\s*([\d,]+)", re.I)
 PLAYERS = re.compile(r"Players\s*:?\s*([\d,]+)", re.I)
 STAMP = re.compile(r"<t:(\d{9,11})(?::[a-zA-Z])?>")
-
-
-def _iso_to_epoch(iso):
-    if not iso:
-        return None
-    try:
-        return int(datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp())
-    except ValueError:
-        return None
 
 
 def _epoch_to_iso(ts):
@@ -117,7 +110,7 @@ def parse_message(msg):
     m = PLAYERS.search(text)
     total = int(m.group(1).replace(",", "")) if m else None
     stamps = [int(s) for s in STAMP.findall(text)]
-    ts = _iso_to_epoch(msg.get("edited_timestamp")) or _iso_to_epoch(msg.get("timestamp"))
+    ts = to_epoch(msg.get("edited_timestamp")) or to_epoch(msg.get("timestamp"))
     return {"title": title, "tiers": with_100(tiers, total), "total": total, "end": stamps[0] if stamps else None, "ts": ts}
 
 
