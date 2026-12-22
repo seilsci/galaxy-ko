@@ -449,6 +449,7 @@ def _combine(shape, sig_shape, prior):
     return _math.exp((w_s * _math.log(shape) + w_p * _math.log(p)) / (w_s + w_p)), (1 / (w_s + w_p)) ** 0.5
 
 
+FEW_ERR = 40              # 예상 마감의 ±가 이 % 이상이면 비교할 대회가 있어도 '표본 부족'(2026-12-23 사용자 "100퍼 넘는데 그냥 쓰는건 어색해")
 NEAR_END_F = 0.9          # 진행률이 이 이상(마감 직전)이면 예상 마감을 유효숫자 3자리로(2026-12-17 사용자 "세 자리까지 보여줘")
 
 
@@ -474,7 +475,7 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
        → 같은 이름 대회의 최종 인원이 일정할수록 기준값을 더 믿고, 진행률이 높아져 곡선이 정확해지면 곡선을 더 믿는다.
     1-1) 그 대회 자신의 최근 24시간 속도로 남은 시간 증가를 구한 예측(막판 몰림은 지난 대회 배수로 반영)을 곡선 예측과 섞는다(속도 쪽 75%, `_curve_predict`).
     3) 오차(err)는 시간순 시험(그 대회보다 먼저 끝난 대회만 사용)의 최신 가중 **75% 지점**. 같은 방식(이름 우선·기준값 섞기)으로 시험한다.
-    반환: {id(str): {"total": 예측(유효숫자 2자리, 마감 직전 3자리), "err": 오차 %, "f": 진행률, "few": 규모 맞는 표본이 3개 미만이면 True}}
+    반환: {id(str): {"total": 예측(유효숫자 2자리, 마감 직전 3자리), "err": 오차 %, "f": 진행률, "few": 규모 맞는 표본이 3개 미만이거나 오차가 FEW_ERR% 이상이면 True}}
     """
     import time
     from datetime import datetime
@@ -561,9 +562,10 @@ def forecast_final(history, events, now_ts=None, min_train_points=25, min_train_
             errs = sh_errs
             ws = [1.0] * len(errs)
         peers = sum(1 for o in train if 1 / SCALE_BAND <= _at(o["rows"], o["t0"] + f * (o["t1"] - o["t0"])) / now <= SCALE_BAND)
+        err = max(1, round(_wquantile(errs, ws, 0.75) * 100))
         out[eid] = {"total": _round_total(pred, max(now, info["total"] or 0), 3 if f >= NEAR_END_F else 2),
-                    **({"few": True} if peers < 3 else {}),     # 규모 3배 이내 지난 대회가 3개 미만 → 화면에 '표본 부족'(큰 대회 자료로 계산한 값, 2026-12-17)
-                    "err": max(1, round(_wquantile(errs, ws, 0.75) * 100)), "f": round(f, 2)}
+                    **({"few": True} if peers < 3 or err >= FEW_ERR else {}),   # 규모 3배 이내 지난 대회가 3개 미만(2026-12-17)이거나 오차가 FEW_ERR% 이상(2026-12-23) → 화면에 '표본 부족'
+                    "err": err, "f": round(f, 2)}
     return out
 
 
