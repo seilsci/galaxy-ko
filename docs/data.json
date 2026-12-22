@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-21T23:43:00+00:00",
+ "latest_update": "2026-12-21T23:55:21+00:00",
  "events": [
+  {
+   "id": 1798156800030,
+   "name_ko": "Elite Class S",
+   "name_zh": "Elite Class S",
+   "name_en": "Elite Class S",
+   "status": "active",
+   "ends_at": 1798156800,
+   "total": 15437,
+   "created_at": "2026-12-21T23:55:21+00:00",
+   "updated_at": "2026-12-21T23:55:21+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 154
+    },
+    {
+     "pct": 5,
+     "rank": 771
+    },
+    {
+     "pct": 10,
+     "rank": 1543
+    },
+    {
+     "pct": 15,
+     "rank": 2315
+    },
+    {
+     "pct": 20,
+     "rank": 3087
+    },
+    {
+     "pct": 25,
+     "rank": 3859
+    },
+    {
+     "pct": 50,
+     "rank": 7718
+    },
+    {
+     "pct": 75,
+     "rank": 11577
+    },
+    {
+     "pct": 100,
+     "rank": 15437
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 22000,
+    "err": 11,
+    "f": 0.54
+   }
+  },
   {
    "id": 1798016400701,
    "name_ko": "Audi R8 Coupe V10 performance quattro Legendary Hunt Riot",
@@ -285,61 +340,6 @@
     "total": 190000,
     "err": 21,
     "f": 0.64
-   }
-  },
-  {
-   "id": 1798156800030,
-   "name_ko": "Elite Class S",
-   "name_zh": "Elite Class S",
-   "name_en": "Elite Class S",
-   "status": "active",
-   "ends_at": 1798156800,
-   "total": 14884,
-   "created_at": "2026-12-21T09:53:58+00:00",
-   "updated_at": "2026-12-21T09:53:58+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 148
-    },
-    {
-     "pct": 5,
-     "rank": 744
-    },
-    {
-     "pct": 10,
-     "rank": 1488
-    },
-    {
-     "pct": 15,
-     "rank": 2232
-    },
-    {
-     "pct": 20,
-     "rank": 2976
-    },
-    {
-     "pct": 25,
-     "rank": 3721
-    },
-    {
-     "pct": 50,
-     "rank": 7442
-    },
-    {
-     "pct": 75,
-     "rank": 11163
-    },
-    {
-     "pct": 100,
-     "rank": 14884
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 22000,
-    "err": 13,
-    "f": 0.45
    }
   },
   {
