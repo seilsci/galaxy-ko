@@ -1,8 +1,8 @@
 // 순위컷 화면 시험(지금 자료): 보통 화면·편집 모드(?w=7)가 오류 없이 그려지고 눌리는지, 느린 통신에서 화면이 안 밀리고 과거 기록을 제때 한 번만 받는지
-// 언제: docs/index.html을 고친 뒤(tools/check.sh가 돌림), PageSpeed 점수 점검(머리말 스크립트 __GK·oldHist·글꼴·main#list 자리), mock_crawl.py --keep 결과를 화면으로 볼 때
+// 언제: docs/index.html을 고친 뒤(push 때 훅이 돌림), PageSpeed 점수 점검(머리말 스크립트 __GK·oldHist·글꼴·main#list 자리), mock_crawl.py --keep 결과를 화면으로 볼 때
 // 쓰는 법: [SHOT=/경로/앞이름] node tools/screen_test.js [폴더]   (폴더 = --keep 결과의 docs, 없으면 저장소 docs/. SHOT을 적으면 그림 앞이름-list·trend·edit.png)
 // 통과 기준: 마지막 줄 '모두 통과', 종료 코드 0(약 5초). 바깥 주소(글꼴·통계·GitHub)는 막음. 자료를 못 받거나 깨졌을 때와 편집 저장은 page_fail.js(가짜 자료)
-const path = require('path'), { openPage, web, wait, eq, stepOf, runAll, nap } = require('./test/page');
+const path = require('path'), { openPage, web, eq, stepOf, runAll, nap } = require('./test/page');
 const DIR = path.resolve(process.argv.slice(2).find(a => !/^[\d,]+$/.test(a)) || path.join(__dirname, '..', 'docs')), trends = p => p.$$eval('#list button.trend', a => a.length);
 
 const screen = (name, query) => async log => {

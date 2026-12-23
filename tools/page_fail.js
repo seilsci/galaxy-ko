@@ -2,7 +2,7 @@
 //   목록: 끊김·오류 상태·HTML·잘린 JSON이 와도 지난 자료나 까닭+다시 불러오기 단추가 보이고, 깨진 답이 기기에 남지 않는지
 //   예상 마감: 오차 40%를 넘으면 숫자 대신 '표본 부족'만
 //   편집 모드(?w=7, 폰): 점·이름 수정과 되돌리기, 저장이 끊기거나 답만 못 받거나 다른 곳과 겹쳐도 수정 이력에 한 번씩만 들어가는지, 빈 값·0·음수를 안 받는지, 맨 아래로 내려도 닫기 단추가 눌리는지
-// 언제: docs/index.html의 받기·기기 저장·편집 모드·그래프 창 위쪽을 고친 뒤(tools/check.sh가 돌림). 지금 자료로 평소 화면을 보는 것은 screen_test.js
+// 언제: docs/index.html의 받기·기기 저장·편집 모드·그래프 창 위쪽을 고친 뒤(push 때 훅이 돌림). 지금 자료로 평소 화면을 보는 것은 screen_test.js
 // 쓰는 법: node tools/page_fail.js   (가짜 대회 4개를 임시 폴더에 만들어 작은 http 서버로 엶. 바깥 주소·GitHub에는 아무것도 안 감)
 // 통과 기준: 마지막 줄 '모두 통과', 종료 코드 0
 const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto'), { openPage, web, wait, eq, stepOf, runAll } = require('./test/page');

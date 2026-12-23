@@ -34,7 +34,7 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - tools/pages/page_ver.py: docs/index.html을 고치면 push 전에 `python3 tools/pages/page_ver.py docs/index.html`(맨 앞 @common 자리에 공통 화면 코드 common.js + 판 번호 PB·docs/version.txt → 열린 화면이 새 판으로 바뀜, notes/04). 두 파일의 원본은 household-ledger(여기서 고치지 않음).
 - .github/workflows/update.yml: 매시 23분 + dispatch로 crawl.py, 바뀌면 "데이터 갱신" 커밋. glossary.json·edits.json push 때도 실행.
 - 고치는 표: bad_points.json(튀는 점)·tier_overrides.json(% 구간)·end_overrides.json(종료 시각, 사용자 값 우선)·edits.json(편집 모드 `?w=7` 이력)·event_aliases.json(잘못 들어온 글 합치기). 같은 이름 새 종료일 글은 merge_shifted_ends로 자동 합치기(notes/01).
-- 확인 도구(notes/07): push 전 `bash tools/check.sh`(문법·판 번호·crawl 모의 실행·화면 시험), 따로는 tools/crawl_test.py(출처 장애·규칙)·mock_crawl.py(지금 자료로, 가짜 글은 make_feed.py)·screen_test.js(지금 화면·느린 통신)·page_fail.js(장애·편집 모드), 진단은 tools/show_event.py·actions_log.sh(`run`이면 바로 갱신), 예측 시험은 tools/forecast_backtest.py. crawl.py를 진짜로 돌리지 않음.
+- 확인 도구(notes/07): push 전 훅이 바뀐 것에 걸리는 점검을 저절로, 손으로 모두 보려면 `node .claude/hooks/precheck.js --all`(문법·이름·판 번호·crawl 모의 실행·화면 시험), 따로는 tools/crawl_test.py(출처 장애·규칙)·mock_crawl.py(지금 자료로, 가짜 글은 make_feed.py)·screen_test.js(지금 화면·느린 통신)·page_fail.js(장애·편집 모드), 진단은 tools/show_event.py·actions_log.sh(`run`이면 바로 갱신), 예측 시험은 tools/forecast_backtest.py. crawl.py를 진짜로 돌리지 않음.
 - docs/는 공개 폴더 → 기록은 맨 위 notes/.
 
 ## 지금 (2026-12-18)
