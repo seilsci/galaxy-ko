@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-23T11:55:35+00:00",
+ "latest_update": "2026-12-23T13:43:56+00:00",
  "events": [
+  {
+   "id": 1798156800030,
+   "name_ko": "Elite Class S",
+   "name_zh": "Elite Class S",
+   "name_en": "Elite Class S",
+   "status": "active",
+   "ends_at": 1798156800,
+   "total": 16988,
+   "created_at": "2026-12-23T13:43:56+00:00",
+   "updated_at": "2026-12-23T13:43:56+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 169
+    },
+    {
+     "pct": 5,
+     "rank": 849
+    },
+    {
+     "pct": 10,
+     "rank": 1698
+    },
+    {
+     "pct": 15,
+     "rank": 2548
+    },
+    {
+     "pct": 20,
+     "rank": 3397
+    },
+    {
+     "pct": 25,
+     "rank": 4247
+    },
+    {
+     "pct": 50,
+     "rank": 8494
+    },
+    {
+     "pct": 75,
+     "rank": 12741
+    },
+    {
+     "pct": 100,
+     "rank": 16988
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 20000,
+    "err": 8,
+    "f": 0.78
+   }
+  },
   {
    "id": 1799312400510,
    "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
@@ -201,61 +256,6 @@
     "err": 7,
     "f": 0.9,
     "total": 130000
-   }
-  },
-  {
-   "id": 1798156800030,
-   "name_ko": "Elite Class S",
-   "name_zh": "Elite Class S",
-   "name_en": "Elite Class S",
-   "status": "active",
-   "ends_at": 1798156800,
-   "total": 16453,
-   "created_at": "2026-12-23T00:00:14+00:00",
-   "updated_at": "2026-12-23T00:00:14+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 164
-    },
-    {
-     "pct": 5,
-     "rank": 822
-    },
-    {
-     "pct": 10,
-     "rank": 1645
-    },
-    {
-     "pct": 15,
-     "rank": 2467
-    },
-    {
-     "pct": 20,
-     "rank": 3290
-    },
-    {
-     "pct": 25,
-     "rank": 4113
-    },
-    {
-     "pct": 50,
-     "rank": 8226
-    },
-    {
-     "pct": 75,
-     "rank": 12339
-    },
-    {
-     "pct": 100,
-     "rank": 16453
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 21000,
-    "err": 7,
-    "f": 0.69
    }
   },
   {
