@@ -25,14 +25,14 @@ Asphalt Legends Galaxy 클럽 대회 순위 컷을 한국어로 보여 주는 �
 - 주석은 코드와 맞게, 안 쓰는 함수·변수·실험 모드는 지움(틀린 주석은 다음 작업이 믿고 엉뚱하게 고침).
 - 새 도구: 만들기 전에 9곳(7곳 공통 + 업무일지·VBA)에서 찾고(notes/00 3 find_tool), 다시 쓸 것은 도구 폴더(tools/, 홈페이지는 notes/tools/)에 두고 도구 문서·파일 머리에 '언제 썼나·쓰는 법·통과 기준'. 같은 일 도구는 하나만, 일회용은 저장소 밖. 처음부터 빠르게: 시트·API·git·브라우저는 한 번에(batch), 독립 일은 동시에, 조건 기다림, 고친 뒤 전·후 결과와 시간 기록.
 - 개인정보·키·시트 링크·금액은 저장소·외부 요청·채팅에 넣지 않고, 비밀값은 묻지도 찍지도 않음. 새 페이지엔 화면 오류 상자.
-- 이 저장소: Actions 봇이 매시간 "데이터 갱신" 커밋 → push 전에 꼭 `git fetch origin main`, 겹치면 병합.
+- 이 저장소: Actions 봇이 5분마다 보고 바뀌면 "데이터 갱신" 커밋(하루 200번 넘게) → push 전에 꼭 `git fetch origin main`, 겹치면 병합.
 
 ## 파일
-- crawl.py: 순위 → docs/data.json(끝난 대회 마감 전 예상은 forecast_last.json에 고정·종료 시각이 바뀌면 다시 계산, notes/03 맨 아래 · 대회 이름은 glossary.json·translation_cache.json으로 번역), 매번 history.py로 docs/history.json에 값이 바뀔 때만 점 추가(`{"v":1,"events":{id:[[epoch초,총인원,[순위],[퍼센트]?],...]}}`).
+- crawl.py: 순위 → docs/data.json(끝난 대회 마감 전 예상은 forecast_last.json에 고정·종료 시각이 바뀌면 다시 계산, notes/03 맨 아래 · 대회 이름은 glossary.json·translation_cache.json으로 번역), 매번 history.py로 docs/history.json에 값이 바뀔 때만 점 추가, 화면은 나눠 만든 hist_live·hist_old.json을 받음(notes/04)(`{"v":1,"events":{id:[[epoch초,총인원,[순위],[퍼센트]?],...]}}`).
 - tools/backfill_history.py: 과거 커밋의 data.json에서 기록 복원.
 - docs/index.html: 화면(카드마다 시간대별 그래프 창, 자세히 notes/04).
 - tools/pages/page_ver.py: docs/index.html을 고치면 push 전에 `python3 tools/pages/page_ver.py docs/index.html`(맨 앞 @common 자리에 공통 화면 코드 common.js + 판 번호 PB·docs/version.txt → 열린 화면이 새 판으로 바뀜, notes/04). 두 파일의 원본은 household-ledger(여기서 고치지 않음).
-- .github/workflows/update.yml: 매시 23분 + dispatch로 crawl.py, 바뀌면 "데이터 갱신" 커밋. glossary.json·edits.json push 때도 실행.
+- .github/workflows/update.yml: 바깥에서 5분마다 부르는 workflow_dispatch + 예약(매시 23분, GitHub가 건너뛰어 하루 서너 번)으로 crawl.py, 바뀌면 "데이터 갱신" 커밋. glossary.json·edits.json push 때도 실행(어느 브랜치든).
 - 고치는 표: bad_points.json(튀는 점)·tier_overrides.json(% 구간)·end_overrides.json(종료 시각, 사용자 값 우선)·edits.json(편집 모드 `?w=7` 이력)·event_aliases.json(잘못 들어온 글 합치기). 같은 이름 새 종료일 글은 merge_shifted_ends로 자동 합치기(notes/01).
 - 확인 도구(notes/07): push 전 훅이 바뀐 것에 걸리는 점검을 저절로, 손으로 모두 보려면 `node .claude/hooks/precheck.js --all`(문법·이름·판 번호·crawl 모의 실행·화면 시험), 따로는 tools/crawl_test.py(출처 장애·규칙)·mock_crawl.py(지금 자료로, 가짜 글은 make_feed.py)·screen_test.js(지금 화면·느린 통신)·page_fail.js(장애·편집 모드), 진단은 tools/show_event.py·actions_log.sh(`run`이면 바로 갱신), 예측 시험은 tools/forecast_backtest.py. crawl.py를 진짜로 돌리지 않음.
 - docs/는 공개 폴더 → 기록은 맨 위 notes/.
