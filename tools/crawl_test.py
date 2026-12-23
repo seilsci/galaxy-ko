@@ -6,12 +6,13 @@
   1) 출처 장애(지금 저장소 자료로): 한쪽이 안 돼도(연결 끊김·시간 넘김·키 거절·오류 쪽·모양이 다른 답) 다른 쪽 값은 들어가는지, 지난 대회가 하나도 안 사라지는지, 둘 다 안 되거나 저장된 자료가 깨졌으면 덮어쓰지 않고 멈추는지
   2) 규칙(빈 자료에서 시간을 흘려 가며): 튀는 값 보류·줄어드는 값 버림·종료 시각 밀림 합침과 해제·끝난 대회·화면에서 고친 값과 되돌리기·내림 순위
   3) 결과: 가짜 대회 묶음(고정한 시각·고정한 표)으로 여러 번 돌린 카드·기록·예측·로그가 저장해 둔 것(crawl_test.json)과 같은지 — 속도나 구조를 고칠 때 결과가 바뀌지 않았는지
-사용: python3 tools/crawl_test.py [장애|규칙|결과]   → 마지막 줄 "모두 통과"면 통과(약 8초), 아니면 이유를 찍고 종료 코드 1. 저장소의 실제 카드가 어떻게 바뀌는지는 mock_crawl.py.
+사용: python3 tools/crawl_test.py [장애|규칙|결과]   → 마지막 줄 "모두 통과"면 통과(약 3초), 아니면 이유를 찍고 종료 코드 1. 저장소의 실제 카드가 어떻게 바뀌는지는 mock_crawl.py.
       python3 tools/crawl_test.py --save          → 결과가 달라지는 게 맞을 때 crawl_test.json을 새로 씀(다른 곳을 눈으로 보고 같은 커밋에)
 """
 import contextlib
 import io
 import json
+import multiprocessing
 import os
 import shutil
 import sys
@@ -368,53 +369,76 @@ def same(save=False):
         say("결과: " + step, bad[:6] + ([f"…모두 {len(bad)}곳(뜻한 변경이면 --save)"] if len(bad) > 6 else []))
 
 
-def main():
-    if "--save" in sys.argv:
-        return same(True)
-    parts = [a for a in sys.argv[1:] if not a.startswith("-")] or ["규칙", "결과", "장애"]
-    if "규칙" in parts:
-        rules()
-    if "결과" in parts:
-        same()
-    if "장애" in parts:
-        faults()
-    print(f"실패 {len(fails)}개" if fails else "모두 통과")
-    sys.exit(1 if fails else 0)
-
-
 def faults():
+    """출처 장애 시험들 → 인자 없는 함수의 묶음(each가 나눠 돌림)"""
+    jobs = []
+
+    def goes(name, supa, disco, up, new, row, miss=lambda d: ""):   # 끝까지 돌고, 받은 쪽 값은 들어감
+        def job():
+            why, d, h, _ = run(supa, disco)
+            check(name, why or miss(d), d, h, up, new, row)
+        jobs.append(job)
+
+    def stops(name, supa, disco, spoil=None):                       # 덮어쓰지 않고 까닭을 적고 멈춤
+        def job():
+            why, _, _, changed = run(supa, disco, spoil)
+            say(name + " → 덮어쓰지 않고 까닭을 적고 멈춤", [] if why and not why.startswith("멈춤") and not changed else [("파일이 바뀜 " if changed else "") + (why or "끝까지 돌았음")])
+        jobs.append(job)
+
     down = {"연결 끊김": urllib.error.URLError("가짜 끊김"), "시간 넘김": TimeoutError("가짜"), "키 거절": 401, "너무 잦음": 429, "서버 오류": 503, "오류 쪽(HTML)": "<html>오류</html>",
             "빈 글": "", "모양이 다른 답": {"message": "error"}, "빈 목록": []}
-    why, d, h, _ = run([ROW], CARDS)
-    check("둘 다 됨", why, d, h, True, True, True)
+    goes("둘 다 됨", [ROW], CARDS, True, True, True)
     for k, v in down.items():
-        why, d, h, _ = run(v, CARDS)
-        check(f"원본 사이트 {k} → 디스코드 값은 들어감", why, d, h, True, True, False)
+        goes(f"원본 사이트 {k} → 디스코드 값은 들어감", v, CARDS, True, True, False)
+        goes(f"디스코드 {k} → 원본 사이트 값은 들어감", [ROW], v, False, False, True)
     new = "sb_publishable_" + "가".encode().hex() * 4
     old_key = KEYS["SUPABASE_ANON_KEY"]
     html = '<html><script type="module" src="/a.js"></script><script src="없는.js"></script></html>'
     for name, site, ok in [("화면에서 찾은 새 키로 다시 받음", {"": html, "a.js": f"x='{old_key}';y='{new}'"}, True), ("화면에도 같은 꺼진 키뿐이면 건너뜀", {"": html, "a.js": f"x='{old_key}'"}, False), ("화면도 안 열리면 건너뜀", {}, False)]:
-        why, d, h, _ = run({"key": new, "rows": [ROW], "site": site}, CARDS)
-        check(f"원본 사이트가 키를 거절 → {name}", why, d, h, True, True, ok)
+        goes(f"원본 사이트가 키를 거절 → {name}", {"key": new, "rows": [ROW], "site": site}, CARDS, True, True, ok)
     many = [dict(ROW, id=980000 + i) for i in range(230)]
-    why, d, h, _ = run(many, CARDS)
-    check("원본 사이트가 세 쪽 → 모두 받음", why or ("" if len({e["id"] for e in d["events"]} & {r["id"] for r in many}) == 230 else "빠진 줄이 있음"), d, h, True, True, False)
-    for k, v in down.items():
-        why, d, h, _ = run([ROW], v)
-        check(f"디스코드 {k} → 원본 사이트 값은 들어감", why, d, h, False, False, True)
-    why, d, h, _ = run([ROW, {"id": None}, {"id": 990002, "event_name": None, "tier_ranks": None, "total_participants": None, "updated_at": None}, {"id": 990003, "event_name": "이상한 줄", "tier_ranks": ["10%"], "total_participants": "백", "updated_at": "어제"}, "글자"], CARDS)
-    check("원본 사이트에 이상한 줄이 섞임 → 나머지는 들어감", why, d, h, True, True, True)
+    goes("원본 사이트가 세 쪽 → 모두 받음", many, CARDS, True, True, False, lambda d: "" if len({e["id"] for e in d["events"]} & {r["id"] for r in many}) == 230 else "빠진 줄이 있음")
+    goes("원본 사이트에 이상한 줄이 섞임 → 나머지는 들어감", [ROW, {"id": None}, {"id": 990002, "event_name": None, "tier_ranks": None, "total_participants": None, "updated_at": None}, {"id": 990003, "event_name": "이상한 줄", "tier_ranks": ["10%"], "total_participants": "백", "updated_at": "어제"}, "글자"], CARDS, True, True, True)
     odd = [{"id": "1"}, card("No Players", 100, NOW + 9000, embeds=[{"title": "No Players", "description": "TOP 10% → Rank 10"}]), card("", 100, NOW + 9000), card("날짜 없음", 50, NOW + 9000, ts=None), card("이상한 날짜", 50, NOW + 9000, ts="어제"),
            card("Bad Rank", 100, NOW + 9000, embeds=[{"title": "Bad Rank", "description": "TOP 10% → Rank ,\nPlayers: ,"}]), card("빈 상자", 1, NOW, embeds=None, content=None), card("Zero", 0, NOW + 9000)]
-    why, d, h, _ = run([], odd + CARDS)
-    check("디스코드에 이상한 글이 섞임 → 나머지는 들어감", why, d, h, True, True, False)
-    for name, supa, disco, spoil in [("둘 다 안 됨", down["연결 끊김"], down["시간 넘김"], None)] + [(f"저장된 {f}이 깨짐", [ROW], CARDS, lambda w, f=f, t=t: (w / f).write_text(t, encoding="utf-8")) for f in ("docs/data.json", "docs/history.json") for t in ('{"events": [\n<<<<<<< HEAD', "", "[]")]:
-        why, _, _, changed = run(supa, disco, spoil)
-        ok = bool(why) and not why.startswith("멈춤") and not changed
-        print(("✔ " if ok else "✖ ") + name + " → 덮어쓰지 않고 까닭을 적고 멈춤" + ("" if ok else f" — {'파일이 바뀜' if changed else ''} {why or '끝까지 돌았음'}"))
-        if not ok:
-            fails.append(name)
+    goes("디스코드에 이상한 글이 섞임 → 나머지는 들어감", [], odd + CARDS, True, True, False)
+    stops("둘 다 안 됨", down["연결 끊김"], down["시간 넘김"])
+    for f in ("docs/data.json", "docs/history.json"):
+        for t in ('{"events": [\n<<<<<<< HEAD', "", "[]"):
+            stops(f"저장된 {f}이 깨짐", [ROW], CARDS, lambda w, f=f, t=t: (w / f).write_text(t, encoding="utf-8"))
+    return jobs
 
+
+# ---------- 돌리기 ----------
+JOBS = []
+
+
+def one(i):
+    fails.clear()
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        JOBS[i]()
+    return out.getvalue(), list(fails)
+
+
+def each(jobs):
+    """서로 독립인 시험들을 프로세스 넷에 나눠 돌리고(fork라 위의 자료를 그대로 물려받음) 찍은 글과 실패를 차례대로 모음"""
+    JOBS[:] = jobs
+    with multiprocessing.get_context("fork").Pool(4) as pool:
+        for text, bad in pool.imap(one, range(len(jobs))):
+            print(text, end="", flush=True)
+            fails.extend(bad)
+
+
+def main():
+    if "--save" in sys.argv:
+        return same(True)
+    parts = [a for a in sys.argv[1:] if not a.startswith("-")] or ["규칙", "결과", "장애"]
+    if set(parts) - {"규칙", "결과", "장애"}:
+        sys.exit("쓰는 법: python3 tools/crawl_test.py [규칙|결과|장애] [--save]")
+    each([rules] * ("규칙" in parts) + [same] * ("결과" in parts) + (faults() if "장애" in parts else []))
+    print(f"실패 {len(fails)}개" if fails else "모두 통과")
+    sys.exit(1 if fails else 0)
 
 if __name__ == "__main__":
     main()

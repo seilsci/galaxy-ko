@@ -1,69 +1,24 @@
-// 화면 시험(2026-12-16): docs/index.html을 작은 http 서버로 열어 화면 오류 0·카드·탭·그래프 창·편집 모드(?w=7)를 확인한다.
-// 언제: docs/index.html을 고친 뒤 push 전에(tools/pages/page_ver.py 뒤). 바깥 주소(글꼴·통계·GitHub API)는 막고 시험함.
-// 사용: node tools/screen_test.js            → 저장소 docs/ 로 시험
-//       node tools/screen_test.js /tmp/mock/docs  → 다른 폴더(예: tools/mock_crawl.py --keep 결과)로 시험
-// 결과: 단계마다 ✓/✗, 그림 /tmp/gk_list.png·/tmp/gk_trend.png·/tmp/gk_edit.png, 끝 줄 "화면 시험 OK"(실패면 종료 코드 1).
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
-const { chromium } = require("playwright");
+// 순위컷 화면 시험(지금 자료): 보통 화면·편집 모드(?w=7)가 오류 없이 그려지고 눌리는지, 느린 통신에서 화면이 안 밀리고 과거 기록을 제때 한 번만 받는지
+// 언제: docs/index.html을 고친 뒤(tools/check.sh가 돌림), PageSpeed 점수 점검(머리말 스크립트 __GK·oldHist·글꼴·main#list 자리), mock_crawl.py --keep 결과를 화면으로 볼 때
+// 쓰는 법: [SHOT=/경로/앞이름] node tools/screen_test.js [폴더]   (폴더 = --keep 결과의 docs, 없으면 저장소 docs/. SHOT을 적으면 그림 앞이름-list·trend·edit.png)
+// 통과 기준: 마지막 줄 '모두 통과', 종료 코드 0(약 5초). 바깥 주소(글꼴·통계·GitHub)는 막음. 자료를 못 받거나 깨졌을 때와 편집 저장은 page_fail.js(가짜 자료)
+const path = require('path'), { openPage, web, wait, eq, stepOf, runAll, nap } = require('./test/page');
+const DIR = path.resolve(process.argv.slice(2).find(a => !/^[\d,]+$/.test(a)) || path.join(__dirname, '..', 'docs')), trends = p => p.$$eval('#list button.trend', a => a.length);
 
-const DIR = path.resolve(process.argv[2] || path.join(__dirname, "..", "docs"));
-if (!fs.existsSync(path.join(DIR, "index.html"))) { console.log(`✗ ${DIR}에 index.html 없음(mock_crawl.py --keep 결과면 최신 도구로 다시 만들기)`); process.exit(1); }
-const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".txt": "text/plain", ".png": "image/png", ".svg": "image/svg+xml" };
-
-const server = http.createServer((req, res) => {
-  const p = path.join(DIR, decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "") || "index.html");
-  if (!p.startsWith(DIR) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, { "content-type": TYPES[path.extname(p)] || "application/octet-stream" });
-  fs.createReadStream(p).pipe(res);
-});
-
-(async () => {
-  await new Promise(r => server.listen(0, "127.0.0.1", r));
-  const base = `http://127.0.0.1:${server.address().port}/`;
-  const browser = await chromium.launch();
-  let fail = 0;
-  const check = (ok, msg) => { console.log((ok ? "✓ " : "✗ ") + msg); if (!ok) fail++; };
-  try {
-    for (const [label, url] of [["일반", base], ["편집 모드", base + "?w=7"]]) {
-      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      const errs = [];
-      page.on("pageerror", e => errs.push(e.message));
-      await page.route(u => !u.href.startsWith(base), r => r.abort());   // 바깥 주소는 막음
-      await page.goto(url);
-      await page.waitForSelector("#list article.event", { timeout: 15000 }).catch(() => {});
-      const n = await page.locator("#list article.event").count();
-      check(n > 0, `[${label}] 진행 중 카드 ${n}개`);
-      if (label === "일반") await page.screenshot({ path: "/tmp/gk_list.png" });
-      await page.click('[data-tab="finished"]');
-      const nf = await page.locator("#list article.event").count();
-      check(nf > 0, `[${label}] 지난 대회 탭 카드 ${nf}개`);
-      await page.click('[data-tab="active"]');
-      const btn = page.locator("button.trend").first();
-      if (await btn.count()) {
-        await btn.click();
-        await page.waitForSelector("#tm:not([hidden])", { timeout: 10000 }).catch(() => {});
-        check(await page.locator("#tm").isVisible(), `[${label}] 그래프 창 열림`);
-        if (label === "편집 모드") {
-          check(await page.locator("#ed").isVisible(), `[${label}] 편집 패널 보임`);
-          await page.screenshot({ path: "/tmp/gk_edit.png" });
-        } else {
-          check(!(await page.locator("#ed").isVisible()), `[${label}] 편집 패널 숨김`);
-          await page.screenshot({ path: "/tmp/gk_trend.png" });
-        }
-        await page.click("#tm-close");
-      } else {
-        check(false, `[${label}] 그래프 버튼 없음(기록 2개 이상인 카드가 없음?)`);
-      }
-      check(!(await page.locator("#scrErr").count()), `[${label}] 화면 오류 상자 없음`);
-      check(errs.length === 0, `[${label}] 화면 오류 ${errs.length}개${errs.length ? ": " + errs.join(" / ") : ""}`);
-      await page.close();
-    }
-  } finally {
-    await browser.close();
-    server.close();
-  }
-  console.log(fail ? `\n화면 시험 실패 ${fail}건` : "\n화면 시험 OK (그림: /tmp/gk_list.png, /tmp/gk_trend.png, /tmp/gk_edit.png)");
-  process.exit(fail ? 1 : 0);
-})();
+const screen = (name, query) => async log => {
+  const W = await web(DIR), P = await openPage({}, { url: W.url, query, width: 390, height: 844, quick: true }), { p } = P, step = stepOf(log, P), cards = () => p.$$eval('#list article.event', a => a.length), shot = k => process.env.SHOT && p.screenshot({ path: process.env.SHOT + '-' + k + '.png' });
+  await step(name + ': 진행 중·지난 대회 카드', async () => { if (!await P.idle()) return '안 멎음'; const now = await cards(); if (!query) await shot('list'); await p.click('[data-tab="finished"]'); const past = await cards(); await p.click('[data-tab="active"]'); eq([now > 0, past > 0], [true, true], '[진행 중 ' + now + ', 지난 대회 ' + past + ']'); });
+  await step(name + ': 그래프 창이 열리고 편집 칸은 ' + (query ? '보임' : '숨김'), async () => { if (!await trends(p)) return '그래프 단추가 없음(기록 2개 이상인 카드가 없음?)'; await p.click('#list button.trend'); await P.idle(); await shot(query ? 'edit' : 'trend'); eq([await p.isVisible('#tm'), await p.isVisible('#ed')], [true, !!query], '[창, 편집 칸]'); await p.click('#tm-close'); eq(await p.isVisible('#tm'), false, '닫은 뒤'); });
+  await step(name + ': 화면 오류 상자 없음', async () => eq(await p.$('#scrErr'), null, '상자'));
+  await P.close(); W.close();
+};
+async function slow(log) {   // 폰, 자료마다 0.9초 늦게. asked = 자료 요청 차례
+  const asked = [], late = (f, first) => async (n, u) => { const again = /\?v=/.test(u); asked.push(f + (again ? '?v' : '')); await nap(900); return again ? undefined : first; };
+  const site = odd => web(DIR, { 'data.json': late('data'), 'hist_live.json': late('live'), 'hist_old.json': late('old', odd ? '{"v":1,"events":{}} ' : undefined) });
+  const visit = async (W, context) => { asked.length = 0; const P = await openPage({}, { url: W.url, context, ctx: { viewport: { width: 412, height: 823 }, isMobile: true, hasTouch: true }, init: () => { window.__cls = 0; new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true }); } }); await P.idle(); return P; };
+  const W = await site(), P = await visit(W), old = () => asked.filter(a => /^old/.test(a));
+  await stepOf(log, P)('느린 통신, 새 기기: 화면이 안 밀리고 과거 기록은 다른 자료와 같이 한 번만', async () => { const cls = await P.p.evaluate(() => window.__cls); eq([cls < 0.05, asked.slice().sort(), await trends(P.p) > 0], [true, ['data', 'live', 'old'], true], '[밀림 ' + cls.toFixed(3) + ' < 0.05, 요청, 그래프]'); });
+  const Q = await visit(W, P.c); await stepOf(log, Q)('느린 통신, 전에 열었던 기기: 과거 기록은 안 받음', async () => eq([old(), await trends(Q.p) > 0], [[], true], '[과거 기록 요청, 그래프]')); await P.close(); W.close();
+  const V = await site(1), R = await visit(V); await stepOf(log, R)('느린 통신, 받은 과거 기록이 지문과 다르면(배포 직후) ?v=로 다시 받음', async () => eq([old(), await trends(R.p) > 0], [['old', 'old?v'], true], '[과거 기록 요청, 그래프]')); await R.close(); V.close();
+}
+runAll([screen('보통', ''), screen('편집 모드', '?w=7'), slow]);
