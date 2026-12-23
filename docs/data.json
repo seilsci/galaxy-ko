@@ -1,6 +1,163 @@
 {
- "latest_update": "2026-12-22T23:43:14+00:00",
+ "latest_update": "2026-12-23T13:43:56+00:00",
  "events": [
+  {
+   "id": 1798156800030,
+   "name_ko": "Elite Class S",
+   "name_zh": "Elite Class S",
+   "name_en": "Elite Class S",
+   "status": "active",
+   "ends_at": 1798156800,
+   "total": 16988,
+   "created_at": "2026-12-23T13:43:56+00:00",
+   "updated_at": "2026-12-23T13:43:56+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 169
+    },
+    {
+     "pct": 5,
+     "rank": 849
+    },
+    {
+     "pct": 10,
+     "rank": 1698
+    },
+    {
+     "pct": 15,
+     "rank": 2548
+    },
+    {
+     "pct": 20,
+     "rank": 3397
+    },
+    {
+     "pct": 25,
+     "rank": 4247
+    },
+    {
+     "pct": 50,
+     "rank": 8494
+    },
+    {
+     "pct": 75,
+     "rank": 12741
+    },
+    {
+     "pct": 100,
+     "rank": 16988
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 20000,
+    "err": 8,
+    "f": 0.78
+   }
+  },
+  {
+   "id": 1799312400510,
+   "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_zh": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_en": "Teenage Mutant Ninja Turtles Spotlight",
+   "status": "active",
+   "ends_at": 1799312400,
+   "total": 10952,
+   "created_at": "2026-12-23T11:55:35+00:00",
+   "updated_at": "2026-12-23T11:55:35+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 547
+    },
+    {
+     "pct": 10,
+     "rank": 1095
+    },
+    {
+     "pct": 25,
+     "rank": 2738
+    },
+    {
+     "pct": 50,
+     "rank": 5476
+    },
+    {
+     "pct": 75,
+     "rank": 8214
+    },
+    {
+     "pct": 100,
+     "rank": 10952
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 32000,
+    "err": 43,
+    "f": 0.06
+   }
+  },
+  {
+   "id": 1798416000733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1798416000,
+   "total": 69629,
+   "created_at": "2026-12-23T11:23:59+00:00",
+   "updated_at": "2026-12-23T11:23:59+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 6962
+    },
+    {
+     "pct": 20,
+     "rank": 13925
+    },
+    {
+     "pct": 30,
+     "rank": 20888
+    },
+    {
+     "pct": 40,
+     "rank": 27851
+    },
+    {
+     "pct": 50,
+     "rank": 34814
+    },
+    {
+     "pct": 60,
+     "rank": 41777
+    },
+    {
+     "pct": 70,
+     "rank": 48740
+    },
+    {
+     "pct": 80,
+     "rank": 55703
+    },
+    {
+     "pct": 90,
+     "rank": 62666
+    },
+    {
+     "pct": 100,
+     "rank": 69629
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 15,
+    "f": 0.26
+   }
+  },
   {
    "id": 1798362000638,
    "name_ko": "GEN4 Formula E Tour",
@@ -8,36 +165,36 @@
    "name_en": "GEN4 Formula E Tour",
    "status": "active",
    "ends_at": 1798362000,
-   "total": 145266,
-   "created_at": "2026-12-22T23:43:14+00:00",
-   "updated_at": "2026-12-22T23:43:14+00:00",
+   "total": 147692,
+   "created_at": "2026-12-23T09:18:53+00:00",
+   "updated_at": "2026-12-23T09:18:53+00:00",
    "tiers": [
     {
      "pct": 10,
-     "rank": 14526
+     "rank": 14769
     },
     {
      "pct": 30,
-     "rank": 43579
+     "rank": 44307
     },
     {
      "pct": 50,
-     "rank": 72633
+     "rank": 73846
     },
     {
      "pct": 75,
-     "rank": 108949
+     "rank": 110769
     },
     {
      "pct": 100,
-     "rank": 145266
+     "rank": 147692
     }
    ],
    "src": "discord",
    "forecast": {
     "total": 180000,
-    "err": 15,
-    "f": 0.72
+    "err": 18,
+    "f": 0.75
    }
   },
   {
@@ -45,58 +202,60 @@
    "name_ko": "December Solstice",
    "name_zh": "December Solstice",
    "name_en": "December Solstice",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1798016400,
-   "total": 123823,
-   "created_at": "2026-12-22T23:40:53+00:00",
-   "updated_at": "2026-12-22T23:40:53+00:00",
+   "total": 127965,
+   "created_at": "2026-12-23T05:23:08+00:00",
+   "updated_at": "2026-12-23T05:23:08+00:00",
    "tiers": [
     {
      "pct": 10,
-     "rank": 12382
+     "rank": 12796
     },
     {
      "pct": 20,
-     "rank": 24764
+     "rank": 25593
     },
     {
      "pct": 30,
-     "rank": 37146
+     "rank": 38389
     },
     {
      "pct": 40,
-     "rank": 49529
+     "rank": 51186
     },
     {
      "pct": 50,
-     "rank": 61911
+     "rank": 63982
     },
     {
      "pct": 60,
-     "rank": 74293
+     "rank": 76779
     },
     {
      "pct": 70,
-     "rank": 86676
+     "rank": 89575
     },
     {
      "pct": 80,
-     "rank": 99058
+     "rank": 102372
     },
     {
      "pct": 90,
-     "rank": 111440
+     "rank": 115168
     },
     {
      "pct": 100,
-     "rank": 123823
+     "rank": 127965
     }
    ],
    "src": "discord",
-   "forecast": {
-    "total": 140000,
-    "err": 13,
-    "f": 0.73
+   "forecast_last": {
+    "at": 1798016115,
+    "end": 1798016400,
+    "err": 7,
+    "f": 0.9,
+    "total": 130000
    }
   },
   {
@@ -183,164 +342,6 @@
     "total": 380000,
     "err": 11,
     "f": 0.41
-   }
-  },
-  {
-   "id": 1798416000733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1798416000,
-   "total": 63580,
-   "created_at": "2026-12-22T23:34:59+00:00",
-   "updated_at": "2026-12-22T23:34:59+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 6358
-    },
-    {
-     "pct": 20,
-     "rank": 12716
-    },
-    {
-     "pct": 30,
-     "rank": 19074
-    },
-    {
-     "pct": 40,
-     "rank": 25432
-    },
-    {
-     "pct": 50,
-     "rank": 31790
-    },
-    {
-     "pct": 60,
-     "rank": 38148
-    },
-    {
-     "pct": 70,
-     "rank": 44506
-    },
-    {
-     "pct": 80,
-     "rank": 50864
-    },
-    {
-     "pct": 90,
-     "rank": 57222
-    },
-    {
-     "pct": 100,
-     "rank": 63580
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 15,
-    "f": 0.18
-   }
-  },
-  {
-   "id": 1799312400510,
-   "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
-   "name_zh": "Teenage Mutant Ninja Turtles Spotlight",
-   "name_en": "Teenage Mutant Ninja Turtles Spotlight",
-   "status": "active",
-   "ends_at": 1799312400,
-   "total": 8000,
-   "created_at": "2026-12-22T15:36:17+00:00",
-   "updated_at": "2026-12-22T15:36:17+00:00",
-   "tiers": [
-    {
-     "pct": 5,
-     "rank": 400
-    },
-    {
-     "pct": 10,
-     "rank": 800
-    },
-    {
-     "pct": 25,
-     "rank": 2000
-    },
-    {
-     "pct": 50,
-     "rank": 4000
-    },
-    {
-     "pct": 75,
-     "rank": 6000
-    },
-    {
-     "pct": 100,
-     "rank": 8000
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 14000,
-    "few": true,
-    "err": 49,
-    "f": 0.01
-   }
-  },
-  {
-   "id": 1798156800030,
-   "name_ko": "Elite Class S",
-   "name_zh": "Elite Class S",
-   "name_en": "Elite Class S",
-   "status": "active",
-   "ends_at": 1798156800,
-   "total": 15833,
-   "created_at": "2026-12-22T10:07:59+00:00",
-   "updated_at": "2026-12-22T10:07:59+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 158
-    },
-    {
-     "pct": 5,
-     "rank": 791
-    },
-    {
-     "pct": 10,
-     "rank": 1583
-    },
-    {
-     "pct": 15,
-     "rank": 2374
-    },
-    {
-     "pct": 20,
-     "rank": 3166
-    },
-    {
-     "pct": 25,
-     "rank": 3958
-    },
-    {
-     "pct": 50,
-     "rank": 7916
-    },
-    {
-     "pct": 75,
-     "rank": 11874
-    },
-    {
-     "pct": 100,
-     "rank": 15833
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 21000,
-    "err": 8,
-    "f": 0.6
    }
   },
   {
