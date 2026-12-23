@@ -14,7 +14,7 @@
 //   store = {이름: 값} 기기 저장에 미리 넣기(그 이름이 없을 때만), init = 페이지 코드보다 먼저 돌릴 함수, pass = 진짜로 보낼 바깥 주소(정규식, 읽기만)
 //   now = 화면 시계를 이 때로 고정(서버는 servers(…, {now: () => 때})), flow = 고정하지 않고 이 때부터 흐르게, quick = 1.5초 간격(공통 pgTry의 다시 시도·pgSoon의 다시 보기)을 0.02초로({1500: 20, 3000: 800}처럼 간격마다 적어도 됨, 간격이 맞는지는 pages_common.js가 봄)
 //   delay = 답이 늦음(ms 또는 {함수: ms}), hold = 이 약속(Promise)이 끝날 때까지 답을 붙잡음({함수: 약속}도) — 늦는 동안 읽기는 물은 때의 자료를 들고 있고(옛 자료가 늦게 옴), 쓰기는 아직 안 적힘, fail = 처음 n번 끊김, failFn = {함수: n} 그 함수만(n은 끊을 때마다 줄어듦 → 도중에 다시 적으면 또 끊김),
-//   cut = {함수·'*'(전부)·save(저장만): 'cut' 보내기 전에 끊김 | 'lost' 서버는 다 했는데 답만 못 받음 | 'html' 서버는 다 했는데 구글 오류 쪽이 옴 | 'err' 서버가 거절 | 503 그 상태 번호} — 도중에 바꿔도 됨
+//   cut = {함수·'*'(전부)·save(저장만): 'cut' 보내기 전에 끊김 | 'lost' 서버는 다 했는데 답만 못 받음 | 'html' 서버는 다 했는데 구글 오류 쪽이 옴 | 'err' 서버가 거절 | 503 그 상태 번호 | 그 밖의 글('{}' 등)이면 그것을 답으로} — 도중에 바꿔도 됨
 // 돌려주는 것 = {c 창, p 쪽, errs 화면 오류, calls 부른 함수 차례대로('(실패)이름' = 끊은 것), by = {hh: […], td: […]} 서버마다, miss 저장소 안에서 못 받은 주소, said 콘솔 오류, idle, close}
 //   idle(길어야 ms) = 화면이 할 일을 다 하고 멎을 때까지(받는 중·1.6초 아래 기다림이 없고 0.1초 동안 그린 것도 없음) → true. 정한 시간을 기다리면 느린 컴퓨터에서 흔들리고 빠른 컴퓨터에선 놂(2026-12-23)
 //   가계부 화면은 저장마다 '먼저 보이기(show)' 뒤 '되돌리기(undo)'를 한 번 해 보고 화면 자료가 처음과 같은지 봄 → 다르면 errs에 '되돌리기가 …'(저장에 실패했을 때 틀린 값이 남는 것, 2026-12-22)
@@ -76,6 +76,7 @@ function serve(ctx, o, say) {
     if (cut === 'cut') return drop(fn);
     if (cut > 0) { say('(실패)' + fn); return r.fulfill(Object.assign(body('text/plain', 'x'), { status: cut })); }
     if (cut === 'err') { say('(거절)' + fn); return r.fulfill(body('application/json', JSON.stringify({ ok: false, err: '시험 거절' }))); }
+    if (cut && cut !== 'lost' && cut !== 'html') { say('(엉뚱한 답)' + fn); return r.fulfill(body('application/json', cut)); }
     if (cut) { say('(답 못 받음)' + fn); answer(ctx, req); return cut === 'lost' ? r.abort('failed') : r.fulfill(body('text/html', '<html><body>Sorry, unable to open the file at this time.</body></html>')); }
     say(fn); const read = READ.test(fn) && answer(ctx, req), late = typeof o.delay === 'object' ? o.delay[fn] : o.delay; if (late) await nap(late); const hold = o.hold && (o.hold.then ? o.hold : o.hold[fn]); if (hold) await hold;
     return r.fulfill(body('application/json', read || answer(ctx, req))).catch(() => { });   // 그사이 쪽을 닫았으면 무시
@@ -89,7 +90,10 @@ const WATCH = short => {
   window.setInterval = (f, ms, ...a) => every(f, soon(ms), ...a);
   window.setTimeout = (f, ms, ...a) => { ms = soon(ms); const id = set(typeof f === 'function' ? (...x) => { T.delete(id); f(...x); } : f, ms, ...a); if (typeof f === 'function' && !(ms > 1600)) T.add(id); return id; };
   window.clearTimeout = id => { T.delete(id); clear(id); };
-  window.fetch = (...a) => { net++; const r = get(...a), off = () => { net--; }; r.then(off, off); return r; };
+  // 받는 중 = 답의 본문까지 다 읽을 때까지(월봉 묶음 13MB는 읽는 데 0.1초를 넘김). 실패를 여기서 받아 버리지 않음: 화면이 안 잡은 실패가 화면 오류로 보이게(2026-12-23 틀리게 바꿔 보기로 찾음)
+  const count = f => function (...a) { net++; return f.apply(this, a).then(v => { net--; return v; }, e => { net--; throw e; }); };
+  window.fetch = count(get); for (const k of ['text', 'json', 'blob', 'arrayBuffer']) Response.prototype[k] = count(Response.prototype[k]);
+  window.addEventListener('beforeunload', () => { net++; });   // 새로고침이 시작됐으면 새 화면이 올 때까지 조용한 것이 아님
   new MutationObserver(() => { drawn++; }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
   window.__still = () => document.readyState !== 'complete' || T.size || net ? -1 : drawn;
 };
@@ -103,7 +107,7 @@ const UNDO = () => { const real = window.saveNow; if (!real || real.w) return; c
 async function openPage(srv, o) {
   o = Object.assign({ page: srv.hh ? 'household' : '' }, o); const url = o.url || (await site()).url + o.page + '/index.html', own = url.slice(0, url.indexOf('/', 8) + 1);
   const c = o.context || await (await chrome(!!(o.fonts || o.pass), o.launch)).newContext(Object.assign({ viewport: { width: o.width || 393, height: o.height || 900 } }, o.ctx));
-  const p = await c.newPage(), errs = [], calls = [], by = {}, miss = [], said = [], ks = Object.keys(srv);
+  const p = await c.newPage(), errs = [], calls = [], by = {}, miss = [], said = [], ks = Object.keys(srv); p.setDefaultTimeout(15000);   // 기본 30초면 틀린 화면에서 걸음마다 오래 멈춤
   p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') said.push(m.text()); });
   p.on('response', r => { if (r.status() >= 400 && r.url().startsWith(own)) miss.push(r.status() + ' ' + decodeURIComponent(r.url().slice(own.length))); });
   // 창이 열리고 0.05초 뒤 커서를 옮기는 화면은 컴퓨터가 바쁠 때 적던 글이 딴 칸으로 감 → 빈 채면 한 번 더 적음(2026-12-23 smoke가 가끔 실패하던 까닭)
@@ -162,8 +166,8 @@ const stepOf = (log, P) => async (name, fn) => {
 };
 function runAll(jobs) {
   const only = process.argv.slice(2).filter(a => /^\d+(,\d+)*$/.test(a)).join().split(',').filter(Boolean), t = Date.now(); if (only.length) jobs = jobs.filter((f, i) => only.includes(String(i)));
-  const L = jobs.map(() => []), show = () => L.forEach(a => a.forEach(s => console.log(s)));
-  return Promise.all(jobs.map((f, i) => f(s => L[i].push(s)))).then(() => { show(); if (!DONE) FAILS.push('돌린 걸음이 없음'); console.log(FAILS.length ? '실패 ' + FAILS.length + '개' : '모두 통과 (' + DONE + '걸음, ' + ((Date.now() - t) / 1000).toFixed(1) + '초)'); return end(FAILS.length ? 1 : 0); }, e => { show(); console.error(e); return end(1); });
+  const L = jobs.map(() => []), one = async (f, i) => { try { await f(s => L[i].push(s)); } catch (e) { FAILS.push('묶음'); L[i].push('✖ 걸음 밖에서 멈춤(화면을 못 열었거나 시험 코드 오류) — ' + String(e && e.stack || e).split('\n').filter(s => s.trim()).slice(0, 4).join(' | ')); } };   // 한 묶음이 멈춰도 나머지 결과는 보임
+  return Promise.all(jobs.map(one)).then(() => { L.forEach(a => a.forEach(s => console.log(s))); if (!DONE) FAILS.push('돌린 걸음이 없음'); console.log(FAILS.length ? '실패 ' + FAILS.length + '개' : '모두 통과 (' + DONE + '걸음, ' + ((Date.now() - t) / 1000).toFixed(1) + '초)'); return end(FAILS.length ? 1 : 0); });
 }
 module.exports = { openPage, servers, web, STOCK, wait, eq, stepOf, runAll, look, poke, dice, nap, end };
 if (require.main === module) {
