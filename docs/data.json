@@ -1,5 +1,5 @@
 {
- "latest_update": "2026-12-23T13:43:56+00:00",
+ "latest_update": "2026-12-23T23:04:30+00:00",
  "events": [
   {
    "id": 1798156800030,
@@ -8,52 +8,52 @@
    "name_en": "Elite Class S",
    "status": "active",
    "ends_at": 1798156800,
-   "total": 16988,
-   "created_at": "2026-12-23T13:43:56+00:00",
-   "updated_at": "2026-12-23T13:43:56+00:00",
+   "total": 17564,
+   "created_at": "2026-12-23T23:04:30+00:00",
+   "updated_at": "2026-12-23T23:04:30+00:00",
    "tiers": [
     {
      "pct": 1,
-     "rank": 169
+     "rank": 175
     },
     {
      "pct": 5,
-     "rank": 849
+     "rank": 878
     },
     {
      "pct": 10,
-     "rank": 1698
+     "rank": 1756
     },
     {
      "pct": 15,
-     "rank": 2548
+     "rank": 2634
     },
     {
      "pct": 20,
-     "rank": 3397
+     "rank": 3512
     },
     {
      "pct": 25,
-     "rank": 4247
+     "rank": 4391
     },
     {
      "pct": 50,
-     "rank": 8494
+     "rank": 8782
     },
     {
      "pct": 75,
-     "rank": 12741
+     "rank": 13173
     },
     {
      "pct": 100,
-     "rank": 16988
+     "rank": 17564
     }
    ],
    "src": "discord",
    "forecast": {
     "total": 20000,
     "err": 8,
-    "f": 0.78
+    "f": 0.84
    }
   },
   {
