@@ -84,6 +84,7 @@ def message_text(msg):
     return "\n".join(p for p in parts if p)
 
 
+# 디스코드 글의 제목: 카드 제목, 없으면 본문의 첫 줄
 def message_title(msg):
     for em in msg.get("embeds") or []:
         if em.get("title"):

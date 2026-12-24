@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # 매시 crawl(Actions update.yml) 결과 보기(2026-12-16, 2026-12-21 고침): 최근 crawl 실행 5개 + 가장 최근 끝난 crawl 로그의 점검 줄 + 사이트 data.json 요약.
+# 쓰는 법: bash tools/actions_log.sh [run]
 # 언제: "갱신이 안 돼", "숫자가 그대로야", 경고(⚠)가 떴는지, push 뒤 반영됐는지 볼 때.
 # 고친 점(2026-12-21 사용자 "토큰이 없더라도 확인되도록"): 예전엔 저장소 전체 '가장 최근 실행'을 골라 페이지 배포(dynamic) 로그를 읽어 crawl 줄이 안 나왔음
 #   → update.yml 실행만, 끝난 것만 고름. gh가 안 되면(토큰 없음) 공개 API를 curl로, 로그를 못 받으면 사이트 data.json 요약으로 확인(토큰 불필요).

@@ -43,6 +43,7 @@ class SourceError(Exception):
     """데이터 출처 한 곳이 실패했을 때(다른 출처가 있으면 계속 진행한다)."""
 
 
+# JSON 파일 읽기(없거나 깨졌으면 기본값)
 def load_json(path, default):
     if path.exists():
         try:
@@ -78,6 +79,7 @@ def fetch_all(key):
         offset += PAGE
 
 
+# 용어집의 중국어를 한국어로(긴 낱말부터 — 짧은 것이 긴 것 속을 먼저 바꾸지 않게)
 def apply_glossary(text, glossary):
     for zh in sorted(glossary, key=len, reverse=True):
         text = text.replace(zh, glossary[zh])
@@ -119,6 +121,7 @@ def translate_api(text):
         return None
 
 
+# 대회 이름 번역: 용어집 → 전에 번역한 것 → API 차례
 def translate_name(zh, glossary, cache):
     ko = apply_glossary(zh, glossary)
     if not HAN.search(ko):

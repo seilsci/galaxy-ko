@@ -24,6 +24,7 @@ const open = (w, o) => openPage({}, Object.assign({ url: w.url, now: NOW, flow: 
 const clear = p => p.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }), box = p => p.$eval('#list', e => e.innerText);
 const ACTIVE = ['진행 컵', '기록 없는 컵'], fin = p => p.click('[data-tab="finished"]');
 
+// 첫 목록 화면: 자료를 못 받거나 깨졌을 때까지
 async function list(log) {
   const w = await site(), P = await open(w), { p } = P, step = stepOf(log, P), again = () => p.reload();
   await step('목록: 처음 열면 진행 중·지난 대회와 그래프 단추', async () => {

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """대회 하나 들여다보기(2026-12-16): 카드 값과 시간대별 기록 점을 KST 표로 찍는다.
+쓰는 법: python3 tools/show_event.py <id 또는 이름> [--last 40] [--site] · 통과 기준: 그 대회의 카드 값과 기록 표가 나옴
 
 언제: 사용자가 "이 대회 숫자가 이상해", "그래프가 튀어", "카드가 둘이야", "종료 시각이 달라" 할 때 먼저.
       bad_points.json(지울 점)·end_overrides.json(종료 시각)·event_aliases.json(합치기)에 넣을 id·ts를 찾을 때.
@@ -43,6 +44,7 @@ def iso_kst(iso):
     return kst(int(datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp())) if iso else "-"
 
 
+# 대회 하나의 기록 점과 예상을 찍음
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("q", help="대회 id 또는 이름 일부")

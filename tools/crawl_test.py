@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """crawl.py 시험: 원본 사이트(Supabase)·디스코드의 답을 가짜로 바꿔 받기부터 저장까지 끝까지 돌려 본다(네트워크·키 없이, 임시 폴더에서).
+쓰는 법: python3 tools/crawl_test.py [규칙|결과|장애] [--save] · 통과 기준: ✖ 없이 끝, 종료 코드 0
 
 언제: crawl.py·history.py·discord_source.py를 고친 뒤 push 전에(push 때 훅이 돌림, 2026-12-22 사용자 "구글이나 외부 사이트가 응답하지 않을 때").
 보는 것:
@@ -35,6 +36,7 @@ ISO = datetime.fromtimestamp(NOW - 60, tz=timezone.utc).isoformat()
 KEYS = {"SUPABASE_ANON_KEY": "eyJh.eyJi.가짜", "DISCORD_BOT_TOKEN": "가짜", "DISCORD_CHANNEL_ID": "1"}
 
 
+# 가짜 디스코드 카드 하나
 def card(name, total, end, ts=ISO, **over):
     lines = [f"TOP {p}% → Rank {int(total * p / 100):,}" for p in (10, 20, 50)]
     return dict({"id": str(NOW), "timestamp": ts, "edited_timestamp": None, "content": "",
@@ -140,6 +142,7 @@ def check(name, why, d, h, up=None, new=None, row=None):
     say(name, bad)
 
 
+# 걸음 하나의 결과를 ✔·✖로
 def say(name, bad):
     print(("✖ " if bad else "✔ ") + name + (" — " + " · ".join(map(str, bad)) if bad else ""))
     if bad:
@@ -358,6 +361,7 @@ def diff(a, b, at=""):
     return [] if a == b and type(a) is type(b) else [f"{at}: {str(a)[:70]} → {str(b)[:70]}"]
 
 
+# 저장해 둔 결과와 같은지(save면 새로 저장)
 def same(save=False):
     got = make()
     if save:
@@ -413,6 +417,7 @@ def faults():
 JOBS = []
 
 
+# 묶음 하나를 돌려 나온 글과 실패를 돌려줌(여럿을 동시에 돌리려고)
 def one(i):
     fails.clear()
     out = io.StringIO()
@@ -430,6 +435,7 @@ def each(jobs):
             fails.extend(bad)
 
 
+# 고른 묶음을 동시에 돌리고 끝 줄에 결과
 def main():
     if "--save" in sys.argv:
         return same(True)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """끝난 대회의 '마감 전 예상'(forecast_last.json)을 빈 대회만 한 번 채운다(2026-12-18).
+쓰는 법: python3 tools/backfill_forecast.py [--write]
 
 언제: forecast_last.json에 없는 끝난 대회(이 기능 전에 끝난 대회)가 있을 때만. 이미 있는 값은 절대 다시 계산하지 않음
       (사용자 "현기준의 마감 예상값을 지금기준에서 적고 앞으로는 지난대회는 그 값으로 고정해줘 (다시 고치지 않음)").
@@ -22,6 +23,7 @@ import history as h  # noqa: E402
 PATH = ROOT / "forecast_last.json"
 
 
+# 끝난 대회의 마감 전 예상을 지금 방식으로 다시 셈. --write가 없으면 보기만
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true")

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """마감 예측 시간순 시험(2026-12-17): 지금 history.py 예측 방식을 끝난 대회로 시험하고, 실제 결과를 아는 대회를 그 시점으로 재현한다.
+쓰는 법: python3 tools/forecast_backtest.py [--set 이름=값]
 
 언제: history.py의 예측(forecast_final·_curve_predict·기준값 RATE_W·SCALE_BAND 등)을 바꾸기 전·후. 한두 대회만 보고 바꾸지 말고 이 표로 비교.
       (12/17 Bugatti 4,900→4,300 고칠 때 속도 섞기·꼬리 자르기·글로벌 배수·규모 3배를 모두 이걸로 비교함)
@@ -25,6 +26,7 @@ KNOWN = [
 HALF = 60 * 86400
 
 
+# 끝난 대회들을 예측 시험 자료로(중복·인원 없는 것은 뺌)
 def build_train(D, H):
     tr = []
     for e in D["events"]:
@@ -39,6 +41,7 @@ def build_train(D, H):
     return sorted(tr, key=lambda o: o["t1"])
 
 
+# 진행률마다 앞 대회들만 보고 맞혀 틀린 폭을 모음
 def run(train, fs):
     errs = []
     for f in fs:
@@ -53,6 +56,7 @@ def run(train, fs):
     return f"75% {a[int(len(a) * .75)] * 100:4.1f}% · 최대 {a[-1] * 100:5.1f}% · 치우침 {sum(errs) / len(errs) * 100:+4.1f}% ({len(a)}번)"
 
 
+# 지금 기준값(또는 --set으로 바꾼 값)의 틀린 폭을 표로
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", action="append", default=[], help="NAME=값 (history.py 기준값을 이 실행에서만 바꿈)")

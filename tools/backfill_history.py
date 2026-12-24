@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """git 기록(매시간 커밋된 docs/data.json)에서 docs/history.json 을 처음 만든다. 한 번만 실행하면 된다.
+언제: 기록 파일을 잃었거나 처음 만들 때 한 번 · 쓰는 법: python3 tools/backfill_history.py · 통과 기준: docs/history.json이 생기고 더한 점 수를 찍음
 
 사용: python tools/backfill_history.py   (저장소가 얕은 클론이면 먼저 git fetch --unshallow 또는 --depth=2000)
 """
@@ -35,6 +36,7 @@ def blobs(shas):
     return res
 
 
+# 옛 커밋의 data.json을 차례로 읽어 기록에 없는 점을 채움
 def main():
     shas = git("log", "--reverse", "--format=%H %ct", "--", "docs/data.json").split("\n")
     shas = [s.split() for s in shas if s.strip()]

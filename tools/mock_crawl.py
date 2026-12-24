@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """crawl.py 모의 실행(2026-12-16): 네트워크·키 없이 crawl.py 전체 흐름을 임시 폴더에서 돌려 보고, 저장소 파일은 건드리지 않는다.
+쓰는 법: python3 tools/mock_crawl.py [--feed 파일] · 통과 기준: 오류 없이 끝나고 바뀐 카드가 뜻한 대로
 
 언제: crawl.py·history.py·고치는 표(bad_points·tier_overrides·end_overrides·edits·event_aliases·same_events.json)를 고친 뒤 push 전에.
 하는 일:
@@ -64,6 +65,7 @@ def run_once(work, now, feed):
             json.loads((work / "docs" / "history.json").read_text(encoding="utf-8")))
 
 
+# 시험 폴더에 지금 자료를 복사
 def prepare(dst):
     (dst / "docs").mkdir(parents=True)
     for p in ROOT.glob("*.json"):

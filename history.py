@@ -29,6 +29,7 @@ def load_history(path=HISTORY_PATH):
     return load_saved(path, {"v": 1, "events": {}})
 
 
+# 시각 글을 초로(비었거나 틀리면 None)
 def to_epoch(iso):
     if not iso:
         return None
@@ -106,6 +107,7 @@ def merge_histories(history, from_id, to_id):
     return True
 
 
+# 기록을 줄여서(빈칸 없이) 저장
 def save_history(history, path=HISTORY_PATH):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(history, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -356,6 +358,7 @@ def name_keys(e):
     return frozenset(ks)
 
 
+# 무게를 준 분위수(q=0.5면 가운데 값)
 def _wquantile(vals, ws, q=0.5):
     tot, c = sum(ws), 0.0
     for v, w in sorted(zip(vals, ws)):
@@ -364,6 +367,7 @@ def _wquantile(vals, ws, q=0.5):
             return v
 
 
+# t 시각의 총인원(그때까지의 마지막 점)
 def _at(rows, t):
     from bisect import bisect_right
     i = bisect_right([r[0] for r in rows], t) - 1
