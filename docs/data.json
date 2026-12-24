@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-24T11:08:53+00:00",
+ "latest_update": "2026-12-24T11:11:16+00:00",
  "events": [
+  {
+   "id": 1799312400510,
+   "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_zh": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_en": "Teenage Mutant Ninja Turtles Spotlight",
+   "status": "active",
+   "ends_at": 1799312400,
+   "total": 12870,
+   "created_at": "2026-12-24T11:11:16+00:00",
+   "updated_at": "2026-12-24T11:11:16+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 643
+    },
+    {
+     "pct": 10,
+     "rank": 1287
+    },
+    {
+     "pct": 25,
+     "rank": 3217
+    },
+    {
+     "pct": 50,
+     "rank": 6435
+    },
+    {
+     "pct": 75,
+     "rank": 9652
+    },
+    {
+     "pct": 100,
+     "rank": 12870
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 38000,
+    "err": 53,
+    "f": 0.12
+   }
+  },
   {
    "id": 1798362000638,
    "name_ko": "GEN4 Formula E Tour",
@@ -217,49 +260,6 @@
     "total": 390000,
     "err": 13,
     "f": 0.46
-   }
-  },
-  {
-   "id": 1799312400510,
-   "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
-   "name_zh": "Teenage Mutant Ninja Turtles Spotlight",
-   "name_en": "Teenage Mutant Ninja Turtles Spotlight",
-   "status": "active",
-   "ends_at": 1799312400,
-   "total": 10952,
-   "created_at": "2026-12-23T11:55:35+00:00",
-   "updated_at": "2026-12-23T11:55:35+00:00",
-   "tiers": [
-    {
-     "pct": 5,
-     "rank": 547
-    },
-    {
-     "pct": 10,
-     "rank": 1095
-    },
-    {
-     "pct": 25,
-     "rank": 2738
-    },
-    {
-     "pct": 50,
-     "rank": 5476
-    },
-    {
-     "pct": 75,
-     "rank": 8214
-    },
-    {
-     "pct": 100,
-     "rank": 10952
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 32000,
-    "err": 43,
-    "f": 0.06
    }
   },
   {
