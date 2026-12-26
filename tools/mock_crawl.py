@@ -27,7 +27,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("CRAWL_ROOT") or Path(__file__).resolve().parent.parent)      # CRAWL_ROOT = 견줄 옛 폴더(crawl_rand.py가 정함), 보통은 이 저장소
 KST = timezone(timedelta(hours=9))
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True

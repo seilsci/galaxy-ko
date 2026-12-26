@@ -11,19 +11,14 @@ import sys
 import urllib.error
 import urllib.request
 import zlib
-from datetime import datetime, timezone
 
-from history import to_epoch
+from history import to_epoch, to_iso
 
 API = "https://discord.com/api/v10"
 UA = "DiscordBot (https://github.com/seilsci/galaxy-ko, 1.0)"
 TIER = re.compile(r"TOP\s*(\d+(?:\.\d+)?)\s*%\D{0,8}?Rank\s*(\d[\d,]*)", re.I)
 PLAYERS = re.compile(r"Players\s*:?\s*(\d[\d,]*)", re.I)
 STAMP = re.compile(r"<t:(\d{9,11})(?::[a-zA-Z])?>")
-
-
-def _epoch_to_iso(ts):
-    return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
 
 
 def fetch_messages(token, channel_id, max_messages=300):
@@ -162,13 +157,13 @@ def build_events(messages, now_ts, translate):
             "status": "active" if (end and end > now_ts) else "finished",
             "ends_at": end,
             "total": total,
-            "created_at": _epoch_to_iso(items[0]["ts"]),
-            "updated_at": _epoch_to_iso(last["ts"]),
+            "created_at": to_iso(items[0]["ts"]),
+            "updated_at": to_iso(last["ts"]),
             "tiers": last["tiers"],
             "src": "discord",
         })
         for p in items:
-            snaps.append({"id": eid, "total": p["total"], "tiers": p["tiers"], "updated_at": _epoch_to_iso(p["ts"])})
+            snaps.append({"id": eid, "total": p["total"], "tiers": p["tiers"], "updated_at": to_iso(p["ts"])})
     snaps.sort(key=lambda s: s["updated_at"])
     return events, snaps
 

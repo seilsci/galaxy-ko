@@ -23,37 +23,34 @@ KNOWN = [
     ("1797498000616", 1797477189, 4286, "Bugatti Bolide 12/17 12:13 (인게임 428위=10%, 마지막 30분 시간당 35명 내외)"),
     ("1797498000114", 1797486598, None, "VLF Force 1 V10 12/17 14:49 (실제 최종 모름)"),
 ]
-HALF = 60 * 86400
+SPANS = (("초반 10~40%", (0.1, 0.2, 0.3, 0.4)), ("중반 50~80%", (0.5, 0.6, 0.7, 0.8)), ("막판 85~97%", (0.85, 0.9, 0.95, 0.97)))
 
 
-# 끝난 대회들을 예측 시험 자료로(중복·인원 없는 것은 뺌)
-def build_train(D, H):
-    tr = []
-    for e in D["events"]:
-        if e.get("dup_of") or e.get("status") != "finished" or not e.get("total"):
-            continue
-        rows = [(r[0], r[1]) for r in h.expand(H["events"].get(str(e["id"])) or []) if r[1]]
-        if len(rows) >= 25 and rows[-1][0] - rows[0][0] >= 5 * 86400:
-            mx = max(r[1] for r in rows)
-            cut = rows[:next(i for i, r in enumerate(rows) if r[1] >= mx * (1 - h.TAIL_CUT)) + 1]
-            tr.append({"id": str(e["id"]), "rows": rows, "t0": rows[0][0], "t1": rows[-1][0], "fin": rows[-1][1],
-                       "keys": h.name_keys(e), "src": e.get("src"), "cut": {"rows": cut, "t0": cut[0][0], "t1": cut[-1][0], "fin": cut[-1][1]}})
-    return sorted(tr, key=lambda o: o["t1"])
-
-
-# 진행률마다 앞 대회들만 보고 맞혀 틀린 폭을 모음
 def run(train, fs):
+    """끝난 대회마다 그보다 먼저 끝난 대회만 보고 진행률 fs에서 맞혀 본 틀린 폭 글. 정답은 꼬리 자른 곡선(cut)의 끝 인원."""
     errs = []
     for f in fs:
-        for i, o in enumerate(train):
-            if i < 4:
-                continue
-            c = o["cut"]; t = c["t0"] + f * (c["t1"] - c["t0"]); now = h._at(c["rows"], t)
-            p = h._curve_predict(train[:i], o["keys"], now, f, c["t1"], HALF, h._rate_at(c["rows"], t), c["t1"] - t, True, o["src"])
+        for i, o in enumerate(train[h.SKIP_FIRST:], h.SKIP_FIRST):
+            p = h._curve_predict(train[:i], h._case(o, f, o["cut"]))
             if p:
-                errs.append((p - c["fin"]) / c["fin"])
+                errs.append((p - o["cut"]["fin"]) / o["cut"]["fin"])
     a = sorted(abs(x) for x in errs)
     return f"75% {a[int(len(a) * .75)] * 100:4.1f}% · 최대 {a[-1] * 100:5.1f}% · 치우침 {sum(errs) / len(errs) * 100:+4.1f}% ({len(a)}번)"
+
+
+def replay(D, H, eid, until):
+    """대회 하나를 그 시각까지의 기록만 있는 진행 중 대회로 되돌려 맞혀 본 예상(없으면 None)"""
+    events = [dict(e, status="active") if str(e["id"]) == eid else e for e in D["events"]]
+    seen = dict(H["events"], **{eid: [p for p in H["events"].get(eid, []) if p[0] <= until]})
+    return h.forecast_final(dict(H, events=seen), events, now_ts=until + 60).get(eid)
+
+
+# 재현한 예상 하나를 글로(실제 최종 인원을 알면 틀린 폭도)
+def replay_text(fc, real):
+    if not fc:
+        return "예상 없음(자료 부족)"
+    gap = f" → 실제 {real:,} ({(fc['total'] - real) / real * 100:+.1f}%)" if real else ""
+    return f"예상 {fc['total']:,} (±{fc['err']}%){' 표본 부족' if fc.get('few') else ''}{gap}"
 
 
 # 지금 기준값(또는 --set으로 바꾼 값)의 틀린 폭을 표로
@@ -67,20 +64,13 @@ def main():
         print(f"기준값 {k} = {v}")
     D = json.loads((ROOT / "docs" / "data.json").read_text(encoding="utf-8"))
     H = json.loads((ROOT / "docs" / "history.json").read_text(encoding="utf-8"))
-    train = build_train(D, H)
-    print(f"학습·시험 대회 {len(train)}개 (끝난 대회, 기록 25점·5일↑)")
-    for name, fs in (("초반 10~40%", (0.1, 0.2, 0.3, 0.4)), ("중반 50~80%", (0.5, 0.6, 0.7, 0.8)), ("막판 85~97%", (0.85, 0.9, 0.95, 0.97))):
+    train = h.past_events(H, D["events"])[0]
+    print(f"학습·시험 대회 {len(train)}개 (끝난 대회, 기록 {h.MIN_POINTS}점·{h.MIN_DAYS}일↑)")
+    for name, fs in SPANS:
         print(f"  {name}: {run(train, fs)}")
     print("실제 결과 아는 대회 재현(그 시각까지의 기록만):")
     for eid, tc, real, note in KNOWN:
-        ev = [dict(e) for e in D["events"]]
-        for e in ev:
-            if str(e["id"]) == eid:
-                e["status"] = "active"
-        H2 = json.loads(json.dumps(H)); H2["events"][eid] = [p for p in H2["events"].get(eid, []) if p[0] <= tc]
-        fc = h.forecast_final(H2, ev, now_ts=tc + 60).get(eid)
-        gap = f" → 실제 {real:,} ({(fc['total'] - real) / real * 100:+.1f}%)" if fc and real else ""
-        print(f"  {note}: 예상 {fc and format(fc['total'], ',')} (±{fc and fc['err']}%){' 표본 부족' if fc and fc.get('few') else ''}{gap}")
+        print(f"  {note}: {replay_text(replay(D, H, eid, tc), real)}")
 
 
 if __name__ == "__main__":

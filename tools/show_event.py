@@ -23,7 +23,7 @@ SITE = "https://seilsci.github.io/galaxy-ko/"
 KST = timezone(timedelta(hours=9))
 sys.path.insert(0, str(ROOT))
 sys.dont_write_bytecode = True
-from history import expand  # noqa: E402
+from history import rows_of, to_epoch  # noqa: E402
 
 
 def load(name, site):
@@ -41,7 +41,7 @@ def kst(ts):
 
 
 def iso_kst(iso):
-    return kst(int(datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp())) if iso else "-"
+    return kst(to_epoch(iso))
 
 
 # 대회 하나의 기록 점과 예상을 찍음
@@ -74,7 +74,7 @@ def main():
                 print(f"  {k}: {e[k]}")
         if tags:
             print("  고치는 표에 있음:", ", ".join(tags))
-        rows = expand(hist["events"].get(str(eid)) or [])
+        rows = rows_of(hist, eid)
         if not rows:
             print("  기록 없음" + (f" (dup_of {e['dup_of']} 쪽에 합쳐짐)" if e.get("dup_of") else ""))
             continue
