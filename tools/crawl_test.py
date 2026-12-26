@@ -71,8 +71,8 @@ def reply(v):
     return Answer(v.encode() if isinstance(v, str) else json.dumps(v).encode())
 
 
-def crawl_in(work, now, supa, disco, log=None):
-    """폴더 work에서 crawl.main()을 한 번(찍는 글은 log에). → 끝난 까닭('' = 끝까지)"""
+def crawl_in(work, now, supa, disco, log=None, words=None):
+    """폴더 work에서 crawl.main()을 한 번(찍는 글은 log에). words(이름) = 번역 API의 답(없으면 키가 없는 것) → 끝난 까닭('' = 끝까지)"""
     if isinstance(disco, list):                       # 채널처럼 새 글이 먼저, 번호는 새 글이 큼
         disco = [dict(m, id=str(10 ** 6 - i)) if "id" in m else m for i, m in enumerate(disco)]
 
@@ -90,9 +90,11 @@ def crawl_in(work, now, supa, disco, log=None):
             return reply(page(supa["rows"] if isinstance(supa, dict) and "key" in supa else supa, int(ask["offset"]), int(ask["limit"])))
         if isinstance(supa, dict) and "site" in supa:      # 원본 사이트 화면(키 찾기)
             return reply(supa["site"].get(url.rsplit("/", 1)[1], 404))
+        if "anthropic.com" in url:                         # 번역: 물은 글의 마지막 줄이 이름
+            return reply({"content": [{"text": words(json.loads(req.data)["messages"][0]["content"].rsplit("\n", 1)[1])}]})
         return reply("<html></html>")                      # 키 없음
     os.environ.pop("ANTHROPIC_API_KEY", None)
-    os.environ.update(KEYS)
+    os.environ.update(KEYS, **({"ANTHROPIC_API_KEY": "가짜"} if words else {}))
     urllib.request.urlopen, keep, log = urlopen, urllib.request.urlopen, log or io.StringIO()
     try:
         crawl = point_to(work, now)
@@ -105,6 +107,7 @@ def crawl_in(work, now, supa, disco, log=None):
         return f"멈춤 {type(e).__name__}: {e}"
     finally:
         urllib.request.urlopen = keep
+        os.environ.pop("ANTHROPIC_API_KEY", None)
 
 
 def files(work):
@@ -167,7 +170,7 @@ class World:
     """빈 자료 폴더. 글(posts)은 채널처럼 쌓이고, at(시각)마다 crawl을 한 번 돌려 결과를 읽는다."""
 
     def __init__(self, **tables):
-        self.dir, self.posts, self.bad = Path(tempfile.mkdtemp(prefix="gk_rule_")), [], []
+        self.dir, self.posts, self.bad, self.words = Path(tempfile.mkdtemp(prefix="gk_rule_")), [], [], None
         (self.dir / "docs").mkdir()
         for name, v in tables.items():
             self.put(name, v)
@@ -180,7 +183,7 @@ class World:
         return self
 
     def at(self, h, supa=()):
-        why = crawl_in(self.dir, T0 + h * 3600 + 60, list(supa), self.posts)
+        why = crawl_in(self.dir, T0 + h * 3600 + 60, list(supa), self.posts, words=self.words)
         if why:
             self.bad.append(why)
         f = files(self.dir)
@@ -237,6 +240,15 @@ def rules():
     w.done("종료 시각이 밀린 같은 대회는 한 카드로")
 
     w = World()
+    w.post(0, "Cup", 4000, 48).post(5, "Cup", 5000, 48).at(5)
+    fix = [{"id": w.d["events"][0]["id"], "from_pct": 10, "to_pct": 15}]
+    w.put("tier_overrides", fix); w.post(8, "Cup", 5200, 72).at(8)
+    new = w.d["events"][0]
+    w.eq([t["pct"] for t in new["tiers"]], [15, 20, 50, 100], "카드"); w.eq([p[2:] for p in w.h["events"][str(new["id"])]], [[[600, 800, 2000, 4000], [15, 20, 50, 100]], [[750, 1000, 2500, 5000]], [[780, 1040, 2600, 5200]]], "기록")
+    w.put("tier_overrides", fix + [dict(fix[0], from_pct=20, to_pct=25)]); w.at(9); w.eq([p[3:] for p in w.h["events"][str(new["id"])]], [[[15, 25, 50, 100]], [], []], "나중에 고친 것도 옮겨 간 기록에")
+    w.done("종료 시각이 밀려 id가 바뀌어도 % 구간 고침이 따라감")
+
+    w = World()
     w.post(0, "Cup", 4000, 48).post(5, "Cup", 5000, 48).at(5).post(49, "Cup", 120, 48 + 24).at(50)
     w.eq(w.cards(), [("Cup", "active", 120), ("Cup", "finished", 5000)], "카드")
     w.done("이름이 같아도 0부터 다시 시작하면 새 대회")
@@ -261,7 +273,19 @@ def rules():
     w = World(same_events=[{"global": "Cup", "zh": "가짜 중국 이름"}])
     row = {"id": 7, "event_name": "가짜 중국 이름", "status": "active", "total_participants": 900, "created_at": EPOCH(T0 - 3600), "updated_at": EPOCH(T0 + 1800), "tier_ranks": {"10%": 90, "100%": 900}}
     w.post(0, "Cup", 800, 200).post(1, "Cup", 1000, 200).at(1, [row]); w.eq(w.cards(), [("Cup", "active", 1000)], "두 출처의 같은 대회는 한 카드"); w.eq(w.totals("Cup"), [800, 900, 1000], "시간 순서로 합친 기록")
+    w.put("same_events", []); w.at(2, [row]); w.eq(w.cards(), [("Cup", "active", 1000), ("가짜 중국 이름", "active", 900)], "표에서 빼면 다시 두 카드")
+    w.eq([w.f["data.json"], w.f["history.json"]], [json.dumps(w.d, ensure_ascii=False, indent=1) + "\n", json.dumps(w.h, ensure_ascii=False, separators=(",", ":")) + "\n"], "파일 모양(커밋에 바뀐 줄만 남게 — 카드는 한 칸 들여쓰기, 기록은 붙여서, 한글 그대로)")
     w.done("두 출처의 같은 대회 묶기")
+
+    w = World()
+    up = {"embeds": [{"title": "Cup", "description": f"TOP 10% → Rank 101\nPlayers: 1,005\nEnds <t:{T0 + 36000}:R>"}]}
+    w.post(0, "Cup", 1005, 10, **up).at(0).post(1, "Cup", 1005, 10, **up).at(1); w.eq(w.totals("Cup"), [1005], "기록")
+    w.done("올림으로 온 같은 값이 또 와도 점이 안 늚")
+
+    w, asked = World(), []
+    w.words = lambda name: asked.append(name) or "번역한 " + name
+    w.post(0, "Cup", 1000, 200).at(1).post(2, "Cup", 1100, 200).at(2); w.eq([w.cards(), asked], [[("번역한 Cup", "active", 1100)], ["Cup"]], "카드와 번역 API에 물은 이름")
+    w.done("한 번 번역한 이름은 적어 두고 다시 묻지 않음")
 
 
 # ---------- 3) 결과: 고정한 가짜 대회 묶음 ----------
@@ -357,6 +381,10 @@ def make():
     go("고친 뒤 한 번 더", 99)
     w.put("end_overrides", over)
     go("고친 것을 되돌림", 100)
+    w.posts.clear()
+    go("글이 채널에서 모두 밀려나고 끝난 뒤", 240)
+    w.put("end_overrides", over + [{"id": eid("Alpha Cup", end(7)), "ends_at": end(12)}])
+    go("끝난 대회의 종료 시각을 뒤로 미룸", 241)
     shutil.rmtree(w.dir, ignore_errors=True)
     return json.loads(json.dumps(out, ensure_ascii=False))
 
@@ -452,6 +480,27 @@ def twins():
     sums("이름·끝난 때", [("긴 낱말부터 번역", crawl.apply_glossary("周赛 11", {"周": "주", "赛": "경기", "周赛": "주간경쟁 "}), "주간경쟁 11"), ("끝나는 시각에 딱", [e["status"] for e in now], ["finished", "finished", "active"])])
 
 
+def names():
+    """대회 이름 번역(용어집 → 전에 번역한 것 → API)과 화면에서 고친 이력(되돌리기 셈)"""
+    def ask(fn, name, words, known, answer=None):         # answer = API의 가짜 답(없으면 키가 없는 것) → (이름, 번역 모음)
+        known, keep = dict(known), urllib.request.urlopen
+        os.environ.update({"ANTHROPIC_API_KEY": "가짜"} if answer else {})
+        urllib.request.urlopen = lambda req, timeout=None: reply(answer)
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                return fn(name, words, known), known
+        finally:
+            urllib.request.urlopen = keep
+            os.environ.pop("ANTHROPIC_API_KEY", None)
+    zh, en, api = crawl.translate_name, crawl.translate_en, {"content": [{"text": " 새 이름 "}, {"text": "둘째"}]}
+    sums("이름 번역", [("용어집으로 다 풀림", ask(zh, "周赛 1", {"周赛": "주간"}, {"周赛 1": "옛것"}), ("주간 1", {"周赛 1": "옛것"})), ("전에 번역한 것", ask(zh, "没有", {}, {"没有": "없음"}, api), ("없음", {"没有": "없음"})), ("API", ask(zh, "没有", {}, {}, api), ("새 이름", {"没有": "새 이름"})), ("API 실패", ask(zh, "周没有", {"周": "주간"}, {}, 500), ("주간没有", {})),
+          ("영어: 용어집", ask(en, "Weekly", {"Weekly": "주간"}, {}, api), ("주간", {})), ("영어: 용어집이 영어로", ask(en, "Cup R", {"R": "Real"}, {"Cup R": "옛것"}), ("Cup Real", {"Cup R": "옛것"})), ("영어: 용어집에 한글을 그대로", ask(en, "컵", {}, {"컵": "옛것"}), ("컵", {"컵": "옛것"})), ("영어: 전에 번역한 것", ask(en, "Cup", {}, {"Cup": "컵"}), ("컵", {"Cup": "컵"})), ("영어: API", ask(en, "Cup", {}, {}, api), ("새 이름", {"Cup": "새 이름"})), ("영어: 키 없음", ask(en, "Cup", {}, {}), ("Cup", {}))])
+    log = [{"n": 1, "op": "set", "id": 1, "ts": 7, "prev": "처음", "to": "고침"}, {"n": 9, "op": "event", "id": 2, "prev": None, "to": {"ends_at": 5}}]
+    state = lambda *of: history.edit_states([{"n": 10 + k, "op": "revert", "of": o} for k, o in enumerate(of)][::-1] + log)
+    sums("되돌리기", [("그대로", state(), ({("1", 7): "고침"}, {("2", "ends_at"): 5})), ("되돌림", state(1, 9), ({("1", 7): "처음"}, {("2", "ends_at"): None})), ("되돌림을 되돌림", state(1, 10)[0], {("1", 7): "고침"}), ("세 번 이어서", state(1, 10, 11)[0], {("1", 7): "처음"}), ("같은 것을 세 번", state(1, 1, 1)[0], {("1", 7): "처음"}), ("되돌림을 두 번 되돌림", state(1, 10, 10)[0], {("1", 7): "처음"}),
+          ("나중에 고친 것이 이김", history.edit_states([dict(log[0], n=3, to="나중"), dict(log[0], n=2, to="먼저")])[0], {("1", 7): "나중"})])
+
+
 def forecasts():
     """마감 예측의 조각들"""
     h, D = history, 86400
@@ -469,6 +518,21 @@ def forecasts():
     fin = lambda *ns: h._prior([(T0 - 1, n, {"컵"}) for n in ns] + [(T0, 9, {"컵"}), (T0 - 1, 9, {"다른 것"}), (T0 - 1, 0, {"컵"})], s)
     near = lambda x: x and [round(v, 4) for v in x]
     sums("같은 이름 기준값", [("없음", fin(), None), ("하나", near(fin(100)), [100.0, 0.35]), ("둘", near(fin(100, 200)), [100.0, 0.2]), ("셋", near(fin(100, 200, 300)), [200.0, 0.6011]), ("셋이 똑같음", near(fin(100, 100, 100)), [100.0, 0.04]), ("60일마다 무게 절반", h._age_weight(T0, T0 - 60 * D), 0.5)])
+    def run_of(k, late, src="discord", size=1):            # 열흘 동안 시간당 10명(×size), 마지막 이틀은 그 late배로 는 지난 대회(k일 먼저 끝남)
+        c = h._curve([(T0 - k * D + i * 3600, size * (100 + 10 * min(i, 192) + 10 * late * max(i - 192, 0))) for i in range(241)])
+        return dict(c, src=src, cut=c)
+    three, two, rest = [run_of(k, 2) for k in (1, 2, 3)], [run_of(k, 2) for k in (1, 2)], [run_of(k, 1, None) for k in (4, 5, 6, 7)]
+    mult = lambda pool, f=0.8, now=2000: (lambda x: x and round(x, 2))(h._end_mult(pool, {"f": f, "src": "discord", "now": now}))
+    sums("막판 배수 고르기", [("같은 서버 셋", mult(three + rest), 2.0), ("80%보다 앞이면 모두", mult(three + rest, 0.79) < 1.5, True), ("같은 서버가 둘뿐이면 모두", mult(two + rest), 1.0), ("규모가 3배 안인 것이 셋이면 그것만", [mult(rest + [run_of(k, 3, None, 100) for k in range(n)], 0.8, 200000) for n in (3, 2)], [3.0, 1.0]), ("셋이 안 됨", mult(two), None),
+          ("꼬리 자름", h._cut_tail([(1, 5), (2, 999), (3, 1000), (4, 1000)]), [(1, 5), (2, 999)])])
+    card9 = lambda k, n: {"id": k, "status": "finished", "total": n, "name_ko": f"컵{'가나다라마바사아자차'[k]}", "ends_at": T0 - (9 - k) * D}
+
+    def guess(count, size=1000, at=4.0):                  # 지난 대회 count개(모두 똑같이 곧게 늚)를 보고 at일째에 size의 at/10만큼 모인 대회를 예상
+        rows = lambda end, n, days: [[end - 10 * D + i * 21600, max(1, round(n * i / 40)), [1]] + ([[10]] if i == 0 else []) for i in range(round(days * 4) + 1)]
+        hist = {"events": dict({str(k): rows(T0 - (9 - k) * D, 1000, 10) for k in range(count)}, **{"99": rows(T0 + (10 - at) * D, size, at)})}
+        fc = h.forecast_final(hist, [card9(k, 1000) for k in range(count)] + [dict(e, id=99, status="active", ends_at=T0 + round((10 - at) * D), name_ko="새것", total=None)], T0)
+        return {k: v for k, v in fc.get("99", {}).items() if k != "err"}
+    sums("예상 하나", [("지난 대회 아홉 개부터", [bool(guess(8)), guess(9)], [False, {"total": 1000, "f": 0.4}]), ("규모가 3배 안인 대회가 셋보다 적음", guess(9, 9000).get("few"), True), ("90%부터 세 자리", [guess(9, 1234, 8.75)["total"], guess(9, 1234, 9)["total"]], [1200, 1230])])
     sums("섞기", [("기준값 없음", h._combine(500, 0.1, None), 500), ("똑같이 믿으면 가운데", round(h._combine(100, 0.2, (400, 0.2)), 6), 200.0), ("더 믿는 쪽으로", round(h._combine(100, 0.1, (1600, 0.2)), 3), round(100 * 16 ** 0.2, 3))])
 
 
@@ -538,7 +602,7 @@ def each(jobs):
 def main():
     if "--save" in sys.argv:
         return same(True)
-    groups = {"셈": lambda: [spikes, numbers, twins, forecasts], "규칙": lambda: [rules], "결과": lambda: [same], "장애": faults}
+    groups = {"셈": lambda: [spikes, numbers, twins, names, forecasts], "규칙": lambda: [rules], "결과": lambda: [same], "장애": faults}
     parts = [a for a in sys.argv[1:] if not a.startswith("-")] or list(groups)
     if set(parts) - set(groups):
         sys.exit("쓰는 법: python3 tools/crawl_test.py [셈|규칙|결과|장애] [--save]")
