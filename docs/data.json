@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-26T01:25:10+00:00",
+ "latest_update": "2026-12-26T09:53:59+00:00",
  "events": [
+  {
+   "id": 1798416000733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1798416000,
+   "total": 101130,
+   "created_at": "2026-12-26T09:53:59+00:00",
+   "updated_at": "2026-12-26T09:53:59+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 10113
+    },
+    {
+     "pct": 20,
+     "rank": 20226
+    },
+    {
+     "pct": 30,
+     "rank": 30339
+    },
+    {
+     "pct": 40,
+     "rank": 40452
+    },
+    {
+     "pct": 50,
+     "rank": 50565
+    },
+    {
+     "pct": 60,
+     "rank": 60678
+    },
+    {
+     "pct": 70,
+     "rank": 70791
+    },
+    {
+     "pct": 80,
+     "rank": 80904
+    },
+    {
+     "pct": 90,
+     "rank": 91017
+    },
+    {
+     "pct": 100,
+     "rank": 101130
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 8,
+    "f": 0.74
+   }
+  },
   {
    "id": 1798761600330,
    "name_ko": "Elite Class C",
@@ -136,65 +195,6 @@
     "total": 180000,
     "err": 10,
     "f": 0.88
-   }
-  },
-  {
-   "id": 1798416000733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1798416000,
-   "total": 89743,
-   "created_at": "2026-12-25T07:12:58+00:00",
-   "updated_at": "2026-12-25T07:12:58+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 8974
-    },
-    {
-     "pct": 20,
-     "rank": 17948
-    },
-    {
-     "pct": 30,
-     "rank": 26922
-    },
-    {
-     "pct": 40,
-     "rank": 35897
-    },
-    {
-     "pct": 50,
-     "rank": 44871
-    },
-    {
-     "pct": 60,
-     "rank": 53845
-    },
-    {
-     "pct": 70,
-     "rank": 62820
-    },
-    {
-     "pct": 80,
-     "rank": 71794
-    },
-    {
-     "pct": 90,
-     "rank": 80768
-    },
-    {
-     "pct": 100,
-     "rank": 89743
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 9,
-    "f": 0.56
    }
   },
   {
