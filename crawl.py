@@ -737,6 +737,7 @@ def write_all(saved, events, parked, added, now):
 
 
 def main():
+    """한 번 실행(5분마다 Actions가 부름): 읽기 → 카드 → 기록 → 점검 글 → 마감 예상 → 쓰기. 쓰기는 맨 끝에만 있어 중간에 멈추면 저장된 파일은 그대로"""
     now = int(time.time())
     saved = read_saved()
     got = read_sources(saved["glossary"], saved["cache"], now)
