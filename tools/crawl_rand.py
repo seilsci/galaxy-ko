@@ -7,7 +7,6 @@
 보는 법: 씨앗 하나 = 세상 하나(지난 대회와 기록·진행 중 글·고치는 표·원본 사이트 줄) + 시간을 흘려 가며 1~5번 실행(사이사이 화면에서 고침). 다르면 씨앗과 다른 파일·로그 줄을 찍음 → 그 세상만 다시: … <옛 폴더> 1 <씨앗>
 """
 import io
-import json
 import math
 import multiprocessing
 import os
