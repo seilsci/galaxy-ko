@@ -49,7 +49,7 @@
    "name_ko": "GEN4 Formula E Tour",
    "name_zh": "GEN4 Formula E Tour",
    "name_en": "GEN4 Formula E Tour",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1798362000,
    "total": 178200,
    "created_at": "2026-12-27T06:42:09+00:00",
@@ -77,10 +77,12 @@
     }
    ],
    "src": "discord",
-   "forecast": {
-    "total": 182000,
+   "forecast_last": {
+    "at": 1798361717,
+    "end": 1798362000,
     "err": 1,
-    "f": 0.99
+    "f": 0.99,
+    "total": 182000
    }
   },
   {
