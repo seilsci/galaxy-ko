@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-26T23:48:19+00:00",
+ "latest_update": "2026-12-27T00:32:18+00:00",
  "events": [
+  {
+   "id": 1798707600052,
+   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1798707600,
+   "total": 21152,
+   "created_at": "2026-12-27T00:32:18+00:00",
+   "updated_at": "2026-12-27T00:32:18+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 211
+    },
+    {
+     "pct": 5,
+     "rank": 1057
+    },
+    {
+     "pct": 25,
+     "rank": 5288
+    },
+    {
+     "pct": 50,
+     "rank": 10576
+    },
+    {
+     "pct": 75,
+     "rank": 15864
+    },
+    {
+     "pct": 100,
+     "rank": 21152
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 72000,
+    "err": 59,
+    "f": 0.12
+   }
+  },
   {
    "id": 1798761600330,
    "name_ko": "Elite Class C",
@@ -136,49 +179,6 @@
     "total": 177000,
     "err": 9,
     "f": 0.95
-   }
-  },
-  {
-   "id": 1798707600052,
-   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1798707600,
-   "total": 3727,
-   "created_at": "2026-12-26T10:19:52+00:00",
-   "updated_at": "2026-12-26T10:19:52+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 37
-    },
-    {
-     "pct": 5,
-     "rank": 186
-    },
-    {
-     "pct": 25,
-     "rank": 931
-    },
-    {
-     "pct": 50,
-     "rank": 1863
-    },
-    {
-     "pct": 75,
-     "rank": 2795
-    },
-    {
-     "pct": 100,
-     "rank": 3727
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 65000,
-    "err": 165,
-    "f": 0.0
    }
   },
   {
