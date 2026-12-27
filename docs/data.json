@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-27T21:40:05+00:00",
+ "latest_update": "2026-12-27T22:27:54+00:00",
  "events": [
+  {
+   "id": 1798761600330,
+   "name_ko": "Elite Class C",
+   "name_zh": "Elite Class C",
+   "name_en": "Elite Class C",
+   "status": "active",
+   "ends_at": 1798761600,
+   "total": 55616,
+   "created_at": "2026-12-27T22:27:54+00:00",
+   "updated_at": "2026-12-27T22:27:54+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 556
+    },
+    {
+     "pct": 5,
+     "rank": 2780
+    },
+    {
+     "pct": 10,
+     "rank": 5561
+    },
+    {
+     "pct": 15,
+     "rank": 8342
+    },
+    {
+     "pct": 20,
+     "rank": 11123
+    },
+    {
+     "pct": 25,
+     "rank": 13904
+    },
+    {
+     "pct": 50,
+     "rank": 27808
+    },
+    {
+     "pct": 75,
+     "rank": 41712
+    },
+    {
+     "pct": 100,
+     "rank": 55616
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 87000,
+    "err": 14,
+    "f": 0.38
+   }
+  },
   {
    "id": 1798416000733,
    "name_ko": "Weekly Competition",
@@ -58,61 +113,6 @@
     "total": 124000,
     "err": 4,
     "f": 0.98
-   }
-  },
-  {
-   "id": 1798761600330,
-   "name_ko": "Elite Class C",
-   "name_zh": "Elite Class C",
-   "name_en": "Elite Class C",
-   "status": "active",
-   "ends_at": 1798761600,
-   "total": 50275,
-   "created_at": "2026-12-27T11:34:57+00:00",
-   "updated_at": "2026-12-27T11:34:57+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 502
-    },
-    {
-     "pct": 5,
-     "rank": 2513
-    },
-    {
-     "pct": 10,
-     "rank": 5027
-    },
-    {
-     "pct": 15,
-     "rank": 7541
-    },
-    {
-     "pct": 20,
-     "rank": 10055
-    },
-    {
-     "pct": 25,
-     "rank": 12568
-    },
-    {
-     "pct": 50,
-     "rank": 25137
-    },
-    {
-     "pct": 75,
-     "rank": 37706
-    },
-    {
-     "pct": 100,
-     "rank": 50275
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 83000,
-    "err": 14,
-    "f": 0.31
    }
   },
   {
