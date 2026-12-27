@@ -1,6 +1,104 @@
 {
- "latest_update": "2026-12-27T07:08:08+00:00",
+ "latest_update": "2026-12-27T11:34:57+00:00",
  "events": [
+  {
+   "id": 1798761600330,
+   "name_ko": "Elite Class C",
+   "name_zh": "Elite Class C",
+   "name_en": "Elite Class C",
+   "status": "active",
+   "ends_at": 1798761600,
+   "total": 50275,
+   "created_at": "2026-12-27T11:34:57+00:00",
+   "updated_at": "2026-12-27T11:34:57+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 502
+    },
+    {
+     "pct": 5,
+     "rank": 2513
+    },
+    {
+     "pct": 10,
+     "rank": 5027
+    },
+    {
+     "pct": 15,
+     "rank": 7541
+    },
+    {
+     "pct": 20,
+     "rank": 10055
+    },
+    {
+     "pct": 25,
+     "rank": 12568
+    },
+    {
+     "pct": 50,
+     "rank": 25137
+    },
+    {
+     "pct": 75,
+     "rank": 37706
+    },
+    {
+     "pct": 100,
+     "rank": 50275
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 83000,
+    "err": 14,
+    "f": 0.31
+   }
+  },
+  {
+   "id": 1798707600052,
+   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1798707600,
+   "total": 29965,
+   "created_at": "2026-12-27T11:11:54+00:00",
+   "updated_at": "2026-12-27T11:11:54+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 299
+    },
+    {
+     "pct": 5,
+     "rank": 1498
+    },
+    {
+     "pct": 25,
+     "rank": 7491
+    },
+    {
+     "pct": 50,
+     "rank": 14982
+    },
+    {
+     "pct": 75,
+     "rank": 22473
+    },
+    {
+     "pct": 100,
+     "rank": 29965
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 78000,
+    "err": 29,
+    "f": 0.21
+   }
+  },
   {
    "id": 1799312400510,
    "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
@@ -49,7 +147,7 @@
    "name_ko": "GEN4 Formula E Tour",
    "name_zh": "GEN4 Formula E Tour",
    "name_en": "GEN4 Formula E Tour",
-   "status": "active",
+   "status": "finished",
    "ends_at": 1798362000,
    "total": 178200,
    "created_at": "2026-12-27T06:42:09+00:00",
@@ -77,108 +175,12 @@
     }
    ],
    "src": "discord",
-   "forecast": {
-    "total": 182000,
+   "forecast_last": {
+    "at": 1798361717,
+    "end": 1798362000,
     "err": 1,
-    "f": 0.99
-   }
-  },
-  {
-   "id": 1798707600052,
-   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1798707600,
-   "total": 21152,
-   "created_at": "2026-12-27T00:32:18+00:00",
-   "updated_at": "2026-12-27T00:32:18+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 211
-    },
-    {
-     "pct": 5,
-     "rank": 1057
-    },
-    {
-     "pct": 25,
-     "rank": 5288
-    },
-    {
-     "pct": 50,
-     "rank": 10576
-    },
-    {
-     "pct": 75,
-     "rank": 15864
-    },
-    {
-     "pct": 100,
-     "rank": 21152
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 72000,
-    "err": 59,
-    "f": 0.12
-   }
-  },
-  {
-   "id": 1798761600330,
-   "name_ko": "Elite Class C",
-   "name_zh": "Elite Class C",
-   "name_en": "Elite Class C",
-   "status": "active",
-   "ends_at": 1798761600,
-   "total": 44631,
-   "created_at": "2026-12-26T23:48:19+00:00",
-   "updated_at": "2026-12-26T23:48:19+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 446
-    },
-    {
-     "pct": 5,
-     "rank": 2231
-    },
-    {
-     "pct": 10,
-     "rank": 4463
-    },
-    {
-     "pct": 15,
-     "rank": 6694
-    },
-    {
-     "pct": 20,
-     "rank": 8926
-    },
-    {
-     "pct": 25,
-     "rank": 11157
-    },
-    {
-     "pct": 50,
-     "rank": 22315
-    },
-    {
-     "pct": 75,
-     "rank": 33473
-    },
-    {
-     "pct": 100,
-     "rank": 44631
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 91000,
-    "err": 14,
-    "f": 0.24
+    "f": 0.99,
+    "total": 182000
    }
   },
   {
