@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-28T08:06:14+00:00",
+ "latest_update": "2026-12-28T10:26:00+00:00",
  "events": [
+  {
+   "id": 1798761600330,
+   "name_ko": "Elite Class C",
+   "name_zh": "Elite Class C",
+   "name_en": "Elite Class C",
+   "status": "active",
+   "ends_at": 1798761600,
+   "total": 59045,
+   "created_at": "2026-12-28T10:26:00+00:00",
+   "updated_at": "2026-12-28T10:26:00+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 590
+    },
+    {
+     "pct": 5,
+     "rank": 2952
+    },
+    {
+     "pct": 10,
+     "rank": 5904
+    },
+    {
+     "pct": 15,
+     "rank": 8856
+    },
+    {
+     "pct": 20,
+     "rank": 11809
+    },
+    {
+     "pct": 25,
+     "rank": 14761
+    },
+    {
+     "pct": 50,
+     "rank": 29522
+    },
+    {
+     "pct": 75,
+     "rank": 44283
+    },
+    {
+     "pct": 100,
+     "rank": 59045
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 90000,
+    "err": 13,
+    "f": 0.46
+   }
+  },
   {
    "id": 1799226000790,
    "name_ko": "Overclock Showcase",
@@ -89,61 +144,6 @@
     "total": 78000,
     "err": 24,
     "f": 0.32
-   }
-  },
-  {
-   "id": 1798761600330,
-   "name_ko": "Elite Class C",
-   "name_zh": "Elite Class C",
-   "name_en": "Elite Class C",
-   "status": "active",
-   "ends_at": 1798761600,
-   "total": 55616,
-   "created_at": "2026-12-27T22:27:54+00:00",
-   "updated_at": "2026-12-27T22:27:54+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 556
-    },
-    {
-     "pct": 5,
-     "rank": 2780
-    },
-    {
-     "pct": 10,
-     "rank": 5561
-    },
-    {
-     "pct": 15,
-     "rank": 8342
-    },
-    {
-     "pct": 20,
-     "rank": 11123
-    },
-    {
-     "pct": 25,
-     "rank": 13904
-    },
-    {
-     "pct": 50,
-     "rank": 27808
-    },
-    {
-     "pct": 75,
-     "rank": 41712
-    },
-    {
-     "pct": 100,
-     "rank": 55616
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 87000,
-    "err": 14,
-    "f": 0.38
    }
   },
   {
