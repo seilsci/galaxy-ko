@@ -1,6 +1,53 @@
 {
- "latest_update": "2026-12-28T00:15:10+00:00",
+ "latest_update": "2026-12-28T08:06:14+00:00",
  "events": [
+  {
+   "id": 1799226000790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "Overclock Showcase",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1799226000,
+   "total": 281288,
+   "created_at": "2026-12-28T08:06:14+00:00",
+   "updated_at": "2026-12-28T08:06:14+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 2812
+    },
+    {
+     "pct": 10,
+     "rank": 28128
+    },
+    {
+     "pct": 20,
+     "rank": 56257
+    },
+    {
+     "pct": 40,
+     "rank": 112515
+    },
+    {
+     "pct": 60,
+     "rank": 168772
+    },
+    {
+     "pct": 80,
+     "rank": 225030
+    },
+    {
+     "pct": 100,
+     "rank": 281288
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 390000,
+    "err": 10,
+    "f": 0.64
+   }
+  },
   {
    "id": 1798707600052,
    "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
@@ -338,53 +385,6 @@
     }
    ],
    "src": "discord"
-  },
-  {
-   "id": 1799226000790,
-   "name_ko": "Overclock Showcase",
-   "name_zh": "Overclock Showcase",
-   "name_en": "Overclock Showcase",
-   "status": "active",
-   "ends_at": 1799226000,
-   "total": 240280,
-   "created_at": "2026-12-24T07:07:59+00:00",
-   "updated_at": "2026-12-24T07:07:59+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 2402
-    },
-    {
-     "pct": 10,
-     "rank": 24028
-    },
-    {
-     "pct": 20,
-     "rank": 48056
-    },
-    {
-     "pct": 40,
-     "rank": 96112
-    },
-    {
-     "pct": 60,
-     "rank": 144168
-    },
-    {
-     "pct": 80,
-     "rank": 192224
-    },
-    {
-     "pct": 100,
-     "rank": 240280
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 380000,
-    "err": 12,
-    "f": 0.48
-   }
   },
   {
    "id": 1799312400287,
