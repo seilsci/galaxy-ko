@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-28T10:52:54+00:00",
+ "latest_update": "2026-12-28T11:28:55+00:00",
  "events": [
+  {
+   "id": 1798707600052,
+   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1798707600,
+   "total": 40325,
+   "created_at": "2026-12-28T11:28:55+00:00",
+   "updated_at": "2026-12-28T11:28:55+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 403
+    },
+    {
+     "pct": 5,
+     "rank": 2016
+    },
+    {
+     "pct": 25,
+     "rank": 10081
+    },
+    {
+     "pct": 50,
+     "rank": 20162
+    },
+    {
+     "pct": 75,
+     "rank": 30243
+    },
+    {
+     "pct": 100,
+     "rank": 40325
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 64000,
+    "err": 21,
+    "f": 0.41
+   }
+  },
   {
    "id": 1799312400510,
    "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
@@ -144,49 +187,6 @@
     "total": 390000,
     "err": 10,
     "f": 0.64
-   }
-  },
-  {
-   "id": 1798707600052,
-   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1798707600,
-   "total": 37534,
-   "created_at": "2026-12-28T00:15:10+00:00",
-   "updated_at": "2026-12-28T00:15:10+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 375
-    },
-    {
-     "pct": 5,
-     "rank": 1876
-    },
-    {
-     "pct": 25,
-     "rank": 9383
-    },
-    {
-     "pct": 50,
-     "rank": 18767
-    },
-    {
-     "pct": 75,
-     "rank": 28150
-    },
-    {
-     "pct": 100,
-     "rank": 37534
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 78000,
-    "err": 24,
-    "f": 0.32
    }
   },
   {
