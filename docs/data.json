@@ -1,6 +1,131 @@
 {
- "latest_update": "2026-12-28T11:28:55+00:00",
+ "latest_update": "2026-12-28T12:04:51+00:00",
  "events": [
+  {
+   "id": 1800435600569,
+   "name_ko": "XMAS Spotlight",
+   "name_zh": "XMAS Spotlight",
+   "name_en": "XMAS Spotlight",
+   "status": "active",
+   "ends_at": 1800435600,
+   "total": 2665,
+   "created_at": "2026-12-28T12:04:51+00:00",
+   "updated_at": "2026-12-28T12:04:51+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 133
+    },
+    {
+     "pct": 10,
+     "rank": 266
+    },
+    {
+     "pct": 25,
+     "rank": 666
+    },
+    {
+     "pct": 50,
+     "rank": 1332
+    },
+    {
+     "pct": 75,
+     "rank": 1998
+    },
+    {
+     "pct": 100,
+     "rank": 2665
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 47000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
+  {
+   "id": 1798794000700,
+   "name_ko": "Porsche Panamera Turbo S Special Event",
+   "name_zh": "Porsche Panamera Turbo S Special Event",
+   "name_en": "Porsche Panamera Turbo S Special Event",
+   "status": "active",
+   "ends_at": 1798794000,
+   "total": 3693,
+   "created_at": "2026-12-28T12:03:52+00:00",
+   "updated_at": "2026-12-28T12:03:52+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 184
+    },
+    {
+     "pct": 10,
+     "rank": 369
+    },
+    {
+     "pct": 25,
+     "rank": 923
+    },
+    {
+     "pct": 50,
+     "rank": 1846
+    },
+    {
+     "pct": 75,
+     "rank": 2769
+    },
+    {
+     "pct": 100,
+     "rank": 3693
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 65000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
+  {
+   "id": 1799658000881,
+   "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_zh": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_en": "LEGO Technic Lamborghini Revuelto Tour",
+   "status": "active",
+   "ends_at": 1799658000,
+   "total": 4857,
+   "created_at": "2026-12-28T12:03:00+00:00",
+   "updated_at": "2026-12-28T12:03:00+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 485
+    },
+    {
+     "pct": 30,
+     "rank": 1457
+    },
+    {
+     "pct": 50,
+     "rank": 2428
+    },
+    {
+     "pct": 75,
+     "rank": 3642
+    },
+    {
+     "pct": 100,
+     "rank": 4857
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 110000,
+    "err": 165,
+    "f": 0.0
+   }
+  },
   {
    "id": 1798707600052,
    "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
