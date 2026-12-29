@@ -1,6 +1,61 @@
 {
- "latest_update": "2026-12-29T11:50:23+00:00",
+ "latest_update": "2026-12-29T16:10:01+00:00",
  "events": [
+  {
+   "id": 1798761600330,
+   "name_ko": "Elite Class C",
+   "name_zh": "Elite Class C",
+   "name_en": "Elite Class C",
+   "status": "active",
+   "ends_at": 1798761600,
+   "total": 68490,
+   "created_at": "2026-12-29T16:08:02+00:00",
+   "updated_at": "2026-12-29T16:10:01+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 684
+    },
+    {
+     "pct": 5,
+     "rank": 3424
+    },
+    {
+     "pct": 10,
+     "rank": 6849
+    },
+    {
+     "pct": 15,
+     "rank": 10273
+    },
+    {
+     "pct": 20,
+     "rank": 13698
+    },
+    {
+     "pct": 25,
+     "rank": 17122
+    },
+    {
+     "pct": 50,
+     "rank": 34245
+    },
+    {
+     "pct": 75,
+     "rank": 51367
+    },
+    {
+     "pct": 100,
+     "rank": 68490
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 91000,
+    "err": 10,
+    "f": 0.65
+   }
+  },
   {
    "id": 1799312400510,
    "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
@@ -257,61 +312,6 @@
     "total": 38000,
     "err": 60,
     "f": 0.12
-   }
-  },
-  {
-   "id": 1798761600330,
-   "name_ko": "Elite Class C",
-   "name_zh": "Elite Class C",
-   "name_en": "Elite Class C",
-   "status": "active",
-   "ends_at": 1798761600,
-   "total": 64440,
-   "created_at": "2026-12-28T23:17:53+00:00",
-   "updated_at": "2026-12-28T23:17:53+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 644
-    },
-    {
-     "pct": 5,
-     "rank": 3222
-    },
-    {
-     "pct": 10,
-     "rank": 6444
-    },
-    {
-     "pct": 15,
-     "rank": 9666
-    },
-    {
-     "pct": 20,
-     "rank": 12888
-    },
-    {
-     "pct": 25,
-     "rank": 16110
-    },
-    {
-     "pct": 50,
-     "rank": 32220
-    },
-    {
-     "pct": 75,
-     "rank": 48330
-    },
-    {
-     "pct": 100,
-     "rank": 64440
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 92000,
-    "err": 10,
-    "f": 0.54
    }
   },
   {
