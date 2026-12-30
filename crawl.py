@@ -319,6 +319,11 @@ def read_sources(glossary, cache, now):
 
 
 # ---------- 카드 맞추기 ----------
+# 목록 차례: 최근에 바뀐 카드부터(시각이 같으면 id)
+def newest_first(events):
+    return sorted(events, key=lambda e: (e.get("updated_at") or "", str(e["id"])), reverse=True)
+
+
 def merge_events(old_events, new_events):
     """id 기준으로 병합한다. 새로 받은 값이 우선이고, 원본에서 사라진 대회는 그대로 남긴다."""
     merged = {e["id"]: e for e in old_events if isinstance(e, dict) and "id" in e}
@@ -328,11 +333,7 @@ def merge_events(old_events, new_events):
     kept_only = len(merged) - len(new_events)
     print(f"기존 {kept}개 + 새로 받은 {len(new_events)}개 → 병합 {len(merged)}개 "
           f"(원본에서 사라졌지만 보존한 대회 {max(kept_only, 0)}개)")
-    return sorted(
-        merged.values(),
-        key=lambda e: (e.get("updated_at") or "", str(e["id"])),
-        reverse=True,
-    )
+    return newest_first(merged.values())
 
 
 def fix_tiers(items, fixes):
@@ -501,14 +502,18 @@ def link_same_events(events, pairs, skip_ids=()):
     """
     for e in events:
         e.pop("dup_of", None)
-    # 같은 이름이 달마다 되풀이되므로(예: OC精选) 이름마다 가장 최근 대회를 고른다
+    # 같은 이름이 달마다 되풀이되므로(예: OC精选) 원본은 이름마다 가장 최근 대회를, 디스코드는 원본의 마지막 기록과 종료 시각이 가장 가까운 대회를 고른다(원본 사이트가 멈춰 있어, 최근 것으로 고르면 다음 회차가 열릴 때 지난 회차 기록이 거기 붙음, 2026-12-31)
     recent = sorted((e for e in events if e["id"] not in skip_ids), key=lambda e: e.get("updated_at") or "")     # skip_ids: event_aliases.json의 새 카드(from)는 중국 서버 기록과 묶지 않음
-    by_glob = {(e.get("name_en") or e["name_zh"]): e for e in recent if e.get("src") == "discord"}
+    by_glob = {}
+    for e in recent:
+        if e.get("src") == "discord":
+            by_glob.setdefault(e.get("name_en") or e["name_zh"], []).append(e)
     by_zh = {e["name_zh"]: e for e in recent if e.get("src") != "discord"}
     linked = []
     for pair in pairs:
-        g, z = by_glob.get(pair.get("global")), by_zh.get(pair.get("zh"))
-        if g and z:
+        z = by_zh.get(pair.get("zh"))
+        g = z and min(reversed(by_glob.get(pair.get("global"), [])), key=lambda e: abs((e.get("ends_at") or 0) - (to_epoch(z.get("updated_at")) or 0)), default=None)
+        if g:
             z["dup_of"] = g["id"]
             g["name_zh"] = z["name_zh"]
             g["created_at"] = first_start(g, z)
@@ -605,16 +610,16 @@ def clean_history(history, tier_fixes, bad, edit_pts):
     """기록을 고치는 규칙을 차례로: % 구간 → 내림 순위 → 지울 점(bad_points.json) → 튀는 값 → 화면에서 고친 점. 매번 해도 같음 → 카드도 기록의 마지막 값으로 맞출 대회 id들(글자)"""
     fix_history_tiers(history, tier_fixes)
     normalize_ranks(history)
-    dropped = sum(1 for eid, times in times_by_id((b["id"], b["ts"]) for b in bad).items() if drop_points(history, eid, times))
+    dropped = {str(eid) for eid, times in times_by_id((b["id"], b["ts"]) for b in bad).items() if drop_points(history, eid, times)}
     if dropped:
-        print(f"튀는 값 지움: {dropped}개 대회")
+        print(f"튀는 값 지움: {len(dropped)}개 대회")
     cleaned = clean_monotone(history, times_by_id(k for k, v in edit_pts.items() if v is not None))      # 직접 넣은 점은 튀는 값 정리에서 지우지 않음
     edited = apply_point_edits(history, edit_pts)
     if edited:
         print(f"화면에서 고친 기록 반영: {len(edited)}개 대회")
     if cleaned or edited:
         print(f"가짜 값(역행) 지움: {len(cleaned)}개 대회")
-    return edited.union(cleaned)
+    return edited.union(cleaned, dropped)
 
 
 def cards_from_history(events, history, ids):
@@ -624,6 +629,8 @@ def cards_from_history(events, history, ids):
         if rows:
             ts, e["total"], ranks, pcts = rows[-1]
             e["tiers"], e["updated_at"] = to_tiers(ranks, pcts), to_iso(ts)
+    if ids:
+        events[:] = newest_first(events)                 # 바뀐 시각이 고쳐졌으니 차례도 다시(안 하면 다음 실행 때 차례만 바뀜)
 
 
 def make_history(saved, got, joined, events, now):

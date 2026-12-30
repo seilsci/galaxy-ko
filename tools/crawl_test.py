@@ -277,6 +277,16 @@ def rules():
     w.eq([w.f["data.json"], w.f["history.json"]], [json.dumps(w.d, ensure_ascii=False, indent=1) + "\n", json.dumps(w.h, ensure_ascii=False, separators=(",", ":")) + "\n"], "파일 모양(커밋에 바뀐 줄만 남게 — 카드는 한 칸 들여쓰기, 기록은 붙여서, 한글 그대로)")
     w.done("두 출처의 같은 대회 묶기")
 
+    w = World(same_events=[{"global": "Cup", "zh": "가짜 중국 이름"}])      # 원본이 멈춘 뒤 같은 이름의 다음 회차가 열림(2026-12-31)
+    w.post(0, "Cup", 800, 10).post(1, "Cup", 1000, 10).at(1, [row]).post(1000, "Cup", 50, 1100).at(1000)
+    w.eq(sorted(w.cards()), [("Cup", "active", 50), ("Cup", "finished", 1000)], "지난 회차는 지난 카드에 그대로"); w.eq([len(v) for _, v in sorted(w.h["events"].items(), key=lambda k: -len(k[1])) if v][-1], 1, "새 회차 기록에 옛 점이 안 붙음")
+    w.done("같은 이름의 다음 회차가 열려도 지난 회차 기록이 안 옮겨 감")
+
+    w = World()
+    w.post(0, "Cup", 1000, 200).post(1, "Cup", 1100, 200).post(2, "Cup", 700, 200).at(2)
+    w.put("bad_points", [{"id": w.d["events"][0]["id"], "ts": T0 + 2 * 3600}]); w.at(3); w.eq(w.cards(), [("Cup", "active", 1100)], "카드"); w.eq(w.totals("Cup"), [1000, 1100], "기록")
+    w.done("마지막 점을 지우면 카드도 그 앞 값으로")
+
     w = World()
     up = {"embeds": [{"title": "Cup", "description": f"TOP 10% → Rank 101\nPlayers: 1,005\nEnds <t:{T0 + 36000}:R>"}]}
     w.post(0, "Cup", 1005, 10, **up).at(0).post(1, "Cup", 1005, 10, **up).at(1); w.eq(w.totals("Cup"), [1005], "기록")

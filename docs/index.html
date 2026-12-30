@@ -97,8 +97,9 @@ window.__GK.d.catch(() => {});</script>
   .badge.finished { background: var(--done-bg); color: var(--muted); }
   .zh { margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .meta { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin: .3rem 0 0; font-size: .78rem; color: var(--muted); }
-  .ends { margin: .2rem 0 0; font-size: .78rem; color: var(--muted); white-space: nowrap; }
-  .fc { margin: .2rem 0 0; font-size: .78rem; color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .ends { margin: .2rem 0 0; font-size: .78rem; color: var(--muted); word-break: keep-all; }
+  .fc { margin: .2rem 0 0; font-size: .78rem; color: var(--ink); font-weight: 600; word-break: keep-all; }      /* 한 줄로 묶지 않음: 폭 360 아래에서 ± 값과 KST가 잘렸음(2026-12-31 Duet). 폰에서는 글자를 조금 줄여 여섯 자리도 한 줄(바로 아래) */
+  @media (max-width: 430px) { .fc, .ends { font-size: .73rem; } }
   .fcend { color: var(--muted); font-weight: 500; }
   .fcfew { margin: .1rem 0 0; font-size: .7rem; color: #b45309; }
   .fcno { color: #b45309; }
@@ -890,7 +891,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 }
 // 새 판 확인(2026-12-14) = 공통 pgVer(맨 위 @common): 옆의 version.txt가 이 파일의 판(PB, tools/pages/page_ver.py가 넣음)과 다르면 옛 파일(폰이 복원한 탭·브라우저 캐시)이므로
 // 한 번만 새로 받아 새로고침. 쓰는 중(그래프 창이 열림·입력 칸에 씀)이면 끝난 뒤 바로(2026-12-19 사용자 "가계부에 했던거"). index.html을 고친 뒤 page_ver.py
-var PB='8084c9e2';
+var PB='46cab589';
 function verCheck() { pgVer({ ver: PB, key: "gkBuild", busy: inUse }); }
 function inUse() { return !document.getElementById("tm").hidden || pgTyping(); }   // 그래프 창(편집 패널 포함)이 열렸거나 입력 칸에 쓰는 중
 // 탭으로 돌아오거나 창을 다시 볼 때 5분 넘게 지났으면 다시 받음(뒤로 가기로 복원된 화면은 바로 다시 받음). 그래프 창이 열려 있으면
