@@ -288,6 +288,18 @@ def rules():
     w.done("마지막 점을 지우면 카드도 그 앞 값으로")
 
     w = World()
+    w.post(0, "Cup", 1000, 48).post(20, "Cup", 3000, 48).post(40, "Cup", 5000, 48).at(41).post(300, "Cup", 4200, 48).at(300); w.eq(w.cards(), [("Cup", "finished", 5000)], "카드"); w.eq(w.totals("Cup"), [1000, 3000, 5000], "기록")
+    w.done("끝난 지 한참 뒤에 온 옛 숫자는 안 받음")
+
+    w = World()
+    w.post(0, "Cup", 3000, 72).post(20, "Cup", 5000, 72).at(21).post(24, "Cup", 5200, 48).at(24); w.eq(w.cards(), [("Cup", "active", 5200)], "카드"); w.eq(w.d["events"][0]["ends_at"], T0 + 48 * 3600, "종료 시각"); w.at(25); w.eq(w.cards(), [("Cup", "active", 5200)], "한 번 더")
+    w.done("종료 시각이 앞당겨지면 새 시각과 새 숫자로")
+
+    w = World()      # 새 회차 글이 먼저 오고, 지난 회차 글이 그 뒤에 한 번 더 고쳐짐
+    w.post(0, "Cup", 3000, 30).post(20, "Cup", 5000, 30).at(21).post(31, "Cup", 50, 198).at(31).post(32, "Cup", 5100, 30).at(32); w.eq(sorted(w.cards()), [("Cup", "active", 50), ("Cup", "finished", 5100)], "카드 둘 그대로")
+    w.done("새 회차가 지난 회차에 합쳐지지 않음")
+
+    w = World()
     up = {"embeds": [{"title": "Cup", "description": f"TOP 10% → Rank 101\nPlayers: 1,005\nEnds <t:{T0 + 36000}:R>"}]}
     w.post(0, "Cup", 1005, 10, **up).at(0).post(1, "Cup", 1005, 10, **up).at(1); w.eq(w.totals("Cup"), [1005], "기록")
     w.done("올림으로 온 같은 값이 또 와도 점이 안 늚")

@@ -379,7 +379,16 @@ function renderEvent(ev) {
   return card;
 }
 
+// 끝 시각이 지나면 새 자료가 없어도 다시 그려 지난 대회로 옮김(켜 둔 화면, 2026-12-31 Duet). 폰이 자는 동안은 시계가 멈추므로 돌아올 때(refreshIfStale)도 부름
+let endTimer = 0, liveDrawn = 0;
+function watchEnds() {
+  const on = state.events.filter(live), next = Math.min(...on.map(e => e.ends_at || Infinity)) * 1000 - Date.now();
+  if (on.length !== liveDrawn) return render();
+  clearTimeout(endTimer);
+  if (next < 2e9) endTimer = setTimeout(watchEnds, Math.max(next, 0) + 500);      // 2e9밀리초(23일)를 넘으면 setTimeout이 바로 불림
+}
 function render() {
+  liveDrawn = state.events.filter(live).length; watchEnds();
   const q = state.q.trim().toLowerCase();
   const isActive = live;
   const altsOf = {};                                   // 같은 이벤트의 다른 서버 카드(dup_of)는 목록에서 빼고, 그 이름은 글로벌 카드 검색에 포함. 중국 서버가 멈추기 전까지는 그 서버 값도 글로벌 카드 안에 보여 줌(기록은 crawl.py가 합침)
@@ -438,7 +447,7 @@ function loadHist() {
     .then(h => (HIST = h));
 }
 const TREND = { ev: null, rows: [], pcts: [], on: new Set(), range: 0, log: false, opener: null, hi: null };
-const PALETTE = ["#d8392b", "#e8870e", "#b79500", "#1d7f49", "#1e88c8", "#6b4fd8", "#9b3a9d", "#555e69"];
+const PALETTE = ["#d8392b", "#e8870e", "#b79500", "#1d7f49", "#1e88c8", "#6b4fd8", "#9b3a9d", "#555e69", "#7a4a1e", "#ef6fa8"];      // 구간이 10개인 대회까지 색이 안 겹치게(2026-12-31 Duet)
 const RANGES = [["전체", 0], ["7일", 7 * 864e5], ["3일", 3 * 864e5], ["24시간", 864e5]];
 
 function buildRows(ev) {
@@ -891,7 +900,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 }
 // 새 판 확인(2026-12-14) = 공통 pgVer(맨 위 @common): 옆의 version.txt가 이 파일의 판(PB, tools/pages/page_ver.py가 넣음)과 다르면 옛 파일(폰이 복원한 탭·브라우저 캐시)이므로
 // 한 번만 새로 받아 새로고침. 쓰는 중(그래프 창이 열림·입력 칸에 씀)이면 끝난 뒤 바로(2026-12-19 사용자 "가계부에 했던거"). index.html을 고친 뒤 page_ver.py
-var PB='46cab589';
+var PB='da460747';
 function verCheck() { pgVer({ ver: PB, key: "gkBuild", busy: inUse }); }
 function inUse() { return !document.getElementById("tm").hidden || pgTyping(); }   // 그래프 창(편집 패널 포함)이 열렸거나 입력 칸에 쓰는 중
 // 탭으로 돌아오거나 창을 다시 볼 때 5분 넘게 지났으면 다시 받음(뒤로 가기로 복원된 화면은 바로 다시 받음). 그래프 창이 열려 있으면
@@ -900,7 +909,7 @@ let staleWait = false;
 // 돌아왔을 때 새 판을 확인하고, 5분이 지났으면 새로 받음
 function refreshIfStale() {
   if (document.visibilityState === "hidden") return;
-  verCheck();
+  verCheck(); watchEnds();
   if (Date.now() - loadedAt < 5 * 60 * 1000) return;
   if (!document.getElementById("tm").hidden) { staleWait = true; return; }
   loadAll();

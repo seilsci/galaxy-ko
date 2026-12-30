@@ -390,24 +390,28 @@ def apply_aliases(events, aliases):
 
 
 def twin_cards(events, skip_ids):
-    """같은 영어 이름의 디스코드 카드들을 종료 시각 차례로 세워 이웃끼리 짝지음 → [(이름, 앞 카드, 뒤 카드)]"""
+    """같은 영어 이름의 디스코드 카드들을 종료 시각 차례로 세워 이웃끼리 짝지음 → [(이름, 옛 카드, 새 카드)]. 새 카드 = 나중에 바뀐 쪽(종료가 앞당겨지기도 하므로 종료 시각으로 가르지 않음, 2026-12-31 Duet)"""
     g = {}
     for e in events:
         if e.get("src") == "discord" and e.get("ends_at") and e["id"] not in skip_ids:
             g.setdefault(e.get("name_en") or e.get("name_ko"), []).append(e)
     rows = {name: sorted(es, key=lambda e: e["ends_at"]) for name, es in g.items()}
-    return [(name, a, b) for name, es in rows.items() for a, b in zip(es, es[1:])]
+    return [(name, *sorted(two, key=lambda e: to_epoch(e.get("updated_at")) or 0)) for name, es in rows.items() for two in zip(es, es[1:])]
 
 
-SHIFT_MAX_DAYS = 7        # 종료 시각이 이만큼 안에서 뒤로 밀린 같은 이름 카드만 후보
+SHIFT_MAX_DAYS = 7        # 종료 시각이 이만큼 안에서 바뀐 같은 이름 카드만 후보
 SHIFT_GAP_H = 48          # 옛 카드 마지막 값 뒤 이 시간 안에 새 카드 첫 값이 있어야 함
 SHIFT_KEEP = 0.9          # 새 카드 첫 값·현재 값이 옛 카드 마지막 참가자 수의 90% 이상(= 숫자가 이어짐)
 
 
 def carried_on(history, a, b):
-    """종료가 a보다 늦은 같은 이름 카드 b로 a의 숫자가 이어지면 b의 첫 인원, 아니면 None. 조건은 위 SHIFT_* 셋(새 반복 대회는 0부터 다시 시작하므로 안 걸림)."""
+    """같은 이름의 새 카드 b로 옛 카드 a의 숫자가 이어지면 b의 첫 인원, 아니면 None. 조건은 위 SHIFT_* 셋(새 반복 대회는 0부터 다시 시작하므로 안 걸림).
+    종료가 앞당겨진 쪽이면 b의 제 점이 모두 a의 마지막 뒤에 생겼어야 함: 지난 회차 글이 새 회차 글보다 나중에 고쳐진 것을 합치지 않게."""
     last_ts, last_n = to_epoch(a.get("updated_at")), a.get("total") or 0
-    if not last_ts or not last_n or not 0 < b["ends_at"] - a["ends_at"] <= SHIFT_MAX_DAYS * 86400:
+    if not last_ts or not last_n or not 0 < abs(b["ends_at"] - a["ends_at"]) <= SHIFT_MAX_DAYS * 86400:
+        return None
+    mine = {r[0] for r in rows_of(history, b["id"])} - {r[0] for r in rows_of(history, a["id"])}      # 이미 합쳐졌으면 b에 a의 점도 있음
+    if b["ends_at"] < a["ends_at"] and any(ts <= last_ts for ts in mine):
         return None
     later = [r for r in rows_of(history, b["id"]) if r[0] > last_ts]
     first_ts, first_n = later[0][:2] if later else (to_epoch(b.get("updated_at")), b.get("total") or 0)
@@ -437,7 +441,7 @@ def merge_shifted_ends(events, history, skip_ids=()):
         first_n = carried_on(history, a, b)
         if first_n is not None:
             pairs.append((a, b))
-            print(f"[종료 시각 변경 → 자동 합침] {name}: id {a['id']}(마지막 {a['total']:,}명) → id {b['id']}(첫 값 {first_n:,}명, 지금 {b.get('total') or 0:,}명), 종료 {(b['ends_at'] - a['ends_at']) / 3600:.0f}시간 뒤로")
+            print(f"[종료 시각 변경 → 자동 합침] {name}: id {a['id']}(마지막 {a['total']:,}명) → id {b['id']}(첫 값 {first_n:,}명, 지금 {b.get('total') or 0:,}명), 종료 {abs(b['ends_at'] - a['ends_at']) / 3600:.0f}시간 {'뒤로' if b['ends_at'] > a['ends_at'] else '앞으로'}")
     into = {a["id"]: b["id"] for a, b in pairs}
     parked = [e for e in events if e["id"] in into]
     for e in events:
@@ -458,7 +462,7 @@ def warn_shifted_ends(events, aliased_from=()):
     같은 영어 이름·종료 시각 차이 36시간 이하·참가자 수가 이어지면(90% 이상) 로그로만 알린다. 자동 합침은 앞서 merge_shifted_ends가 하므로 여기엔 그 조건에 안 맞아 남은 쌍만 나옴(→ 확인 후 event_aliases.json)."""
     n = 0
     for name, a, b in twin_cards(events, aliased_from):
-        gap = (b["ends_at"] - a["ends_at"]) / 3600
+        gap = abs(b["ends_at"] - a["ends_at"]) / 3600
         if gap <= 36 and (b.get("total") or 0) >= 0.9 * (a.get("total") or 0):
             print(f"[종료 시각 변경 의심] ⚠ {name}: 카드 둘 (id {a['id']} 종료 {a['ends_at']}, id {b['id']} 종료 {b['ends_at']}, {gap:.0f}시간 차) — 같은 대회의 종료 시각이 바뀐 것일 수 있음 → 확인 후 event_aliases.json")
             n += 1

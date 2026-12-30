@@ -129,6 +129,14 @@ def with_100(tiers, total):
     return tiers
 
 
+LATE_MAX = 48 * 3600      # 끝난 지 이보다 늦게 온 글은 안 받음(초). 바로 뒤의 마지막 값과, 사용자가 종료를 하루 늦춘 대회(end_overrides.json — 글의 종료 시각은 옛것)는 받음
+
+
+# 끝난 지 한참 뒤에 온 글인지: 옛 숫자가 적혀 있어 최종 인원을 덮음(Miura: 두 달 뒤 28,106명, 2026-12-31 Duet)
+def too_late(p):
+    return bool(p["end"] and p["ts"] > p["end"] + LATE_MAX)
+
+
 def build_events(messages, now_ts, translate):
     """글 목록 → (이벤트 목록, 시점별 기록 목록). 같은 (제목, 종료 시각)은 한 대회로 묶는다.
 
@@ -137,7 +145,7 @@ def build_events(messages, now_ts, translate):
     parsed = []
     for msg in messages:
         p = parse_message(msg)
-        if p and p["ts"]:
+        if p and p["ts"] and not too_late(p):
             parsed.append(p)
     parsed.sort(key=lambda p: p["ts"])
     groups = {}
