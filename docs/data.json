@@ -1,5 +1,5 @@
 {
- "latest_update": "2026-12-30T12:43:14+00:00",
+ "latest_update": "2026-12-30T22:33:53+00:00",
  "events": [
   {
    "id": 1800435600569,
@@ -8,40 +8,40 @@
    "name_en": "XMAS Spotlight",
    "status": "active",
    "ends_at": 1800435600,
-   "total": 30470,
-   "created_at": "2026-12-30T12:43:14+00:00",
-   "updated_at": "2026-12-30T12:43:14+00:00",
+   "total": 34650,
+   "created_at": "2026-12-30T22:33:53+00:00",
+   "updated_at": "2026-12-30T22:33:53+00:00",
    "tiers": [
     {
      "pct": 5,
-     "rank": 1523
+     "rank": 1732
     },
     {
      "pct": 10,
-     "rank": 3047
+     "rank": 3465
     },
     {
      "pct": 25,
-     "rank": 7617
+     "rank": 8662
     },
     {
      "pct": 50,
-     "rank": 15235
+     "rank": 17325
     },
     {
      "pct": 75,
-     "rank": 22852
+     "rank": 25987
     },
     {
      "pct": 100,
-     "rank": 30470
+     "rank": 34650
     }
    ],
    "src": "discord",
    "forecast": {
-    "total": 89000,
-    "err": 62,
-    "f": 0.09
+    "total": 100000,
+    "err": 60,
+    "f": 0.11
    }
   },
   {
