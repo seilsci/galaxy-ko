@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-30T11:22:12+00:00",
+ "latest_update": "2026-12-30T12:39:14+00:00",
  "events": [
+  {
+   "id": 1798707600052,
+   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1798707600,
+   "total": 53841,
+   "created_at": "2026-12-30T12:39:14+00:00",
+   "updated_at": "2026-12-30T12:39:14+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 538
+    },
+    {
+     "pct": 5,
+     "rank": 2692
+    },
+    {
+     "pct": 25,
+     "rank": 13460
+    },
+    {
+     "pct": 50,
+     "rank": 26920
+    },
+    {
+     "pct": 75,
+     "rank": 40380
+    },
+    {
+     "pct": 100,
+     "rank": 53841
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 60000,
+    "err": 14,
+    "f": 0.83
+   }
+  },
   {
    "id": 1798794000700,
    "name_ko": "Porsche Panamera Turbo S Special Event",
@@ -179,49 +222,6 @@
     "total": 130000,
     "err": 58,
     "f": 0.07
-   }
-  },
-  {
-   "id": 1798707600052,
-   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1798707600,
-   "total": 48677,
-   "created_at": "2026-12-29T11:32:11+00:00",
-   "updated_at": "2026-12-29T11:32:11+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 486
-    },
-    {
-     "pct": 5,
-     "rank": 2433
-    },
-    {
-     "pct": 25,
-     "rank": 12169
-    },
-    {
-     "pct": 50,
-     "rank": 24338
-    },
-    {
-     "pct": 75,
-     "rank": 36507
-    },
-    {
-     "pct": 100,
-     "rank": 48677
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 70000,
-    "err": 21,
-    "f": 0.62
    }
   },
   {
