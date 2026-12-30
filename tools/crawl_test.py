@@ -300,6 +300,23 @@ def rules():
     w.done("새 회차가 지난 회차에 합쳐지지 않음")
 
     w = World()
+    w.post(0, "Cup", 4000, 60).at(0).post(5, "Cup", 4200, 72).at(5).post(10, "Cup", 4400, 48).at(10); w.eq(w.cards(), [("Cup", "active", 4400)], "두 번 바뀜"); w.eq(w.totals("Cup"), [4000, 4200, 4400], "이어진 기록"); w.at(11); w.eq(w.cards(), [("Cup", "active", 4400)], "한 번 더")
+    w.done("종료 시각이 여러 번 바뀌어도 한 카드")
+
+    w = World()      # 새 회차가 빨리 커진 뒤 지난 회차 글이 고쳐지고, 그다음 새 회차가 지난 인원에 가까워짐
+    w.post(0, "Cup", 4000, 48).post(40, "Cup", 5000, 48).at(41).post(50, "Cup", 2000, 198).at(50).post(70, "Cup", 4800, 198).at(70).post(71, "Cup", 5050, 48).at(71).post(73, "Cup", 4950, 198).at(73); w.eq(len(w.cards()), 2, "카드 둘")
+    w.done("빨리 큰 새 회차도 지난 회차에 안 합쳐짐")
+
+    w = World()
+    for h, n in ((0, 3000), (20, 5000)): w.post(h, "Cup", n, 48)
+    w.at(21).post(60, "Cup", 4200, 48).at(60); w.eq(w.totals("Cup"), [3000, 5000], "끝난 뒤의 적은 값"); w.post(62, "Cup", 5100, 48).at(62); w.eq(w.cards(), [("Cup", "finished", 5100)], "끝난 뒤의 더 큰 값은 최종")
+    w.done("끝난 뒤 48시간 안이어도 적은 값은 안 받음")
+
+    w = World(); w.post(0, "Cup", 5000, 48).at(0); w.put("end_overrides", [{"id": w.d["events"][0]["id"], "ends_at": T0 + 120 * 3600}])
+    for h, n in ((97, 7200), (110, 8000)): w.post(h, "Cup", n, 48).at(h)
+    w.eq(w.cards(), [("Cup", "active", 8000)], "카드"); w.done("종료를 사흘 늦춘 대회의 글은 계속 받음")
+
+    w = World()
     up = {"embeds": [{"title": "Cup", "description": f"TOP 10% → Rank 101\nPlayers: 1,005\nEnds <t:{T0 + 36000}:R>"}]}
     w.post(0, "Cup", 1005, 10, **up).at(0).post(1, "Cup", 1005, 10, **up).at(1); w.eq(w.totals("Cup"), [1005], "기록")
     w.done("올림으로 온 같은 값이 또 와도 점이 안 늚")

@@ -278,8 +278,8 @@ def load_supabase_events(glossary, cache):
     return (events, "") if events else (None, "받아온 데이터 없음")
 
 
-def load_discord_events(glossary, cache, now):
-    """디스코드 출처(#event-count). 토큰·채널 ID가 없으면 (None, 이유, None)."""
+def load_discord_events(glossary, cache, now, known=()):
+    """디스코드 출처(#event-count). known = (사람이 정한 종료, 저장된 인원). 토큰·채널 ID가 없으면 (None, 이유, None)."""
     token = os.environ.get("DISCORD_BOT_TOKEN")
     channel = os.environ.get("DISCORD_CHANNEL_ID")
     if not token or not channel:
@@ -291,7 +291,7 @@ def load_discord_events(glossary, cache, now):
     except Exception as e:  # 네트워크 오류 등
         return None, f"디스코드 연결 실패: {type(e).__name__}", None
     events, snaps = discord_source.build_events(
-        msgs, now, lambda name: translate_en(name, glossary, cache))
+        msgs, now, lambda name: translate_en(name, glossary, cache), *known)
     print(f"디스코드: 글 {len(msgs)}개 → 대회 {len(events)}개, 시점 기록 {len(snaps)}개")
     skipped = [m for m in msgs if not discord_source.parse_message(m)]
     if skipped:
@@ -305,10 +305,10 @@ def load_discord_events(glossary, cache, now):
     return events, "", snaps
 
 
-def read_sources(glossary, cache, now):
+def read_sources(glossary, cache, now, known=()):
     """두 출처에서 받는다. 한쪽이 안 되면 까닭을 적고 다른 쪽으로 계속, 둘 다 안 되면 덮어쓰지 않고 멈춤 → (원본 사이트 대회, 디스코드 대회, 디스코드 시점 기록)"""
     sb_events, sb_err = load_supabase_events(glossary, cache)
-    dc_events, dc_err, dc_snaps = load_discord_events(glossary, cache, now)
+    dc_events, dc_err, dc_snaps = load_discord_events(glossary, cache, now, known)
     if sb_events is None:
         print(f"[원본 사이트] 건너뜀: {sb_err}", file=sys.stderr)
     if dc_events is None:
@@ -390,13 +390,13 @@ def apply_aliases(events, aliases):
 
 
 def twin_cards(events, skip_ids):
-    """같은 영어 이름의 디스코드 카드들을 종료 시각 차례로 세워 이웃끼리 짝지음 → [(이름, 옛 카드, 새 카드)]. 새 카드 = 나중에 바뀐 쪽(종료가 앞당겨지기도 하므로 종료 시각으로 가르지 않음, 2026-12-31 Duet)"""
+    """같은 영어 이름의 디스코드 카드들을 바뀐 차례로 세워 이웃끼리 짝지음 → [(이름, 옛 카드, 새 카드)]. 종료 시각 차례가 아님: 종료는 앞당겨지기도, 여러 번 바뀌기도 함(2026-12-31 Duet)"""
     g = {}
     for e in events:
         if e.get("src") == "discord" and e.get("ends_at") and e["id"] not in skip_ids:
             g.setdefault(e.get("name_en") or e.get("name_ko"), []).append(e)
-    rows = {name: sorted(es, key=lambda e: e["ends_at"]) for name, es in g.items()}
-    return [(name, *sorted(two, key=lambda e: to_epoch(e.get("updated_at")) or 0)) for name, es in rows.items() for two in zip(es, es[1:])]
+    rows = {name: sorted(es, key=lambda e: (to_epoch(e.get("updated_at")) or 0, e["ends_at"])) for name, es in g.items()}
+    return [(name, a, b) for name, es in rows.items() for a, b in zip(es, es[1:])]
 
 
 SHIFT_MAX_DAYS = 7        # 종료 시각이 이만큼 안에서 바뀐 같은 이름 카드만 후보
@@ -404,14 +404,23 @@ SHIFT_GAP_H = 48          # 옛 카드 마지막 값 뒤 이 시간 안에 새 �
 SHIFT_KEEP = 0.9          # 새 카드 첫 값·현재 값이 옛 카드 마지막 참가자 수의 90% 이상(= 숫자가 이어짐)
 
 
+def one_climb(history, a, b):
+    """두 카드의 점(지금 값도)을 시간 차례로 섞어도 인원이 한 번도 뚝 떨어지지 않는지(앞선 가장 큰 값의 90% 아래로) = 한 대회의 이어지는 숫자인지."""
+    pts, top = {r[:2] for c in (a, b) for r in map(tuple, rows_of(history, c["id"]))} | {(to_epoch(c.get("updated_at")) or 0, c.get("total") or 0) for c in (a, b)}, 0
+    for _, n in sorted(pts):
+        if n < SHIFT_KEEP * top:
+            return False
+        top = max(top, n)
+    return True
+
+
 def carried_on(history, a, b):
     """같은 이름의 새 카드 b로 옛 카드 a의 숫자가 이어지면 b의 첫 인원, 아니면 None. 조건은 위 SHIFT_* 셋(새 반복 대회는 0부터 다시 시작하므로 안 걸림).
-    종료가 앞당겨진 쪽이면 b의 제 점이 모두 a의 마지막 뒤에 생겼어야 함: 지난 회차 글이 새 회차 글보다 나중에 고쳐진 것을 합치지 않게."""
+    두 카드의 숫자가 한 줄로 이어져야 함(one_climb): 지난 회차 글이 새 회차 글보다 나중에 고쳐진 것을 합치지 않게."""
     last_ts, last_n = to_epoch(a.get("updated_at")), a.get("total") or 0
     if not last_ts or not last_n or not 0 < abs(b["ends_at"] - a["ends_at"]) <= SHIFT_MAX_DAYS * 86400:
         return None
-    mine = {r[0] for r in rows_of(history, b["id"])} - {r[0] for r in rows_of(history, a["id"])}      # 이미 합쳐졌으면 b에 a의 점도 있음
-    if b["ends_at"] < a["ends_at"] and any(ts <= last_ts for ts in mine):
+    if not one_climb(history, a, b):
         return None
     later = [r for r in rows_of(history, b["id"]) if r[0] > last_ts]
     first_ts, first_n = later[0][:2] if later else (to_epoch(b.get("updated_at")), b.get("total") or 0)
@@ -751,7 +760,7 @@ def main():
     """한 번 실행(5분마다 Actions가 부름): 읽기 → 카드 → 기록 → 점검 글 → 마감 예상 → 쓰기. 쓰기는 맨 끝에만 있어 중간에 멈추면 저장된 파일은 그대로"""
     now = int(time.time())
     saved = read_saved()
-    got = read_sources(saved["glossary"], saved["cache"], now)
+    got = read_sources(saved["glossary"], saved["cache"], now, (saved["ends"], {e["id"]: e.get("total") for e in saved["old"].get("events", [])}))
     events, joined, parked = make_cards(saved, got, now)
     added = make_history(saved, got, joined, events, now)
     log_spikes(saved["history"], events)
