@@ -1,6 +1,65 @@
 {
- "latest_update": "2026-12-30T22:38:10+00:00",
+ "latest_update": "2026-12-30T22:42:58+00:00",
  "events": [
+  {
+   "id": 1799020800733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1799020800,
+   "total": 81812,
+   "created_at": "2026-12-30T22:42:58+00:00",
+   "updated_at": "2026-12-30T22:42:58+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 8181
+    },
+    {
+     "pct": 20,
+     "rank": 16362
+    },
+    {
+     "pct": 30,
+     "rank": 24543
+    },
+    {
+     "pct": 40,
+     "rank": 32724
+    },
+    {
+     "pct": 50,
+     "rank": 40906
+    },
+    {
+     "pct": 60,
+     "rank": 49087
+    },
+    {
+     "pct": 70,
+     "rank": 57268
+    },
+    {
+     "pct": 80,
+     "rank": 65449
+    },
+    {
+     "pct": 90,
+     "rank": 73630
+    },
+    {
+     "pct": 100,
+     "rank": 81812
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 12,
+    "f": 0.0
+   }
+  },
   {
    "id": 1798707600052,
    "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
