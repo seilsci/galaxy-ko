@@ -474,44 +474,6 @@
    }
   },
   {
-   "id": 1793088000561,
-   "name_ko": "Riot Lamborghini Miura Concept",
-   "name_zh": "Riot Lamborghini Miura Concept",
-   "name_en": "Riot Lamborghini Miura Concept",
-   "status": "finished",
-   "ends_at": 1793088000,
-   "total": 28106,
-   "created_at": "2026-12-24T10:01:59+00:00",
-   "updated_at": "2026-12-24T10:01:59+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 281
-    },
-    {
-     "pct": 5,
-     "rank": 1405
-    },
-    {
-     "pct": 25,
-     "rank": 7026
-    },
-    {
-     "pct": 50,
-     "rank": 14053
-    },
-    {
-     "pct": 75,
-     "rank": 21079
-    },
-    {
-     "pct": 100,
-     "rank": 28106
-    }
-   ],
-   "src": "discord"
-  },
-  {
    "id": 1799312400287,
    "name_ko": "Legend Pass Showcase",
    "name_zh": "Legend Pass Showcase",
@@ -2843,7 +2805,46 @@
      "pct": 100,
      "rank": 32506
     }
-   ]
+   ],
+   "dup_of": 1793088000561
+  },
+  {
+   "id": 1793088000561,
+   "name_ko": "Riot Lamborghini Miura Concept",
+   "name_zh": "Miura暴乱",
+   "name_en": "Riot Lamborghini Miura Concept",
+   "status": "finished",
+   "ends_at": 1793088000,
+   "total": 32506,
+   "created_at": "2026-10-22T12:52:37.825+00:00",
+   "updated_at": "2026-10-27T09:36:54+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 325
+    },
+    {
+     "pct": 5,
+     "rank": 1625
+    },
+    {
+     "pct": 25,
+     "rank": 8126
+    },
+    {
+     "pct": 50,
+     "rank": 16253
+    },
+    {
+     "pct": 75,
+     "rank": 24379
+    },
+    {
+     "pct": 100,
+     "rank": 32506
+    }
+   ],
+   "src": "discord"
   },
   {
    "id": 270,
