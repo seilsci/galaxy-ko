@@ -1,6 +1,88 @@
 {
- "latest_update": "2026-12-30T22:33:53+00:00",
+ "latest_update": "2026-12-30T22:38:10+00:00",
  "events": [
+  {
+   "id": 1798707600052,
+   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
+   "status": "active",
+   "ends_at": 1798707600,
+   "total": 57352,
+   "created_at": "2026-12-30T22:38:10+00:00",
+   "updated_at": "2026-12-30T22:38:10+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 573
+    },
+    {
+     "pct": 5,
+     "rank": 2867
+    },
+    {
+     "pct": 25,
+     "rank": 14338
+    },
+    {
+     "pct": 50,
+     "rank": 28676
+    },
+    {
+     "pct": 75,
+     "rank": 43014
+    },
+    {
+     "pct": 100,
+     "rank": 57352
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 64000,
+    "err": 4,
+    "f": 0.91
+   }
+  },
+  {
+   "id": 1799658000881,
+   "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_zh": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_en": "LEGO Technic Lamborghini Revuelto Tour",
+   "status": "active",
+   "ends_at": 1799658000,
+   "total": 55812,
+   "created_at": "2026-12-30T22:36:16+00:00",
+   "updated_at": "2026-12-30T22:36:16+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 5581
+    },
+    {
+     "pct": 30,
+     "rank": 16743
+    },
+    {
+     "pct": 50,
+     "rank": 27906
+    },
+    {
+     "pct": 75,
+     "rank": 41859
+    },
+    {
+     "pct": 100,
+     "rank": 55812
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 130000,
+    "err": 42,
+    "f": 0.18
+   }
+  },
   {
    "id": 1800435600569,
    "name_ko": "XMAS Spotlight",
@@ -42,88 +124,6 @@
     "total": 100000,
     "err": 60,
     "f": 0.11
-   }
-  },
-  {
-   "id": 1799658000881,
-   "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
-   "name_zh": "LEGO Technic Lamborghini Revuelto Tour",
-   "name_en": "LEGO Technic Lamborghini Revuelto Tour",
-   "status": "active",
-   "ends_at": 1799658000,
-   "total": 47819,
-   "created_at": "2026-12-30T12:41:00+00:00",
-   "updated_at": "2026-12-30T12:41:00+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 4781
-    },
-    {
-     "pct": 30,
-     "rank": 14345
-    },
-    {
-     "pct": 50,
-     "rank": 23909
-    },
-    {
-     "pct": 75,
-     "rank": 35864
-    },
-    {
-     "pct": 100,
-     "rank": 47819
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 130000,
-    "err": 51,
-    "f": 0.15
-   }
-  },
-  {
-   "id": 1798707600052,
-   "name_ko": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_zh": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "name_en": "Aston Martin DBS Superleggera Car Hunt Riot",
-   "status": "active",
-   "ends_at": 1798707600,
-   "total": 53841,
-   "created_at": "2026-12-30T12:39:14+00:00",
-   "updated_at": "2026-12-30T12:39:14+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 538
-    },
-    {
-     "pct": 5,
-     "rank": 2692
-    },
-    {
-     "pct": 25,
-     "rank": 13460
-    },
-    {
-     "pct": 50,
-     "rank": 26920
-    },
-    {
-     "pct": 75,
-     "rank": 40380
-    },
-    {
-     "pct": 100,
-     "rank": 53841
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 60000,
-    "err": 14,
-    "f": 0.83
    }
   },
   {
