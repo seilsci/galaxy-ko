@@ -1,6 +1,108 @@
 {
- "latest_update": "2026-12-31T18:06:54+00:00",
+ "latest_update": "2026-12-31T18:52:50+00:00",
  "events": [
+  {
+   "id": 1799312400510,
+   "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_zh": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_en": "Teenage Mutant Ninja Turtles Spotlight",
+   "status": "active",
+   "ends_at": 1799312400,
+   "total": 25292,
+   "created_at": "2026-12-31T18:52:50+00:00",
+   "updated_at": "2026-12-31T18:52:50+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 1264
+    },
+    {
+     "pct": 10,
+     "rank": 2529
+    },
+    {
+     "pct": 25,
+     "rank": 6323
+    },
+    {
+     "pct": 50,
+     "rank": 12646
+    },
+    {
+     "pct": 75,
+     "rank": 18969
+    },
+    {
+     "pct": 100,
+     "rank": 25292
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 43000,
+    "err": 17,
+    "f": 0.59
+   }
+  },
+  {
+   "id": 1799020800733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1799020800,
+   "total": 91688,
+   "created_at": "2026-12-31T18:50:54+00:00",
+   "updated_at": "2026-12-31T18:50:54+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 9168
+    },
+    {
+     "pct": 20,
+     "rank": 18337
+    },
+    {
+     "pct": 30,
+     "rank": 27506
+    },
+    {
+     "pct": 40,
+     "rank": 36675
+    },
+    {
+     "pct": 50,
+     "rank": 45844
+    },
+    {
+     "pct": 60,
+     "rank": 55012
+    },
+    {
+     "pct": 70,
+     "rank": 64181
+    },
+    {
+     "pct": 80,
+     "rank": 73350
+    },
+    {
+     "pct": 90,
+     "rank": 82519
+    },
+    {
+     "pct": 100,
+     "rank": 91688
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 14,
+    "f": 0.21
+   }
+  },
   {
    "id": 1800435600569,
    "name_ko": "XMAS Spotlight",
@@ -81,65 +183,6 @@
     "total": 170000,
     "err": 33,
     "f": 0.23
-   }
-  },
-  {
-   "id": 1799020800733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1799020800,
-   "total": 91576,
-   "created_at": "2026-12-31T16:58:58+00:00",
-   "updated_at": "2026-12-31T16:58:58+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 9157
-    },
-    {
-     "pct": 20,
-     "rank": 18315
-    },
-    {
-     "pct": 30,
-     "rank": 27472
-    },
-    {
-     "pct": 40,
-     "rank": 36630
-    },
-    {
-     "pct": 50,
-     "rank": 45788
-    },
-    {
-     "pct": 60,
-     "rank": 54945
-    },
-    {
-     "pct": 70,
-     "rank": 64103
-    },
-    {
-     "pct": 80,
-     "rank": 73260
-    },
-    {
-     "pct": 90,
-     "rank": 82418
-    },
-    {
-     "pct": 100,
-     "rank": 91576
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 15,
-    "f": 0.19
    }
   },
   {
@@ -297,49 +340,6 @@
     "total": 87300,
     "err": 8,
     "f": 0.91
-   }
-  },
-  {
-   "id": 1799312400510,
-   "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
-   "name_zh": "Teenage Mutant Ninja Turtles Spotlight",
-   "name_en": "Teenage Mutant Ninja Turtles Spotlight",
-   "status": "active",
-   "ends_at": 1799312400,
-   "total": 24490,
-   "created_at": "2026-12-31T07:23:58+00:00",
-   "updated_at": "2026-12-31T07:23:58+00:00",
-   "tiers": [
-    {
-     "pct": 5,
-     "rank": 1224
-    },
-    {
-     "pct": 10,
-     "rank": 2449
-    },
-    {
-     "pct": 25,
-     "rank": 6122
-    },
-    {
-     "pct": 50,
-     "rank": 12245
-    },
-    {
-     "pct": 75,
-     "rank": 18367
-    },
-    {
-     "pct": 100,
-     "rank": 24490
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 43000,
-    "err": 23,
-    "f": 0.56
    }
   },
   {
