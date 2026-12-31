@@ -1,6 +1,88 @@
 {
- "latest_update": "2026-12-31T10:36:52+00:00",
+ "latest_update": "2026-12-31T12:03:59+00:00",
  "events": [
+  {
+   "id": 1800435600569,
+   "name_ko": "XMAS Spotlight",
+   "name_zh": "XMAS Spotlight",
+   "name_en": "XMAS Spotlight",
+   "status": "active",
+   "ends_at": 1800435600,
+   "total": 37343,
+   "created_at": "2026-12-31T12:03:59+00:00",
+   "updated_at": "2026-12-31T12:03:59+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 1867
+    },
+    {
+     "pct": 10,
+     "rank": 3734
+    },
+    {
+     "pct": 25,
+     "rank": 9335
+    },
+    {
+     "pct": 50,
+     "rank": 18671
+    },
+    {
+     "pct": 75,
+     "rank": 28007
+    },
+    {
+     "pct": 100,
+     "rank": 37343
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 99000,
+    "err": 53,
+    "f": 0.13
+   }
+  },
+  {
+   "id": 1799658000881,
+   "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_zh": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_en": "LEGO Technic Lamborghini Revuelto Tour",
+   "status": "active",
+   "ends_at": 1799658000,
+   "total": 62045,
+   "created_at": "2026-12-31T12:01:55+00:00",
+   "updated_at": "2026-12-31T12:01:55+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 6204
+    },
+    {
+     "pct": 30,
+     "rank": 18613
+    },
+    {
+     "pct": 50,
+     "rank": 31022
+    },
+    {
+     "pct": 75,
+     "rank": 46533
+    },
+    {
+     "pct": 100,
+     "rank": 62045
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 150000,
+    "err": 28,
+    "f": 0.22
+   }
+  },
   {
    "id": 1798794000700,
    "name_ko": "Porsche Panamera Turbo S Special Event",
@@ -244,88 +326,6 @@
     "err": 4,
     "f": 0.91,
     "total": 64000
-   }
-  },
-  {
-   "id": 1799658000881,
-   "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
-   "name_zh": "LEGO Technic Lamborghini Revuelto Tour",
-   "name_en": "LEGO Technic Lamborghini Revuelto Tour",
-   "status": "active",
-   "ends_at": 1799658000,
-   "total": 55812,
-   "created_at": "2026-12-30T22:36:16+00:00",
-   "updated_at": "2026-12-30T22:36:16+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 5581
-    },
-    {
-     "pct": 30,
-     "rank": 16743
-    },
-    {
-     "pct": 50,
-     "rank": 27906
-    },
-    {
-     "pct": 75,
-     "rank": 41859
-    },
-    {
-     "pct": 100,
-     "rank": 55812
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 130000,
-    "err": 42,
-    "f": 0.18
-   }
-  },
-  {
-   "id": 1800435600569,
-   "name_ko": "XMAS Spotlight",
-   "name_zh": "XMAS Spotlight",
-   "name_en": "XMAS Spotlight",
-   "status": "active",
-   "ends_at": 1800435600,
-   "total": 34650,
-   "created_at": "2026-12-30T22:33:53+00:00",
-   "updated_at": "2026-12-30T22:33:53+00:00",
-   "tiers": [
-    {
-     "pct": 5,
-     "rank": 1732
-    },
-    {
-     "pct": 10,
-     "rank": 3465
-    },
-    {
-     "pct": 25,
-     "rank": 8662
-    },
-    {
-     "pct": 50,
-     "rank": 17325
-    },
-    {
-     "pct": 75,
-     "rank": 25987
-    },
-    {
-     "pct": 100,
-     "rank": 34650
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 100000,
-    "err": 60,
-    "f": 0.11
    }
   },
   {
