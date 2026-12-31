@@ -1,6 +1,45 @@
 {
- "latest_update": "2026-12-31T16:58:58+00:00",
+ "latest_update": "2026-12-31T18:04:57+00:00",
  "events": [
+  {
+   "id": 1799658000881,
+   "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_zh": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_en": "LEGO Technic Lamborghini Revuelto Tour",
+   "status": "active",
+   "ends_at": 1799658000,
+   "total": 64729,
+   "created_at": "2026-12-31T18:04:57+00:00",
+   "updated_at": "2026-12-31T18:04:57+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 6472
+    },
+    {
+     "pct": 30,
+     "rank": 19418
+    },
+    {
+     "pct": 50,
+     "rank": 32364
+    },
+    {
+     "pct": 75,
+     "rank": 48546
+    },
+    {
+     "pct": 100,
+     "rank": 64729
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 170000,
+    "err": 33,
+    "f": 0.23
+   }
+  },
   {
    "id": 1799020800733,
    "name_ko": "Weekly Competition",
@@ -160,45 +199,6 @@
     "total": 99000,
     "err": 53,
     "f": 0.13
-   }
-  },
-  {
-   "id": 1799658000881,
-   "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
-   "name_zh": "LEGO Technic Lamborghini Revuelto Tour",
-   "name_en": "LEGO Technic Lamborghini Revuelto Tour",
-   "status": "active",
-   "ends_at": 1799658000,
-   "total": 62045,
-   "created_at": "2026-12-31T12:01:55+00:00",
-   "updated_at": "2026-12-31T12:01:55+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 6204
-    },
-    {
-     "pct": 30,
-     "rank": 18613
-    },
-    {
-     "pct": 50,
-     "rank": 31022
-    },
-    {
-     "pct": 75,
-     "rank": 46533
-    },
-    {
-     "pct": 100,
-     "rank": 62045
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 150000,
-    "err": 28,
-    "f": 0.22
    }
   },
   {
