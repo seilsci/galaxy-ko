@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-31T18:04:57+00:00",
+ "latest_update": "2026-12-31T18:06:54+00:00",
  "events": [
+  {
+   "id": 1800435600569,
+   "name_ko": "XMAS Spotlight",
+   "name_zh": "XMAS Spotlight",
+   "name_en": "XMAS Spotlight",
+   "status": "active",
+   "ends_at": 1800435600,
+   "total": 38588,
+   "created_at": "2026-12-31T18:06:54+00:00",
+   "updated_at": "2026-12-31T18:06:54+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 1929
+    },
+    {
+     "pct": 10,
+     "rank": 3858
+    },
+    {
+     "pct": 25,
+     "rank": 9647
+    },
+    {
+     "pct": 50,
+     "rank": 19294
+    },
+    {
+     "pct": 75,
+     "rank": 28941
+    },
+    {
+     "pct": 100,
+     "rank": 38588
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 93000,
+    "err": 52,
+    "f": 0.14
+   }
+  },
   {
    "id": 1799658000881,
    "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
@@ -156,49 +199,6 @@
     "total": 260000,
     "err": 165,
     "f": 0.0
-   }
-  },
-  {
-   "id": 1800435600569,
-   "name_ko": "XMAS Spotlight",
-   "name_zh": "XMAS Spotlight",
-   "name_en": "XMAS Spotlight",
-   "status": "active",
-   "ends_at": 1800435600,
-   "total": 37343,
-   "created_at": "2026-12-31T12:03:59+00:00",
-   "updated_at": "2026-12-31T12:03:59+00:00",
-   "tiers": [
-    {
-     "pct": 5,
-     "rank": 1867
-    },
-    {
-     "pct": 10,
-     "rank": 3734
-    },
-    {
-     "pct": 25,
-     "rank": 9335
-    },
-    {
-     "pct": 50,
-     "rank": 18671
-    },
-    {
-     "pct": 75,
-     "rank": 28007
-    },
-    {
-     "pct": 100,
-     "rank": 37343
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 99000,
-    "err": 53,
-    "f": 0.13
    }
   },
   {
