@@ -1,6 +1,88 @@
 {
- "latest_update": "2027-01-01T19:10:06+00:00",
+ "latest_update": "2027-01-01T19:49:51+00:00",
  "events": [
+  {
+   "id": 1799658000881,
+   "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_zh": "LEGO Technic Lamborghini Revuelto Tour",
+   "name_en": "LEGO Technic Lamborghini Revuelto Tour",
+   "status": "active",
+   "ends_at": 1799658000,
+   "total": 73926,
+   "created_at": "2027-01-01T19:49:51+00:00",
+   "updated_at": "2027-01-01T19:49:51+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 7392
+    },
+    {
+     "pct": 30,
+     "rank": 22177
+    },
+    {
+     "pct": 50,
+     "rank": 36963
+    },
+    {
+     "pct": 75,
+     "rank": 55444
+    },
+    {
+     "pct": 100,
+     "rank": 73926
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 130000,
+    "err": 26,
+    "f": 0.31
+   }
+  },
+  {
+   "id": 1800435600569,
+   "name_ko": "XMAS Spotlight",
+   "name_zh": "XMAS Spotlight",
+   "name_en": "XMAS Spotlight",
+   "status": "active",
+   "ends_at": 1800435600,
+   "total": 43263,
+   "created_at": "2027-01-01T19:48:21+00:00",
+   "updated_at": "2027-01-01T19:48:21+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 2163
+    },
+    {
+     "pct": 10,
+     "rank": 4326
+    },
+    {
+     "pct": 25,
+     "rank": 10815
+    },
+    {
+     "pct": 50,
+     "rank": 21631
+    },
+    {
+     "pct": 75,
+     "rank": 32447
+    },
+    {
+     "pct": 100,
+     "rank": 43263
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 78000,
+    "err": 41,
+    "f": 0.19
+   }
+  },
   {
    "id": 1799226000790,
    "name_ko": "Overclock Showcase",
@@ -438,88 +520,6 @@
     "total": 120000,
     "err": 14,
     "f": 0.21
-   }
-  },
-  {
-   "id": 1800435600569,
-   "name_ko": "XMAS Spotlight",
-   "name_zh": "XMAS Spotlight",
-   "name_en": "XMAS Spotlight",
-   "status": "active",
-   "ends_at": 1800435600,
-   "total": 38588,
-   "created_at": "2026-12-31T18:06:54+00:00",
-   "updated_at": "2026-12-31T18:06:54+00:00",
-   "tiers": [
-    {
-     "pct": 5,
-     "rank": 1929
-    },
-    {
-     "pct": 10,
-     "rank": 3858
-    },
-    {
-     "pct": 25,
-     "rank": 9647
-    },
-    {
-     "pct": 50,
-     "rank": 19294
-    },
-    {
-     "pct": 75,
-     "rank": 28941
-    },
-    {
-     "pct": 100,
-     "rank": 38588
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 93000,
-    "err": 52,
-    "f": 0.14
-   }
-  },
-  {
-   "id": 1799658000881,
-   "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
-   "name_zh": "LEGO Technic Lamborghini Revuelto Tour",
-   "name_en": "LEGO Technic Lamborghini Revuelto Tour",
-   "status": "active",
-   "ends_at": 1799658000,
-   "total": 64729,
-   "created_at": "2026-12-31T18:04:57+00:00",
-   "updated_at": "2026-12-31T18:04:57+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 6472
-    },
-    {
-     "pct": 30,
-     "rank": 19418
-    },
-    {
-     "pct": 50,
-     "rank": 32364
-    },
-    {
-     "pct": 75,
-     "rank": 48546
-    },
-    {
-     "pct": 100,
-     "rank": 64729
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 170000,
-    "err": 33,
-    "f": 0.23
    }
   },
   {
