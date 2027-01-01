@@ -1,6 +1,113 @@
 {
- "latest_update": "2027-01-01T09:01:03+00:00",
+ "latest_update": "2027-01-01T12:56:12+00:00",
  "events": [
+  {
+   "id": 1799139600284,
+   "name_ko": "New Year",
+   "name_zh": "New Year",
+   "name_en": "New Year",
+   "status": "active",
+   "ends_at": 1799139600,
+   "total": 146260,
+   "created_at": "2027-01-01T12:56:12+00:00",
+   "updated_at": "2027-01-01T12:56:12+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 14626
+    },
+    {
+     "pct": 20,
+     "rank": 29252
+    },
+    {
+     "pct": 30,
+     "rank": 43878
+    },
+    {
+     "pct": 40,
+     "rank": 58504
+    },
+    {
+     "pct": 50,
+     "rank": 73130
+    },
+    {
+     "pct": 60,
+     "rank": 87756
+    },
+    {
+     "pct": 70,
+     "rank": 102382
+    },
+    {
+     "pct": 80,
+     "rank": 117008
+    },
+    {
+     "pct": 90,
+     "rank": 131634
+    },
+    {
+     "pct": 100,
+     "rank": 146260
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 250000,
+    "err": 34,
+    "f": 0.19
+   }
+  },
+  {
+   "id": 1799226000790,
+   "name_ko": "Overclock Showcase",
+   "name_zh": "Overclock Showcase",
+   "name_en": "Overclock Showcase",
+   "status": "active",
+   "ends_at": 1799226000,
+   "total": 353190,
+   "created_at": "2027-01-01T10:45:20+00:00",
+   "updated_at": "2027-01-01T10:45:20+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 3531
+    },
+    {
+     "pct": 10,
+     "rank": 35319
+    },
+    {
+     "pct": 20,
+     "rank": 70638
+    },
+    {
+     "pct": 40,
+     "rank": 141276
+    },
+    {
+     "pct": 60,
+     "rank": 211914
+    },
+    {
+     "pct": 80,
+     "rank": 282552
+    },
+    {
+     "pct": 100,
+     "rank": 353190
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 590000,
+    "few": true,
+    "err": 12,
+    "f": 0.0
+   }
+  },
   {
    "id": 1799312400510,
    "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
@@ -285,65 +392,6 @@
     "total": 170000,
     "err": 33,
     "f": 0.23
-   }
-  },
-  {
-   "id": 1799139600284,
-   "name_ko": "New Year",
-   "name_zh": "New Year",
-   "name_en": "New Year",
-   "status": "active",
-   "ends_at": 1799139600,
-   "total": 117648,
-   "created_at": "2026-12-31T14:40:56+00:00",
-   "updated_at": "2026-12-31T14:40:56+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 11764
-    },
-    {
-     "pct": 20,
-     "rank": 23529
-    },
-    {
-     "pct": 30,
-     "rank": 35294
-    },
-    {
-     "pct": 40,
-     "rank": 47059
-    },
-    {
-     "pct": 50,
-     "rank": 58824
-    },
-    {
-     "pct": 60,
-     "rank": 70588
-    },
-    {
-     "pct": 70,
-     "rank": 82353
-    },
-    {
-     "pct": 80,
-     "rank": 94118
-    },
-    {
-     "pct": 90,
-     "rank": 105883
-    },
-    {
-     "pct": 100,
-     "rank": 117648
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 260000,
-    "err": 165,
-    "f": 0.0
    }
   },
   {
