@@ -107,16 +107,21 @@ async function woke(log) {   // 껐다 켠 탭: 기기에 오래된 자료가 �
   w.end(); await P.close();
 }
 async function fore(log) {   // 예상 마감 줄: 진행 중이면 오차 40%까지 숫자, 넘으면 '표본 부족'만(2026-12-23 사용자 "오차가 40퍼 넘으면 그냥 숫자쓰지말고 표본부족")
-  const num = e => '예상 마감 약 12,345명 (±' + e + '%)', few = '⚠ 표본 부족', none = '예상 마감 ' + few, CASES = [['작은 오차', 12, 0, [num(12)]], ['비교 대회 적음', 12, 1, [num(12), few]], ['딱 40', 40, 0, [num(40)]], ['41', 41, 0, [none]], ['아주 큼', 165, 1, [none]], ['예상 없음', 0, 0, []]];
+  const num = e => '예상 마감 약 12,345명 (±' + e + '%)', few = '⚠ 표본 부족', none = '예상 마감 ' + few, CASES = [['작은 오차', 12, 0, [num(12)]], ['비교 대회 적음', 12, 1, [num(12) + ' ' + few]], ['딱 40', 40, 0, [num(40)]], ['41', 41, 0, [none]], ['아주 큼', 165, 1, [none]], ['예상 없음', 0, 0, []]];
   const fc = (err, few) => ({ total: 12345, err, f: 0.3, few: !!few }), end = o => Object.assign({ status: 'finished', ends_at: T - 300 * H, updated_at: iso(-300) }, o);
   const events = CASES.map(([n, err, few], i) => ev(i + 1, n, 1000, err ? { forecast: fc(err, few) } : {})).concat(ev(8, '끝난 컵 1', 10000, end({ forecast_last: fc(165) })), ev(9, '끝난 컵 2', 10000, end({ forecast: fc(165, 1) })));
-  const w = await site(events), P = await open(w), { p } = P, step = stepOf(log, P), seen = () => p.$$eval('#list article.event', a => a.map(e => [e.querySelector('h2').textContent, [...e.querySelectorAll('.fc, .fcfew')].map(x => x.textContent)]).sort());
+  const w = await site(events), P = await open(w), { p } = P, step = stepOf(log, P), seen = () => p.$$eval('#list article.event', a => a.map(e => [e.querySelector('h2').textContent, [...e.querySelectorAll('.fc')].map(x => x.textContent)]).sort());
   await step('켜 둔 화면에서 끝 시각이 지나면 새 자료 없이도 지난 대회로 옮겨짐(기다릴 때·돌아올 때)', async () => {
     if (!await cards(p, CASES.length)) return '목록이 안 나옴';   // 그려지기 전에 세면 0개(2027-01-01 한 번 걸림)
     const n = () => p.evaluate(() => [document.querySelectorAll('#list article.event').length, state.events.filter(live).length]), a = await n(), wait1 = await p.evaluate(async () => { const e = state.events.filter(live)[0], was = e.ends_at, real = window.setTimeout; let ms = 0; e.ends_at = Date.now() / 1000 + 60; window.setTimeout = (f, t) => { ms = t; return real(f, 1e6); }; watchEnds(); window.setTimeout = real; const ok = ms > 5e4 && ms < 62e3; e.ends_at = Date.now() / 1000 - 1; document.dispatchEvent(new Event('visibilitychange')); await new Promise(z => real(z, 100)); window.__back = () => { e.ends_at = was; render(); }; return ok; }), b = await n();
     await p.evaluate(() => __back()); eq([wait1, b[0], b[1], (await n())[0]], [true, a[0] - 1, a[1] - 1, a[0]], '[끝나는 때에 맞춰 기다림, 카드, 진행 중, 되돌린 카드]');
   });
   await step('그래프 색: 구간 10개까지 모두 다름', async () => eq(await p.evaluate(() => [PALETTE.length >= 10, new Set(PALETTE).size === PALETTE.length]), [true, true], '[열 개, 모두 다름]'));
+  await step('예상 마감: 표본 부족이 붙어도 표가 옆 카드와 같은 높이에서 시작(폰과 PC)', async () => {
+    if (!await cards(p, CASES.length)) return '카드가 안 나옴'; const was = p.viewportSize(), out = [];
+    for (const width of [412, 1280]) { await p.setViewportSize({ width, height: 800 }); out.push(await p.evaluate(() => { const A = [...document.querySelectorAll('#list article.event')].filter(e => e.querySelector('.fc') && /종료 예정/.test(e.textContent)), F = A.map(e => e.querySelector('.fc')).find(e => e.querySelector('.fcx')), t = F.childNodes[2], old = t.data; t.data = '590,000명'; const r = [new Set(A.map(e => Math.round(e.querySelector('.ladder').getBoundingClientRect().top - e.getBoundingClientRect().top))).size, /표본 부족/.test(F.innerText)]; t.data = old; return r; })); }
+    await p.setViewportSize(was); eq(out, [[1, true], [1, true]], '[표 시작 높이 가짓수, 표본 부족이 보임]');
+  });
   await step('예상 마감·종료 시각: 폰(412)에서 끝까지 보이고 여섯 자리도 한 줄', async () => {
     if (!await cards(p, CASES.length)) return '카드가 안 나옴'; const was = p.viewportSize(), out = [];
     for (const width of [412]) { await p.setViewportSize({ width, height: 800 }); out.push(await p.evaluate(() => { const E = [...document.querySelectorAll('#list .fc')], L = E.concat(...document.querySelectorAll('#list .ends')), old = E[0].textContent; E[0].textContent = '예상 마감 약 390,000명 (±13%)'; const cut = L.filter(e => e.scrollWidth > e.clientWidth + 1).length, lines = Math.round(E[0].offsetHeight / parseFloat(getComputedStyle(E[0]).fontSize) / 1.5); E[0].textContent = old; return [L.length > 5, cut, lines === 1].join(); })); }
