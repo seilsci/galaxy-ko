@@ -7,7 +7,7 @@ const DIR = path.resolve(process.argv.slice(2).find(a => !/^[\d,]+$/.test(a)) ||
 
 // 지금 자료로 화면 하나를 열어 카드·그래프·창을 눌러 보는 묶음
 const screen = (name, query) => async log => {
-  const W = await web(DIR), P = await openPage({}, { url: W.url, query, width: 390, height: 844, quick: true }), { p } = P, step = stepOf(log, P), cards = () => p.$$eval('#list article.event', a => a.length), shot = k => process.env.SHOT && p.screenshot({ path: process.env.SHOT + '-' + k + '.png' });
+  const W = await web(DIR), P = await openPage({}, { url: W.url, query, width: 412, height: 844, quick: true }), { p } = P, step = stepOf(log, P), cards = () => p.$$eval('#list article.event', a => a.length), shot = k => process.env.SHOT && p.screenshot({ path: process.env.SHOT + '-' + k + '.png' });
   await step(name + ': 진행 중·지난 대회 카드', async () => { if (!await P.idle()) return '안 멎음'; const now = await cards(); if (!query) await shot('list'); await p.click('[data-tab="finished"]'); const past = await cards(); await p.click('[data-tab="active"]'); eq([now > 0, past > 0], [true, true], '[진행 중 ' + now + ', 지난 대회 ' + past + ']'); });
   await step(name + ': 그래프 창이 열리고 편집 칸은 ' + (query ? '보임' : '숨김'), async () => { if (!await trends(p)) return '그래프 단추가 없음(기록 2개 이상인 카드가 없음?)'; await p.click('#list button.trend'); await P.idle(); await shot(query ? 'edit' : 'trend'); eq([await p.isVisible('#tm'), await p.isVisible('#ed')], [true, !!query], '[창, 편집 칸]'); await p.click('#tm-close'); eq(await p.isVisible('#tm'), false, '닫은 뒤'); });
   await step(name + ': 화면 오류 상자 없음', async () => eq(await p.$('#scrErr'), null, '상자'));

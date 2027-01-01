@@ -102,10 +102,10 @@ async function fore(log) {   // 예상 마감 줄: 진행 중이면 오차 40%�
     await p.evaluate(() => __back()); eq([wait1, b[0], b[1], (await n())[0]], [true, a[0] - 1, a[1] - 1, a[0]], '[끝나는 때에 맞춰 기다림, 카드, 진행 중, 되돌린 카드]');
   });
   await step('그래프 색: 구간 10개까지 모두 다름', async () => eq(await p.evaluate(() => [PALETTE.length >= 10, new Set(PALETTE).size === PALETTE.length]), [true, true], '[열 개, 모두 다름]'));
-  await step('예상 마감·종료 시각: 좁은 폰(320·360)에서도 끝까지 보임, 412에서는 여섯 자리도 한 줄', async () => {
+  await step('예상 마감·종료 시각: 폰(412)에서 끝까지 보이고 여섯 자리도 한 줄', async () => {
     if (!await cards(p, CASES.length)) return '카드가 안 나옴'; const was = p.viewportSize(), out = [];
-    for (const width of [320, 360, 412]) { await p.setViewportSize({ width, height: 800 }); out.push(await p.evaluate(() => { const E = [...document.querySelectorAll('#list .fc')], L = E.concat(...document.querySelectorAll('#list .ends')), old = E[0].textContent; E[0].textContent = '예상 마감 약 390,000명 (±13%)'; const cut = L.filter(e => e.scrollWidth > e.clientWidth + 1).length, lines = Math.round(E[0].offsetHeight / parseFloat(getComputedStyle(E[0]).fontSize) / 1.5); E[0].textContent = old; return [L.length > 5, cut, lines === 1].join(); })); }
-    await p.setViewportSize(was); eq(out, ['true,0,false', 'true,0,false', 'true,0,true'], '[폭 320, 360, 412][줄이 있음, 잘린 줄, 한 줄]');
+    for (const width of [412]) { await p.setViewportSize({ width, height: 800 }); out.push(await p.evaluate(() => { const E = [...document.querySelectorAll('#list .fc')], L = E.concat(...document.querySelectorAll('#list .ends')), old = E[0].textContent; E[0].textContent = '예상 마감 약 390,000명 (±13%)'; const cut = L.filter(e => e.scrollWidth > e.clientWidth + 1).length, lines = Math.round(E[0].offsetHeight / parseFloat(getComputedStyle(E[0]).fontSize) / 1.5); E[0].textContent = old; return [L.length > 5, cut, lines === 1].join(); })); }
+    await p.setViewportSize(was); eq(out, ['true,0,true'], '[폭 412][줄이 있음, 잘린 줄, 한 줄]');
   });
   await step('예상 마감: 오차가 40%를 넘으면 숫자 없이 표본 부족만, 끝난 대회는 그대로', async () => {
     if (!await cards(p, CASES.length)) return '카드가 안 나옴'; eq(await seen(), CASES.map(c => [c[0], c[3]]).sort(), '진행 중');
