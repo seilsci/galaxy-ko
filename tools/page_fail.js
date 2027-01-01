@@ -112,6 +112,7 @@ async function fore(log) {   // 예상 마감 줄: 진행 중이면 오차 40%�
   const events = CASES.map(([n, err, few], i) => ev(i + 1, n, 1000, err ? { forecast: fc(err, few) } : {})).concat(ev(8, '끝난 컵 1', 10000, end({ forecast_last: fc(165) })), ev(9, '끝난 컵 2', 10000, end({ forecast: fc(165, 1) })));
   const w = await site(events), P = await open(w), { p } = P, step = stepOf(log, P), seen = () => p.$$eval('#list article.event', a => a.map(e => [e.querySelector('h2').textContent, [...e.querySelectorAll('.fc, .fcfew')].map(x => x.textContent)]).sort());
   await step('켜 둔 화면에서 끝 시각이 지나면 새 자료 없이도 지난 대회로 옮겨짐(기다릴 때·돌아올 때)', async () => {
+    if (!await cards(p, CASES.length)) return '목록이 안 나옴';   // 그려지기 전에 세면 0개(2027-01-01 한 번 걸림)
     const n = () => p.evaluate(() => [document.querySelectorAll('#list article.event').length, state.events.filter(live).length]), a = await n(), wait1 = await p.evaluate(async () => { const e = state.events.filter(live)[0], was = e.ends_at, real = window.setTimeout; let ms = 0; e.ends_at = Date.now() / 1000 + 60; window.setTimeout = (f, t) => { ms = t; return real(f, 1e6); }; watchEnds(); window.setTimeout = real; const ok = ms > 5e4 && ms < 62e3; e.ends_at = Date.now() / 1000 - 1; document.dispatchEvent(new Event('visibilitychange')); await new Promise(z => real(z, 100)); window.__back = () => { e.ends_at = was; render(); }; return ok; }), b = await n();
     await p.evaluate(() => __back()); eq([wait1, b[0], b[1], (await n())[0]], [true, a[0] - 1, a[1] - 1, a[0]], '[끝나는 때에 맞춰 기다림, 카드, 진행 중, 되돌린 카드]');
   });
