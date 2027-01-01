@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script>/*@common err,try,ver,num — 공통 화면 코드(원본 household-ledger tools/pages/common.js). 여기서 고치지 않음: page_ver.py·build.py가 채움 */
+<meta charset="utf-8"><script>/*@common err,try,again,ver,num — 공통 화면 코드(원본 household-ledger tools/pages/common.js). 여기서 고치지 않음: page_ver.py·build.py가 채움 */
 /* 화면 오류 상자: 화면 코드가 고장 났거나 화면 파일을 못 받았을 때만 맨 위에 원인을 보여 줌 */window.addEventListener("error",function(ev){var g=ev.target,f=g&&g.tagName==="SCRIPT"&&!g.onerror&&g.src.indexOf(location.origin+"/")===0?g.src.split("?")[0].split("/").pop():"",m=f||String(ev.message||"");if(!m||m==="Script error.")return;var t=f?"화면 파일을 못 받았어요: "+f:"화면 오류: "+m+(ev.lineno?" (줄 "+ev.lineno+")":"");function show(){if(document.getElementById("scrErr"))return;var d=document.createElement("div");d.id="scrErr";d.style.cssText="position:relative;z-index:99999;font:13px/1.5 sans-serif;padding:10px 14px;margin:8px;border-radius:10px;background:#fde8e8;color:#b42318;word-break:break-all";d.appendChild(document.createTextNode(t));d.appendChild(document.createElement("br"));d.appendChild(document.createTextNode((f?"새로고침해 보고, 그래도 같으면 ":"")+"이 글을 캡처해서 보내 주세요."));document.body.insertBefore(d,document.body.firstChild);}if(document.body)show();else document.addEventListener("DOMContentLoaded",show);},true);
 function pgTry(job,max,stop){var i=0;function one(){i++;return job(i).catch(function(e){if(i>=(max||3)||stop&&stop(e))throw e;return new Promise(function(z){setTimeout(z,1500);}).then(one);});}return one();}
+function pgWait(ms,job){ms=pgWait.max||ms;var c=new AbortController(),t=setTimeout(function(){c.abort();},ms);
+  return job(c.signal).then(function(v){clearTimeout(t);return v;},function(e){clearTimeout(t);throw c.signal.aborted?new Error(ms/1000+'초 동안 답이 없음'):e;});}
+function pgAgain(key,go){var L=pgAgain.L,x=L[key]||(L[key]={n:0});clearTimeout(x.t);x.go=go;if(!go){x.n=0;return;}x.t=setTimeout(function(){pgAgain.run(key);},Math.min(6e4,5e3*Math.pow(2,x.n++)));}
+pgAgain.L={};pgAgain.run=function(key){var x=pgAgain.L[key],go=x.go;if(!go||document.visibilityState==='hidden')return;clearTimeout(x.t);x.go=null;go();};
+pgAgain.all=function(){Object.keys(pgAgain.L).forEach(pgAgain.run);};addEventListener('online',pgAgain.all);document.addEventListener('visibilitychange',pgAgain.all);
+function pgKeep(k,t){try{localStorage.setItem(k,t);}catch(e){try{localStorage.removeItem(k);localStorage.setItem(k,t);}catch(z){}}}
 function pgTyping(){var a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));}   // 칸에 적는 중(쪽마다의 busy에 넣음)
 function pgSoon(busy,go){if(pgSoon.w)return;var t=function(){if(busy&&busy())return;clearInterval(pgSoon.w);go();};pgSoon.w=setInterval(t,1500);t();}
 function pgFresh(){var u=[location.href];document.querySelectorAll('script[src],link[rel=stylesheet]').forEach(function(e){var s=e.src||e.href;if(s&&s.indexOf(location.origin)===0)u.push(s);});
@@ -12,7 +18,7 @@ function pgVer(o){if(location.protocol==='file:'||!/^[0-9a-f]{8}$/.test(o.ver)||
   fetch((o.file||'version.txt')+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){t=String(t||'').trim();
     if(!/^[0-9a-f]{8}$/.test(t)||t===o.ver)return;
     try{if(sessionStorage.getItem(o.key)===t)return;sessionStorage.setItem(o.key,t);}catch(e){return;}
-    if(o.before)o.before();pgSoon(o.busy,pgFresh);}).catch(function(){});}
+    if(o.before)o.before();pgSoon(o.busy,pgFresh);}).catch(function(){pgVer.t=0;});}   // 못 물었으면 다음에 바로 다시
 function pgNum(n){n=+n;return Number.isInteger(n)?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','):n.toLocaleString()}
 /*@common-end*/</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,12 +30,8 @@ function pgNum(n){n=+n;return Number.isInteger(n)?String(n).replace(/\B(?=(\d{3}
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <script>/* 데이터·기록을 페이지 받자마자 같이 요청(차례로 기다리지 않음).
    gkGet(2026-12-14): 연결 끊김·서버 오류(5xx)면 1.5초 뒤 두 번 더(공통 pgTry), 없는 파일 404는 바로 실패. 글자 그대로 돌려줌 */
-var gkWait = 10000;   // 한 번에 기다리는 시간. 폰이 막 깨어나면 끊긴 통신에 매달려 답이 영영 안 올 수 있어, 넘으면 끊고 다시 시도
-function gkOnce(u) {   // 한 번 받기(다 받을 때까지 gkWait 안에)
-  const c = new AbortController(), t = setTimeout(() => c.abort(), gkWait);
-  return fetch(u, { cache: "no-store", signal: c.signal }).then(r => { if (!r.ok) { const e = new Error(u + " " + r.status); e.st = r.status; throw e; } return r.text(); }).finally(() => clearTimeout(t));
-}
-function gkGet(u) { return pgTry(() => gkOnce(u), 3, e => e.st && e.st < 500); }
+function gkOnce(u, signal) { return fetch(u, { cache: "no-store", signal }).then(r => { if (!r.ok) { const e = new Error(u + " " + r.status); e.st = r.status; throw e; } return r.text(); }); }
+function gkGet(u) { return pgTry(() => pgWait(1e4, sg => gkOnce(u, sg)), 3, e => e.st && e.st < 500); }   // 한 번에 10초까지(공통 pgWait)
 /* 과거 기록(hist_old.json)은 기기에 저장본이 없을 때(처음 보는 기기)만 미리 같이 요청 — hist_live.json이 와야 알 수 있는 지문을 기다리느라 한 박자 늦던 것을 없앰(화면 코드가 지문을 확인하고, 다르면 지문 붙은 주소로 다시 받음) */
 var gkOld = null;
 try { if (!(localStorage.getItem("gk_old_v") && localStorage.getItem("gk_old"))) gkOld = gkGet("hist_old.json").catch(function () { return null; }); } catch (e) {}
@@ -818,8 +820,7 @@ let loadedAt = 0;
 // 기기 저장: 지난번 받은 data.json·hist_live.json·hist_old.json 글자 그대로(gk_data·gk_live·gk_old, 옛 gk_hist는 지움). 열면 이것으로 바로 그리고, 새로 받은 게 다를 때만 다시 그림
 try { localStorage.removeItem("gk_hist"); } catch (e) {}
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-             // 저장 공간이 꽉 차면 옛것을 지운 자리에 다시 넣고, 그래도 안 되면 비워 둠(옛것이 남으면 열 때마다 몇 주 전 자료가 먼저 나옴, 2027-01-01)
-             set(k, v) { try { localStorage.setItem(k, v); } catch (e) { try { localStorage.removeItem(k); localStorage.setItem(k, v); } catch (z) {} } } };
+             set: pgKeep };                        // 공통: 저장이 꽉 차면 옛것을 남기지 않음
 let curD = null, curH = null;                      // 지금 화면에 쓴 자료(data 글자, 기록 지문)
 // 기록 = hist_live.json(진행 중·최근 끝난 대회, 매번 받음) + hist_old.json(과거 대회, 지문이 같으면 기기 저장본 그대로 = 다시 안 받음)
 function sha10(t) {                                // crawl.py의 지문(sha1 앞 10자리)과 같은 값
@@ -873,12 +874,10 @@ let curHObj = null;
 // 목록 위의 자료 시각. 새로 받는 동안이면(busy) 보이는 것이 지난 자료임을 알림
 function showUpdated(busy) { document.getElementById("updated").textContent = (busy ? "새로 받는 중 " : "데이터 기준 ") + kstFull(state.latest); }
 const isFresh = () => Date.now() - loadedAt < 5 * 60 * 1000;   // 마지막으로 받은 지 5분이 안 됐는지
-let againTimer = 0;
-// 보던 화면이 있는데 못 받았을 때: 5초 뒤 다시(보고 있는 동안만 — 가려져 있으면 refreshIfStale이 넘기고, 돌아올 때 다시 불림). 새 판 확인도 같이 실패했을 테니 다시
+// 보던 화면이 있는데 못 받았을 때: 알리고 받을 때까지 저절로 다시(공통 pgAgain)
 function loadAgain() {
   if (isFresh()) { showUpdated(false); return; }
-  showUpdated(true); clearTimeout(againTimer);
-  againTimer = setTimeout(() => { pgVer.t = 0; refreshIfStale(); }, 5000);
+  showUpdated(true); pgAgain("data", refreshIfStale);
 }
 function loadAll(first) {                          // 데이터·기록을 새로 받아 그림(처음 열 때, 오래 켜 둔 화면을 다시 볼 때)
   const pre = first && window.__GK;
@@ -901,7 +900,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
         if (h && h.live && h !== curHObj) LS.set("gk_live", h.live);
         if (h) curHObj = h;
         applyData(dText, h || curHObj);
-        clearTimeout(slow); showUpdated(false);
+        clearTimeout(slow); showUpdated(false); pgAgain("data");
       });
     })
     .catch(e => {
@@ -917,7 +916,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 }
 // 새 판 확인(2026-12-14) = 공통 pgVer(맨 위 @common): 옆의 version.txt가 이 파일의 판(PB, tools/pages/page_ver.py가 넣음)과 다르면 옛 파일(폰이 복원한 탭·브라우저 캐시)이므로
 // 한 번만 새로 받아 새로고침. 쓰는 중(그래프 창이 열림·입력 칸에 씀)이면 끝난 뒤 바로(2026-12-19 사용자 "가계부에 했던거"). index.html을 고친 뒤 page_ver.py
-var PB='61640ed8';
+var PB='3222d035';
 function verCheck() { pgVer({ ver: PB, key: "gkBuild", busy: inUse }); }
 function inUse() { return !document.getElementById("tm").hidden || pgTyping(); }   // 그래프 창(편집 패널 포함)이 열렸거나 입력 칸에 쓰는 중
 // 탭으로 돌아오거나 창을 다시 볼 때 5분 넘게 지났으면 다시 받음(뒤로 가기로 복원된 화면은 바로 다시 받음). 그래프 창이 열려 있으면
@@ -934,7 +933,6 @@ function refreshIfStale() {
 document.addEventListener("visibilitychange", refreshIfStale);
 window.addEventListener("pageshow", e => { if (e.persisted) { loadedAt = 0; pgVer.t = 0; refreshIfStale(); } });
 window.addEventListener("focus", refreshIfStale);
-window.addEventListener("online", refreshIfStale);   // 끊겼던 통신이 돌아오면 바로
 loadAll(true);
 verCheck();
 </script>

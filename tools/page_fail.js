@@ -98,7 +98,7 @@ async function woke(log) {   // 껐다 켠 탭: 기기에 오래된 자료가 �
   for (const how of ['끊김', '답 없이 매달림']) await step('껐다 켠 탭: 통신이 ' + how + ' → 새로 받는 중이라고 알리고, 돌아오면 누르지 않아도 새 자료', async () => {
     w.bad = {}; w.put('data.json', stale); await p.reload(); if (!await cards(p, 2)) return '처음 화면이 안 나옴'; await P.idle(); eq(/^데이터 기준/.test(await up()), true, '평소 글'); w.put('data.json', fresh);
     const stuck = []; if (how === '끊김') w.bad = { 'data.json': 0 }; else await p.route('**/data.json', r => { stuck.push(r); });
-    await p.evaluate(() => { gkWait = 400; loadedAt = 0; document.dispatchEvent(new Event('visibilitychange')); }); if (!await says('^새로 받는 중')) return '알리지 않음: ' + await up(); eq((await names(p)).length, 2, '그동안은 보던 목록');
+    await p.evaluate(() => { pgWait.max = 400; loadedAt = 0; document.dispatchEvent(new Event('visibilitychange')); }); if (!await says('^새로 받는 중')) return '알리지 않음: ' + await up(); eq((await names(p)).length, 2, '그동안은 보던 목록');
     await p.waitForTimeout(3500); w.bad = {}; await p.unroute('**/data.json'); if (!await wait(p, () => document.querySelectorAll('#list article.event').length === 3, null, 12000)) return '통신이 돌아와도 옛 자료: ' + await up(); eq(/^데이터 기준/.test(await up()), true, '받은 뒤 글');
   });
   await step('기기 저장이 꽉 차 새 자료를 못 넣으면 오래된 자료를 남기지 않음', async () => {
