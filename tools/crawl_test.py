@@ -277,6 +277,45 @@ def rules():
     w.eq([w.f["data.json"], w.f["history.json"]], [json.dumps(w.d, ensure_ascii=False, indent=1) + "\n", json.dumps(w.h, ensure_ascii=False, separators=(",", ":")) + "\n"], "파일 모양(커밋에 바뀐 줄만 남게 — 카드는 한 칸 들여쓰기, 기록은 붙여서, 한글 그대로)")
     w.done("두 출처의 같은 대회 묶기")
 
+    w = World(same_events=[{"global": "Cup", "zh": "가짜 중국 이름"}])      # 원본이 멈춘 뒤 같은 이름의 다음 회차가 열림(2026-12-31)
+    w.post(0, "Cup", 800, 10).post(1, "Cup", 1000, 10).at(1, [row]).post(1000, "Cup", 50, 1100).at(1000)
+    w.eq(sorted(w.cards()), [("Cup", "active", 50), ("Cup", "finished", 1000)], "지난 회차는 지난 카드에 그대로"); w.eq([len(v) for _, v in sorted(w.h["events"].items(), key=lambda k: -len(k[1])) if v][-1], 1, "새 회차 기록에 옛 점이 안 붙음")
+    w.done("같은 이름의 다음 회차가 열려도 지난 회차 기록이 안 옮겨 감")
+
+    w = World()
+    w.post(0, "Cup", 1000, 200).post(1, "Cup", 1100, 200).post(2, "Cup", 700, 200).at(2)
+    w.put("bad_points", [{"id": w.d["events"][0]["id"], "ts": T0 + 2 * 3600}]); w.at(3); w.eq(w.cards(), [("Cup", "active", 1100)], "카드"); w.eq(w.totals("Cup"), [1000, 1100], "기록")
+    w.done("마지막 점을 지우면 카드도 그 앞 값으로")
+
+    w = World()
+    w.post(0, "Cup", 1000, 48).post(20, "Cup", 3000, 48).post(40, "Cup", 5000, 48).at(41).post(300, "Cup", 4200, 48).at(300); w.eq(w.cards(), [("Cup", "finished", 5000)], "카드"); w.eq(w.totals("Cup"), [1000, 3000, 5000], "기록")
+    w.done("끝난 지 한참 뒤에 온 옛 숫자는 안 받음")
+
+    w = World()
+    w.post(0, "Cup", 3000, 72).post(20, "Cup", 5000, 72).at(21).post(24, "Cup", 5200, 48).at(24); w.eq(w.cards(), [("Cup", "active", 5200)], "카드"); w.eq(w.d["events"][0]["ends_at"], T0 + 48 * 3600, "종료 시각"); w.at(25); w.eq(w.cards(), [("Cup", "active", 5200)], "한 번 더")
+    w.done("종료 시각이 앞당겨지면 새 시각과 새 숫자로")
+
+    w = World()      # 새 회차 글이 먼저 오고, 지난 회차 글이 그 뒤에 한 번 더 고쳐짐
+    w.post(0, "Cup", 3000, 30).post(20, "Cup", 5000, 30).at(21).post(31, "Cup", 50, 198).at(31).post(32, "Cup", 5100, 30).at(32); w.eq(sorted(w.cards()), [("Cup", "active", 50), ("Cup", "finished", 5100)], "카드 둘 그대로")
+    w.done("새 회차가 지난 회차에 합쳐지지 않음")
+
+    w = World()
+    w.post(0, "Cup", 4000, 60).at(0).post(5, "Cup", 4200, 72).at(5).post(10, "Cup", 4400, 48).at(10); w.eq(w.cards(), [("Cup", "active", 4400)], "두 번 바뀜"); w.eq(w.totals("Cup"), [4000, 4200, 4400], "이어진 기록"); w.at(11); w.eq(w.cards(), [("Cup", "active", 4400)], "한 번 더")
+    w.done("종료 시각이 여러 번 바뀌어도 한 카드")
+
+    w = World()      # 새 회차가 빨리 커진 뒤 지난 회차 글이 고쳐지고, 그다음 새 회차가 지난 인원에 가까워짐
+    w.post(0, "Cup", 4000, 48).post(40, "Cup", 5000, 48).at(41).post(50, "Cup", 2000, 198).at(50).post(70, "Cup", 4800, 198).at(70).post(71, "Cup", 5050, 48).at(71).post(73, "Cup", 4950, 198).at(73); w.eq(len(w.cards()), 2, "카드 둘")
+    w.done("빨리 큰 새 회차도 지난 회차에 안 합쳐짐")
+
+    w = World()
+    for h, n in ((0, 3000), (20, 5000)): w.post(h, "Cup", n, 48)
+    w.at(21).post(60, "Cup", 4200, 48).at(60); w.eq(w.totals("Cup"), [3000, 5000], "끝난 뒤의 적은 값"); w.post(62, "Cup", 5100, 48).at(62); w.eq(w.cards(), [("Cup", "finished", 5100)], "끝난 뒤의 더 큰 값은 최종")
+    w.done("끝난 뒤 48시간 안이어도 적은 값은 안 받음")
+
+    w = World(); w.post(0, "Cup", 5000, 48).at(0); w.put("end_overrides", [{"id": w.d["events"][0]["id"], "ends_at": T0 + 120 * 3600}])
+    for h, n in ((97, 7200), (110, 8000)): w.post(h, "Cup", n, 48).at(h)
+    w.eq(w.cards(), [("Cup", "active", 8000)], "카드"); w.done("종료를 사흘 늦춘 대회의 글은 계속 받음")
+
     w = World()
     up = {"embeds": [{"title": "Cup", "description": f"TOP 10% → Rank 101\nPlayers: 1,005\nEnds <t:{T0 + 36000}:R>"}]}
     w.post(0, "Cup", 1005, 10, **up).at(0).post(1, "Cup", 1005, 10, **up).at(1); w.eq(w.totals("Cup"), [1005], "기록")

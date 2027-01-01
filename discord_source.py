@@ -129,10 +129,26 @@ def with_100(tiers, total):
     return tiers
 
 
-def build_events(messages, now_ts, translate):
+LATE_MAX = 48 * 3600      # 끝난 지 이보다 늦게 온 글은 안 받음(초). 바로 뒤의 마지막 값은 받음
+
+
+def keep_posts(items, end, top):
+    """한 대회의 글(시각 차례)에서 끝난 뒤에 온 옛 숫자를 뺀다: 48시간이 넘었거나, 그 안이어도 이미 본 인원(top = 저장된 인원)보다 적은 것.
+    그런 글이 최종 인원을 덮었음(Miura: 두 달 뒤 28,106명, 2026-12-31 Duet). end = 글의 종료와 사람이 정한 종료 가운데 늦은 쪽."""
+    out = []
+    for p in items:
+        if end and p["ts"] > end and (p["ts"] > end + LATE_MAX or (p["total"] or 0) < top):
+            continue
+        top = max(top, p["total"] or 0)
+        out.append(p)
+    return out
+
+
+def build_events(messages, now_ts, translate, ends=None, totals=None):
     """글 목록 → (이벤트 목록, 시점별 기록 목록). 같은 (제목, 종료 시각)은 한 대회로 묶는다.
 
-    translate(영어 이름) → 한국어 이름. 기록 목록은 시간 순서의 점 dict({id, total, tiers, updated_at}, add_snapshot에 그대로 넣음)들이다.
+    translate(영어 이름) → 한국어 이름. ends = 사람이 정한 종료 시각 {id: 초}, totals = 저장된 인원 {id: 명}(끝난 뒤에 온 글을 가릴 때 봄).
+    기록 목록은 시간 순서의 점 dict({id, total, tiers, updated_at}, add_snapshot에 그대로 넣음)들이다.
     """
     parsed = []
     for msg in messages:
@@ -146,7 +162,12 @@ def build_events(messages, now_ts, translate):
         groups.setdefault(key, []).append(p)
     events, snaps = [], []
     for (title, end), items in groups.items():
-        eid = event_id(title, end)
+        eid, got = event_id(title, end), len(items)
+        items = keep_posts(items, max(end or 0, (ends or {}).get(eid) or 0), (totals or {}).get(eid) or 0)
+        if len(items) < got:
+            print(f"[늦은 글] {title}: 끝난 뒤에 온 옛 숫자 {got - len(items)}개 안 받음")
+        if not items:
+            continue
         last = items[-1]
         total = next((p["total"] for p in reversed(items) if p["total"]), None)
         events.append({
