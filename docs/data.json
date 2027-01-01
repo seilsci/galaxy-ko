@@ -1,6 +1,108 @@
 {
- "latest_update": "2027-01-01T19:49:51+00:00",
+ "latest_update": "2027-01-01T21:04:51+00:00",
  "events": [
+  {
+   "id": 1799312400510,
+   "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_zh": "Teenage Mutant Ninja Turtles Spotlight",
+   "name_en": "Teenage Mutant Ninja Turtles Spotlight",
+   "status": "active",
+   "ends_at": 1799312400,
+   "total": 27035,
+   "created_at": "2027-01-01T21:04:51+00:00",
+   "updated_at": "2027-01-01T21:04:51+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 1351
+    },
+    {
+     "pct": 10,
+     "rank": 2703
+    },
+    {
+     "pct": 25,
+     "rank": 6758
+    },
+    {
+     "pct": 50,
+     "rank": 13517
+    },
+    {
+     "pct": 75,
+     "rank": 20276
+    },
+    {
+     "pct": 100,
+     "rank": 27035
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 42000,
+    "err": 19,
+    "f": 0.65
+   }
+  },
+  {
+   "id": 1799020800733,
+   "name_ko": "Weekly Competition",
+   "name_zh": "Weekly Competition",
+   "name_en": "Weekly Competition",
+   "status": "active",
+   "ends_at": 1799020800,
+   "total": 104071,
+   "created_at": "2027-01-01T21:02:57+00:00",
+   "updated_at": "2027-01-01T21:02:57+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 10407
+    },
+    {
+     "pct": 20,
+     "rank": 20814
+    },
+    {
+     "pct": 30,
+     "rank": 31221
+    },
+    {
+     "pct": 40,
+     "rank": 41628
+    },
+    {
+     "pct": 50,
+     "rank": 52035
+    },
+    {
+     "pct": 60,
+     "rank": 62442
+    },
+    {
+     "pct": 70,
+     "rank": 72849
+    },
+    {
+     "pct": 80,
+     "rank": 83256
+    },
+    {
+     "pct": 90,
+     "rank": 93663
+    },
+    {
+     "pct": 100,
+     "rank": 104071
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 120000,
+    "err": 12,
+    "f": 0.48
+   }
+  },
   {
    "id": 1799658000881,
    "name_ko": "LEGO Technic Lamborghini Revuelto Tour",
@@ -319,49 +421,6 @@
    }
   },
   {
-   "id": 1799312400510,
-   "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
-   "name_zh": "Teenage Mutant Ninja Turtles Spotlight",
-   "name_en": "Teenage Mutant Ninja Turtles Spotlight",
-   "status": "active",
-   "ends_at": 1799312400,
-   "total": 26056,
-   "created_at": "2027-01-01T09:01:03+00:00",
-   "updated_at": "2027-01-01T09:01:03+00:00",
-   "tiers": [
-    {
-     "pct": 5,
-     "rank": 1302
-    },
-    {
-     "pct": 10,
-     "rank": 2605
-    },
-    {
-     "pct": 25,
-     "rank": 6514
-    },
-    {
-     "pct": 50,
-     "rank": 13028
-    },
-    {
-     "pct": 75,
-     "rank": 19542
-    },
-    {
-     "pct": 100,
-     "rank": 26056
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 41000,
-    "err": 21,
-    "f": 0.62
-   }
-  },
-  {
    "id": 1798794000700,
    "name_ko": "Porsche Panamera Turbo S Special Event",
    "name_zh": "Porsche Panamera Turbo S Special Event",
@@ -461,65 +520,6 @@
     "err": 4,
     "f": 0.98,
     "total": 84100
-   }
-  },
-  {
-   "id": 1799020800733,
-   "name_ko": "Weekly Competition",
-   "name_zh": "Weekly Competition",
-   "name_en": "Weekly Competition",
-   "status": "active",
-   "ends_at": 1799020800,
-   "total": 91688,
-   "created_at": "2026-12-31T18:50:54+00:00",
-   "updated_at": "2026-12-31T18:50:54+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 9168
-    },
-    {
-     "pct": 20,
-     "rank": 18337
-    },
-    {
-     "pct": 30,
-     "rank": 27506
-    },
-    {
-     "pct": 40,
-     "rank": 36675
-    },
-    {
-     "pct": 50,
-     "rank": 45844
-    },
-    {
-     "pct": 60,
-     "rank": 55012
-    },
-    {
-     "pct": 70,
-     "rank": 64181
-    },
-    {
-     "pct": 80,
-     "rank": 73350
-    },
-    {
-     "pct": 90,
-     "rank": 82519
-    },
-    {
-     "pct": 100,
-     "rank": 91688
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 120000,
-    "err": 14,
-    "f": 0.21
    }
   },
   {
