@@ -1,6 +1,49 @@
 {
- "latest_update": "2026-12-31T21:34:57+00:00",
+ "latest_update": "2027-01-01T02:21:24+00:00",
  "events": [
+  {
+   "id": 1798794000700,
+   "name_ko": "Porsche Panamera Turbo S Special Event",
+   "name_zh": "Porsche Panamera Turbo S Special Event",
+   "name_en": "Porsche Panamera Turbo S Special Event",
+   "status": "active",
+   "ends_at": 1798794000,
+   "total": 27399,
+   "created_at": "2027-01-01T02:21:24+00:00",
+   "updated_at": "2027-01-01T02:21:24+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 1369
+    },
+    {
+     "pct": 10,
+     "rank": 2739
+    },
+    {
+     "pct": 25,
+     "rank": 6849
+    },
+    {
+     "pct": 50,
+     "rank": 13699
+    },
+    {
+     "pct": 75,
+     "rank": 20549
+    },
+    {
+     "pct": 100,
+     "rank": 27399
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 30000,
+    "err": 6,
+    "f": 0.93
+   }
+  },
   {
    "id": 1798761600330,
    "name_ko": "Elite Class C",
@@ -299,49 +342,6 @@
     "total": 260000,
     "err": 165,
     "f": 0.0
-   }
-  },
-  {
-   "id": 1798794000700,
-   "name_ko": "Porsche Panamera Turbo S Special Event",
-   "name_zh": "Porsche Panamera Turbo S Special Event",
-   "name_en": "Porsche Panamera Turbo S Special Event",
-   "status": "active",
-   "ends_at": 1798794000,
-   "total": 23547,
-   "created_at": "2026-12-31T10:36:52+00:00",
-   "updated_at": "2026-12-31T10:36:52+00:00",
-   "tiers": [
-    {
-     "pct": 5,
-     "rank": 1177
-    },
-    {
-     "pct": 10,
-     "rank": 2354
-    },
-    {
-     "pct": 25,
-     "rank": 5886
-    },
-    {
-     "pct": 50,
-     "rank": 11773
-    },
-    {
-     "pct": 75,
-     "rank": 17660
-    },
-    {
-     "pct": 100,
-     "rank": 23547
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 32000,
-    "err": 13,
-    "f": 0.76
    }
   },
   {
