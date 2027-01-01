@@ -92,6 +92,20 @@ async function kept(log) {   // 기기에 남기는 자료
   });
   w.end(); await P.close();
 }
+async function woke(log) {   // 껐다 켠 탭: 기기에 오래된 자료가 남아 있고 깨어난 직후 통신이 안 됨(2027-01-01 사용자 사진: 19일 전 자료가 그대로)
+  const w = await site(), P = await open(w), { p } = P, step = stepOf(log, P), up = () => p.textContent('#updated'), says = re => wait(p, r => new RegExp(r).test(document.getElementById('updated').textContent), re, 9000);
+  const fresh = JSON.stringify({ latest_update: iso(0), events: EVENTS.concat(ev(9, '새 컵', 100)), merged: [] }), stale = JSON.stringify({ latest_update: iso(-400), events: EVENTS, merged: [] });
+  for (const how of ['끊김', '답 없이 매달림']) await step('껐다 켠 탭: 통신이 ' + how + ' → 새로 받는 중이라고 알리고, 돌아오면 누르지 않아도 새 자료', async () => {
+    w.bad = {}; w.put('data.json', stale); await p.reload(); if (!await cards(p, 2)) return '처음 화면이 안 나옴'; await P.idle(); eq(/^데이터 기준/.test(await up()), true, '평소 글'); w.put('data.json', fresh);
+    const stuck = []; if (how === '끊김') w.bad = { 'data.json': 0 }; else await p.route('**/data.json', r => { stuck.push(r); });
+    await p.evaluate(() => { gkWait = 400; loadedAt = 0; document.dispatchEvent(new Event('visibilitychange')); }); if (!await says('^새로 받는 중')) return '알리지 않음: ' + await up(); eq((await names(p)).length, 2, '그동안은 보던 목록');
+    await p.waitForTimeout(3500); w.bad = {}; await p.unroute('**/data.json'); if (!await wait(p, () => document.querySelectorAll('#list article.event').length === 3, null, 12000)) return '통신이 돌아와도 옛 자료: ' + await up(); eq(/^데이터 기준/.test(await up()), true, '받은 뒤 글');
+  });
+  await step('기기 저장이 꽉 차 새 자료를 못 넣으면 오래된 자료를 남기지 않음', async () => {
+    eq(await p.evaluate(() => { localStorage.setItem('gk_data', '옛 자료'); const f = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new Error('꽉 참'); }; LS.set('gk_data', '새 자료'); Storage.prototype.setItem = f; return localStorage.getItem('gk_data'); }), null, '남은 것');
+  });
+  w.end(); await P.close();
+}
 async function fore(log) {   // 예상 마감 줄: 진행 중이면 오차 40%까지 숫자, 넘으면 '표본 부족'만(2026-12-23 사용자 "오차가 40퍼 넘으면 그냥 숫자쓰지말고 표본부족")
   const num = e => '예상 마감 약 12,345명 (±' + e + '%)', few = '⚠ 표본 부족', none = '예상 마감 ' + few, CASES = [['작은 오차', 12, 0, [num(12)]], ['비교 대회 적음', 12, 1, [num(12), few]], ['딱 40', 40, 0, [num(40)]], ['41', 41, 0, [none]], ['아주 큼', 165, 1, [none]], ['예상 없음', 0, 0, []]];
   const fc = (err, few) => ({ total: 12345, err, f: 0.3, few: !!few }), end = o => Object.assign({ status: 'finished', ends_at: T - 300 * H, updated_at: iso(-300) }, o);
@@ -146,4 +160,4 @@ async function edit(log) {
   await step('편집: 폰에서 맨 아래로 내려도 닫기 단추가 화면 안에 있고 눌림', async () => { await p.evaluate(() => { const b = document.querySelector('.tm-box'); b.scrollTop = b.scrollHeight; }); const b = await p.locator('#tm-close').boundingBox(); if (!b || b.y < 0 || b.y + b.height > 700) return '화면 밖 y=' + (b && Math.round(b.y)); await p.tap('#tm-close'); eq(await p.isVisible('#tm'), false, '닫힘'); });
   w.end(); await P.close();
 }
-runAll([list, saved, hist('hist_live.json'), hist('hist_old.json'), kept, fore, edit]);
+runAll([list, saved, hist('hist_live.json'), hist('hist_old.json'), kept, woke, fore, edit]);

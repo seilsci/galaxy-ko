@@ -24,9 +24,12 @@ function pgNum(n){n=+n;return Number.isInteger(n)?String(n).replace(/\B(?=(\d{3}
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <script>/* 데이터·기록을 페이지 받자마자 같이 요청(차례로 기다리지 않음).
    gkGet(2026-12-14): 연결 끊김·서버 오류(5xx)면 1.5초 뒤 두 번 더(공통 pgTry), 없는 파일 404는 바로 실패. 글자 그대로 돌려줌 */
-function gkGet(u) {
-  return pgTry(() => fetch(u, { cache: "no-store" }).then(r => { if (!r.ok) { const e = new Error(u + " " + r.status); e.st = r.status; throw e; } return r.text(); }), 3, e => e.st && e.st < 500);
+var gkWait = 10000;   // 한 번에 기다리는 시간. 폰이 막 깨어나면 끊긴 통신에 매달려 답이 영영 안 올 수 있어, 넘으면 끊고 다시 시도
+function gkOnce(u) {   // 한 번 받기(다 받을 때까지 gkWait 안에)
+  const c = new AbortController(), t = setTimeout(() => c.abort(), gkWait);
+  return fetch(u, { cache: "no-store", signal: c.signal }).then(r => { if (!r.ok) { const e = new Error(u + " " + r.status); e.st = r.status; throw e; } return r.text(); }).finally(() => clearTimeout(t));
 }
+function gkGet(u) { return pgTry(() => gkOnce(u), 3, e => e.st && e.st < 500); }
 /* 과거 기록(hist_old.json)은 기기에 저장본이 없을 때(처음 보는 기기)만 미리 같이 요청 — hist_live.json이 와야 알 수 있는 지문을 기다리느라 한 박자 늦던 것을 없앰(화면 코드가 지문을 확인하고, 다르면 지문 붙은 주소로 다시 받음) */
 var gkOld = null;
 try { if (!(localStorage.getItem("gk_old_v") && localStorage.getItem("gk_old"))) gkOld = gkGet("hist_old.json").catch(function () { return null; }); } catch (e) {}
@@ -815,7 +818,8 @@ let loadedAt = 0;
 // 기기 저장: 지난번 받은 data.json·hist_live.json·hist_old.json 글자 그대로(gk_data·gk_live·gk_old, 옛 gk_hist는 지움). 열면 이것으로 바로 그리고, 새로 받은 게 다를 때만 다시 그림
 try { localStorage.removeItem("gk_hist"); } catch (e) {}
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-             set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+             // 저장 공간이 꽉 차면 옛것을 지운 자리에 다시 넣고, 그래도 안 되면 비워 둠(옛것이 남으면 열 때마다 몇 주 전 자료가 먼저 나옴, 2027-01-01)
+             set(k, v) { try { localStorage.setItem(k, v); } catch (e) { try { localStorage.removeItem(k); localStorage.setItem(k, v); } catch (z) {} } } };
 let curD = null, curH = null;                      // 지금 화면에 쓴 자료(data 글자, 기록 지문)
 // 기록 = hist_live.json(진행 중·최근 끝난 대회, 매번 받음) + hist_old.json(과거 대회, 지문이 같으면 기기 저장본 그대로 = 다시 안 받음)
 function sha10(t) {                                // crawl.py의 지문(sha1 앞 10자리)과 같은 값
@@ -860,12 +864,22 @@ function applyData(dText, h) {                     // 받은 자료로 화면을
   const data = dataOf(dText);
   state.events = data.events;
   state.latest = data.latest_update;
-  document.getElementById("updated").textContent = "데이터 기준 " + kstFull(data.latest_update);
+  showUpdated(false);
   HIST = parseHist(h) || { events: {} };
   curD = dText; curH = hk;
   render();
 }
 let curHObj = null;
+// 목록 위의 자료 시각. 새로 받는 동안이면(busy) 보이는 것이 지난 자료임을 알림
+function showUpdated(busy) { document.getElementById("updated").textContent = (busy ? "새로 받는 중 " : "데이터 기준 ") + kstFull(state.latest); }
+const isFresh = () => Date.now() - loadedAt < 5 * 60 * 1000;   // 마지막으로 받은 지 5분이 안 됐는지
+let againTimer = 0;
+// 보던 화면이 있는데 못 받았을 때: 5초 뒤 다시(보고 있는 동안만 — 가려져 있으면 refreshIfStale이 넘기고, 돌아올 때 다시 불림). 새 판 확인도 같이 실패했을 테니 다시
+function loadAgain() {
+  if (isFresh()) { showUpdated(false); return; }
+  showUpdated(true); clearTimeout(againTimer);
+  againTimer = setTimeout(() => { pgVer.t = 0; refreshIfStale(); }, 5000);
+}
 function loadAll(first) {                          // 데이터·기록을 새로 받아 그림(처음 열 때, 오래 켜 둔 화면을 다시 볼 때)
   const pre = first && window.__GK;
   const pd = pre ? pre.d : gkGet("data.json");
@@ -876,6 +890,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
     const oh = oL && oO && oV ? { key: oL + "|" + oV, live: oL, old: oO, ok: oL.slice(0, 60).includes('"old":"' + oV + '"') } : null;
     if (oD) { try { applyData(oD, oh); curHObj = oh; } catch (e) { curD = curH = null; state.events = []; } }
   }
+  const slow = setTimeout(() => { if (state.events.length) showUpdated(true); }, 1500);   // 금방 받으면 글이 안 바뀜
   return pd.then(dText => {
       const isNew = dText !== curD;
       if (isNew) dataOf(dText);                    // 깨진 답이면 여기서 멈춤: 기기에 남은 지난 자료를 덮지 않음(2026-12-22)
@@ -886,10 +901,12 @@ function loadAll(first) {                          // 데이터·기록을 새�
         if (h && h.live && h !== curHObj) LS.set("gk_live", h.live);
         if (h) curHObj = h;
         applyData(dText, h || curHObj);
+        clearTimeout(slow); showUpdated(false);
       });
     })
     .catch(e => {
-      if (state.events.length) return;              // 새로 고치다 실패하면 보던 화면을 그대로 둠
+      clearTimeout(slow);
+      if (state.events.length) return loadAgain();  // 새로 고치다 실패하면 보던 화면을 그대로 두고 받을 때까지 다시
       const box = el("div", "empty"), bt = el("button", "", "다시 불러오기");   // 세 번 다 실패: 원인과 다시 불러오기 단추(2026-12-14)
       bt.type = "button"; bt.style.cssText = "margin-top:10px;padding:6px 14px;font:inherit;cursor:pointer";
       bt.onclick = () => { box.replaceChildren(el("p", "", "불러오는 중…")); loadAll(); };
@@ -900,7 +917,7 @@ function loadAll(first) {                          // 데이터·기록을 새�
 }
 // 새 판 확인(2026-12-14) = 공통 pgVer(맨 위 @common): 옆의 version.txt가 이 파일의 판(PB, tools/pages/page_ver.py가 넣음)과 다르면 옛 파일(폰이 복원한 탭·브라우저 캐시)이므로
 // 한 번만 새로 받아 새로고침. 쓰는 중(그래프 창이 열림·입력 칸에 씀)이면 끝난 뒤 바로(2026-12-19 사용자 "가계부에 했던거"). index.html을 고친 뒤 page_ver.py
-var PB='da460747';
+var PB='61640ed8';
 function verCheck() { pgVer({ ver: PB, key: "gkBuild", busy: inUse }); }
 function inUse() { return !document.getElementById("tm").hidden || pgTyping(); }   // 그래프 창(편집 패널 포함)이 열렸거나 입력 칸에 쓰는 중
 // 탭으로 돌아오거나 창을 다시 볼 때 5분 넘게 지났으면 다시 받음(뒤로 가기로 복원된 화면은 바로 다시 받음). 그래프 창이 열려 있으면
@@ -910,13 +927,14 @@ let staleWait = false;
 function refreshIfStale() {
   if (document.visibilityState === "hidden") return;
   verCheck(); watchEnds();
-  if (Date.now() - loadedAt < 5 * 60 * 1000) return;
+  if (isFresh()) return;
   if (!document.getElementById("tm").hidden) { staleWait = true; return; }
   loadAll();
 }
 document.addEventListener("visibilitychange", refreshIfStale);
 window.addEventListener("pageshow", e => { if (e.persisted) { loadedAt = 0; pgVer.t = 0; refreshIfStale(); } });
 window.addEventListener("focus", refreshIfStale);
+window.addEventListener("online", refreshIfStale);   // 끊겼던 통신이 돌아오면 바로
 loadAll(true);
 verCheck();
 </script>
