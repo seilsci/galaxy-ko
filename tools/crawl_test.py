@@ -513,6 +513,11 @@ def twins():
             crawl.warn_shifted_ends([dict(a, src="discord", name_en="Cup"), dict(a, id=2, src="discord", name_en="Cup", ends_at=T0 + end, total=n)])
         return "⚠" in log.getvalue()
     sums("종료 시각 변경 의심 글", [("36시간 딱·90% 딱", doubt(36 * H, 900), True), ("36시간 넘음", doubt(36 * H + 1, 900), False), ("90%에 하나 모자람", doubt(36 * H, 899), False)])
+
+    def alias(after, n):                                  # 표(event_aliases.json)로 합치나: 전 대회가 끝나고 after초 뒤에 온 n명
+        es = [dict(a), dict(a, id=2, ends_at=T0 + 27 * D, total=n, updated_at=EPOCH(T0 + after))]
+        return bool(crawl.apply_aliases(es, [{"from": 2, "to": 1, "stale_total": 1000}]))
+    sums("잘못 들어온 전 대회 숫자를 합치는 표", [("70% 딱", alias(-H, 700), True), ("70%에 하나 모자람", alias(-H, 699), False), ("끝나고 48시간 딱", alias(48 * H, 770), True), ("48시간 넘어 온 새 대회 숫자", alias(48 * H + 1, 770), False)])
     now = [{"id": i, "status": "active", "ends_at": T0 + i} for i in (-1, 0, 1)]
     with contextlib.redirect_stdout(io.StringIO()):
         crawl.expire_events(now, T0)
