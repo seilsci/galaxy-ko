@@ -1,6 +1,49 @@
 {
- "latest_update": "2027-01-01T21:04:51+00:00",
+ "latest_update": "2027-01-01T21:06:49+00:00",
  "events": [
+  {
+   "id": 1800435600569,
+   "name_ko": "XMAS Spotlight",
+   "name_zh": "XMAS Spotlight",
+   "name_en": "XMAS Spotlight",
+   "status": "active",
+   "ends_at": 1800435600,
+   "total": 43469,
+   "created_at": "2027-01-01T21:06:49+00:00",
+   "updated_at": "2027-01-01T21:06:49+00:00",
+   "tiers": [
+    {
+     "pct": 5,
+     "rank": 2173
+    },
+    {
+     "pct": 10,
+     "rank": 4346
+    },
+    {
+     "pct": 25,
+     "rank": 10867
+    },
+    {
+     "pct": 50,
+     "rank": 21734
+    },
+    {
+     "pct": 75,
+     "rank": 32601
+    },
+    {
+     "pct": 100,
+     "rank": 43469
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 78000,
+    "err": 38,
+    "f": 0.19
+   }
+  },
   {
    "id": 1799312400510,
    "name_ko": "Teenage Mutant Ninja Turtles Spotlight",
@@ -140,49 +183,6 @@
     "total": 130000,
     "err": 26,
     "f": 0.31
-   }
-  },
-  {
-   "id": 1800435600569,
-   "name_ko": "XMAS Spotlight",
-   "name_zh": "XMAS Spotlight",
-   "name_en": "XMAS Spotlight",
-   "status": "active",
-   "ends_at": 1800435600,
-   "total": 43263,
-   "created_at": "2027-01-01T19:48:21+00:00",
-   "updated_at": "2027-01-01T19:48:21+00:00",
-   "tiers": [
-    {
-     "pct": 5,
-     "rank": 2163
-    },
-    {
-     "pct": 10,
-     "rank": 4326
-    },
-    {
-     "pct": 25,
-     "rank": 10815
-    },
-    {
-     "pct": 50,
-     "rank": 21631
-    },
-    {
-     "pct": 75,
-     "rank": 32447
-    },
-    {
-     "pct": 100,
-     "rank": 43263
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 78000,
-    "err": 41,
-    "f": 0.19
    }
   },
   {
