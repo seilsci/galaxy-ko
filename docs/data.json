@@ -1,6 +1,65 @@
 {
- "latest_update": "2027-01-02T10:52:58+00:00",
+ "latest_update": "2027-01-02T10:55:44+00:00",
  "events": [
+  {
+   "id": 1799139600284,
+   "name_ko": "New Year",
+   "name_zh": "New Year",
+   "name_en": "New Year",
+   "status": "active",
+   "ends_at": 1799139600,
+   "total": 164985,
+   "created_at": "2027-01-02T10:55:44+00:00",
+   "updated_at": "2027-01-02T10:55:44+00:00",
+   "tiers": [
+    {
+     "pct": 10,
+     "rank": 16498
+    },
+    {
+     "pct": 20,
+     "rank": 32997
+    },
+    {
+     "pct": 30,
+     "rank": 49495
+    },
+    {
+     "pct": 40,
+     "rank": 65994
+    },
+    {
+     "pct": 50,
+     "rank": 82492
+    },
+    {
+     "pct": 60,
+     "rank": 98991
+    },
+    {
+     "pct": 70,
+     "rank": 115489
+    },
+    {
+     "pct": 80,
+     "rank": 131988
+    },
+    {
+     "pct": 90,
+     "rank": 148486
+    },
+    {
+     "pct": 100,
+     "rank": 164985
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 250000,
+    "err": 22,
+    "f": 0.39
+   }
+  },
   {
    "id": 1800090000098,
    "name_ko": "Automobili Pininfarina Battista Nino Farina Edizione Unleashed",
@@ -359,65 +418,6 @@
     "total": 82000,
     "err": 165,
     "f": 0.0
-   }
-  },
-  {
-   "id": 1799139600284,
-   "name_ko": "New Year",
-   "name_zh": "New Year",
-   "name_en": "New Year",
-   "status": "active",
-   "ends_at": 1799139600,
-   "total": 146260,
-   "created_at": "2027-01-01T12:56:12+00:00",
-   "updated_at": "2027-01-01T12:56:12+00:00",
-   "tiers": [
-    {
-     "pct": 10,
-     "rank": 14626
-    },
-    {
-     "pct": 20,
-     "rank": 29252
-    },
-    {
-     "pct": 30,
-     "rank": 43878
-    },
-    {
-     "pct": 40,
-     "rank": 58504
-    },
-    {
-     "pct": 50,
-     "rank": 73130
-    },
-    {
-     "pct": 60,
-     "rank": 87756
-    },
-    {
-     "pct": 70,
-     "rank": 102382
-    },
-    {
-     "pct": 80,
-     "rank": 117008
-    },
-    {
-     "pct": 90,
-     "rank": 131634
-    },
-    {
-     "pct": 100,
-     "rank": 146260
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 250000,
-    "err": 34,
-    "f": 0.19
    }
   },
   {
