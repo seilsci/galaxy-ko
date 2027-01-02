@@ -1,6 +1,92 @@
 {
- "latest_update": "2027-01-02T00:33:49+00:00",
+ "latest_update": "2027-01-02T10:52:58+00:00",
  "events": [
+  {
+   "id": 1800090000098,
+   "name_ko": "Automobili Pininfarina Battista Nino Farina Edizione Unleashed",
+   "name_zh": "Automobili Pininfarina Battista Nino Farina Edizione Unleashed",
+   "name_en": "Automobili Pininfarina Battista Nino Farina Edizione Unleashed",
+   "status": "active",
+   "ends_at": 1800090000,
+   "total": 14129,
+   "created_at": "2027-01-02T10:52:58+00:00",
+   "updated_at": "2027-01-02T10:52:58+00:00",
+   "tiers": [
+    {
+     "pct": 50,
+     "rank": 7064
+    },
+    {
+     "pct": 75,
+     "rank": 10596
+    },
+    {
+     "pct": 100,
+     "rank": 14129
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 54000,
+    "err": 46,
+    "f": 0.05
+   }
+  },
+  {
+   "id": 1799366400556,
+   "name_ko": "Elite Class B",
+   "name_zh": "Elite Class B",
+   "name_en": "Elite Class B",
+   "status": "active",
+   "ends_at": 1799366400,
+   "total": 38302,
+   "created_at": "2027-01-02T10:51:09+00:00",
+   "updated_at": "2027-01-02T10:51:09+00:00",
+   "tiers": [
+    {
+     "pct": 1,
+     "rank": 383
+    },
+    {
+     "pct": 5,
+     "rank": 1915
+    },
+    {
+     "pct": 10,
+     "rank": 3830
+    },
+    {
+     "pct": 15,
+     "rank": 5745
+    },
+    {
+     "pct": 20,
+     "rank": 7660
+    },
+    {
+     "pct": 25,
+     "rank": 9575
+    },
+    {
+     "pct": 50,
+     "rank": 19151
+    },
+    {
+     "pct": 75,
+     "rank": 28726
+    },
+    {
+     "pct": 100,
+     "rank": 38302
+    }
+   ],
+   "src": "discord",
+   "forecast": {
+    "total": 68000,
+    "err": 14,
+    "f": 0.12
+   }
+  },
   {
    "id": 1800435600569,
    "name_ko": "XMAS Spotlight",
@@ -271,92 +357,6 @@
    "src": "discord",
    "forecast": {
     "total": 82000,
-    "err": 165,
-    "f": 0.0
-   }
-  },
-  {
-   "id": 1799366400556,
-   "name_ko": "Elite Class B",
-   "name_zh": "Elite Class B",
-   "name_en": "Elite Class B",
-   "status": "active",
-   "ends_at": 1799366400,
-   "total": 26692,
-   "created_at": "2027-01-01T15:56:03+00:00",
-   "updated_at": "2027-01-01T15:56:03+00:00",
-   "tiers": [
-    {
-     "pct": 1,
-     "rank": 266
-    },
-    {
-     "pct": 5,
-     "rank": 1334
-    },
-    {
-     "pct": 10,
-     "rank": 2669
-    },
-    {
-     "pct": 15,
-     "rank": 4003
-    },
-    {
-     "pct": 20,
-     "rank": 5338
-    },
-    {
-     "pct": 25,
-     "rank": 6673
-    },
-    {
-     "pct": 50,
-     "rank": 13346
-    },
-    {
-     "pct": 75,
-     "rank": 20019
-    },
-    {
-     "pct": 100,
-     "rank": 26692
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 68000,
-    "err": 12,
-    "f": 0.0
-   }
-  },
-  {
-   "id": 1800090000098,
-   "name_ko": "Automobili Pininfarina Battista Nino Farina Edizione Unleashed",
-   "name_zh": "Automobili Pininfarina Battista Nino Farina Edizione Unleashed",
-   "name_en": "Automobili Pininfarina Battista Nino Farina Edizione Unleashed",
-   "status": "active",
-   "ends_at": 1800090000,
-   "total": 6539,
-   "created_at": "2027-01-01T15:55:07+00:00",
-   "updated_at": "2027-01-01T15:55:07+00:00",
-   "tiers": [
-    {
-     "pct": 50,
-     "rank": 3269
-    },
-    {
-     "pct": 75,
-     "rank": 4904
-    },
-    {
-     "pct": 100,
-     "rank": 6539
-    }
-   ],
-   "src": "discord",
-   "forecast": {
-    "total": 130000,
     "err": 165,
     "f": 0.0
    }
